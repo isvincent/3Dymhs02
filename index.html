@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f8f3" id="themeMeta">
-<meta name="description" content="桃園市立楊梅高級中等學校（楊梅高中）3D 互動校園圖誌：探索十四處校舍、運動綠景與周邊生活圈地標、四條主題漫遊路線、四時段光影、透視與等角雙鏡頭、梅高八景、社團生活、校歌與校史圖資。">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="楊梅高中3D">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="description" content="桃園市立楊梅高級中等學校（楊梅高中）3D 互動校園圖誌：支援中英文雙語切換、RWD 與離線 PWA，探索十四處校舍與周邊地標、四季天候、四時段光影、可愛 3D 動物明星與七章節梅岡校園誌。">
 <title>楊梅高中 · 3D 校園圖誌 Campus Atlas</title>
 <style>
 *{box-sizing:border-box}
@@ -89,11 +97,22 @@ body.night .brandmark{background:#1e4a3d;color:#e6f6ec}
 .brand b{font-size:21px;letter-spacing:.1em}
 .brand-en,.side-head small,.dialog-top small{font-family:"DM Sans",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em}
 .brand-en{padding-left:13px;border-left:1px solid var(--line);color:var(--muted);font-size:11px}
-.topbar nav{display:flex;gap:20px}
-.topbar nav button{display:flex;align-items:center;gap:7px;padding:0 3px;color:var(--muted);font-size:14px;font-weight:650;position:relative}
+.topbar nav{display:flex;align-items:center;gap:16px}
+.topbar nav button{display:flex;align-items:center;gap:6px;padding:0 3px;height:100%;color:var(--muted);font-size:13.5px;font-weight:650;position:relative;white-space:nowrap}
 .topbar nav button.nav-active{color:var(--green)}
 .nav-active:after{content:"";height:3px;border-radius:2px;background:var(--green);position:absolute;bottom:0;left:0;right:0}
 .nav-badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;background:var(--green-soft);color:var(--green);letter-spacing:.03em}
+.topbar-actions{display:flex;align-items:center;gap:8px;margin-left:8px}
+.lang-switch{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;height:32px!important;border-radius:18px;border:1px solid var(--chip-border);background:var(--green-soft);color:var(--green)!important;font-size:12px!important;font-weight:750;letter-spacing:.04em}
+.lang-switch:hover{filter:brightness(.95)}
+.pwa-install{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;height:32px!important;border-radius:18px;border:1px solid var(--green);background:var(--green);color:#fff!important;font-size:11.5px!important;font-weight:700}
+body.dusk .pwa-install,body.night .pwa-install{color:#122026!important}
+.pwa-install:hover{filter:brightness(1.06)}
+.env-toggle-sm{display:none!important}
+html[lang="en"] .heading h1{font-size:clamp(26px,2.5vw,38px);letter-spacing:.02em}
+html[lang="en"] .view-tag{display:none}
+html[lang="en"] .env-pill-group button,html[lang="en"] .time-switcher button{padding:4px 6.5px;font-size:11px}
+html[lang="en"] .pet-find-btn{padding:6px 8.5px;font-size:11px}
 
 /* 主工作區與 3D 畫布背景 */
 .workspace{position:relative;display:flex;flex:1;min-height:0;overflow:hidden}
@@ -547,53 +566,75 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
   .scene-note{bottom:90px}
   .journal-hero{height:150px}
 }
-@media(max-width:960px){
-  .topbar{padding:0 18px}
+@media(max-width:1120px){
+  .topbar{padding:0 16px}
+  .brand-en{display:none}
+  .topbar nav{gap:12px}
+  .topbar nav button{font-size:13px}
   .heading{left:20px}
   .top-tools{right:14px}
+  .time-switcher button span,.env-pill-group button span{display:none}
+  .pet-find-btn span{display:none}
   .tour{left:16px;right:16px;flex-wrap:wrap}
   .timeline{width:100%;margin-left:0}
   .map-controls{bottom:146px;right:14px}
   .scene-note{bottom:150px;left:20px}
-  aside{width:268px}
+  aside{width:280px}
   .fact-strip{grid-template-columns:repeat(2,1fr)}
   .transit-grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
-  body{height:100dvh}
-  .topbar{height:54px;padding:0 14px}
-  .brand{gap:8px}
+  body{height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+  .topbar{height:54px;padding:0 10px 0 12px}
+  .brand{gap:7px}
   .brandmark{width:30px;height:30px;border-radius:8px}
-  .brandmark svg{width:26px}
-  .brand b{font-size:17px}
+  .brandmark svg{width:25px}
+  .brand b{font-size:15.5px;letter-spacing:.05em}
   .brand-en,.nav-badge,.heading-motto,.scene-note,.gestures{display:none}
-  .topbar nav{gap:12px}
-  .topbar nav button{font-size:12px;gap:4px}
+  .topbar nav{gap:8px}
+  .topbar nav button{font-size:11.5px;gap:3px}
   .topbar nav button svg{width:14px;height:14px}
-  .heading{top:16px;left:16px}
-  .heading-line{margin-top:4px;gap:8px}
-  .heading h1{font-size:30px}
-  .heading p{font-size:13px}
-  .location{font-size:11px;gap:5px}
-  .view-tag{font-size:10px;padding:3px 6px}
-  .top-tools{top:14px;right:12px;gap:5px}
-  .top-tools .chip-button{padding:7px 8px;font-size:11px;gap:4px}
+  .topbar-actions{margin-left:2px;gap:5px}
+  .lang-switch{padding:4px 8px;height:28px!important;font-size:11px!important}
+  .pwa-install span{display:none}
+  .pwa-install{padding:4px 7px;height:28px!important}
+  .heading{top:10px;left:12px;max-width:58vw}
+  .heading-line{margin-top:2px;gap:6px}
+  .heading h1{font-size:24px}
+  .heading p{display:none}
+  .location{font-size:10.5px;gap:4px}
+  .view-tag{display:none}
+  .top-tools{top:10px;right:10px;gap:5px;max-width:calc(100vw - 20px);z-index:6}
+  .env-toggle-sm{display:inline-flex!important;padding:6px 10px!important;font-size:11.5px!important}
+  .top-tools .tools-row:first-child .time-switcher,
+  .top-tools .tools-row:first-child #cameraMode,
+  .top-tools .tools-row:first-child #labelSwitch{display:none}
+  .top-tools.env-open .tools-row:first-child .time-switcher,
+  .top-tools.env-open .tools-row:first-child #cameraMode,
+  .top-tools.env-open .tools-row:first-child #labelSwitch{display:inline-flex}
+  .top-tools.env-open{left:10px;right:10px;align-items:stretch;background:var(--surface-elev);padding:8px;border-radius:12px;border:1px solid var(--chip-border);box-shadow:0 10px 30px #10201638;backdrop-filter:blur(12px)}
+  .top-tools.env-open .tools-row{justify-content:flex-start}
+  .top-tools .tools-row.collapsible{display:none}
+  .top-tools.env-open .tools-row.collapsible{display:flex;padding-top:4px;border-top:1px solid var(--line)}
+  .top-tools .chip-button{padding:6px 8px;font-size:11px;gap:4px}
   .top-tools .chip-button.icon-only-sm>span:not(.switch){display:none}
-  .mobile-index{display:flex;position:absolute;left:16px;top:106px;font-size:12px;padding:7px 10px;z-index:3}
+  .mobile-index{display:flex;position:absolute;left:12px;top:64px;font-size:12px;padding:6px 10px;z-index:3}
   .side-head .count{margin-left:auto;margin-right:8px}
   .mobile-close{display:grid;box-shadow:none;width:30px;height:30px}
-  .map-controls{right:12px;bottom:142px;gap:6px}
-  .map-controls .reset{padding:8px}
+  .map-controls{right:10px;bottom:166px;gap:6px}
+  .map-controls .reset{padding:7px}
   .reset span{display:none}
   .map-controls>button:first-child{width:32px}
-  .zoombox button{height:33px;width:33px}
-  .tour{bottom:10px;left:10px;right:10px;padding:10px 12px;gap:9px}
+  .zoombox button{height:32px;width:32px}
+  .tour{bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;padding:9px 11px;gap:8px}
   .play{width:38px;height:38px}
-  .tour-title{font-size:14px}
+  .tour-title{font-size:13.5px}
   .tour-sub{font-size:11px}
-  aside{position:absolute;right:0;top:0;bottom:0;width:min(325px,88vw);box-shadow:-12px 0 40px #12241b2e;transform:translateX(106%);transition:transform .22s ease;visibility:hidden}
+  .route-pills{overflow-x:auto;max-width:66vw;scrollbar-width:none}
+  .route-pills::-webkit-scrollbar{display:none}
+  aside{position:absolute;right:0;top:0;bottom:0;width:min(332px,90vw);box-shadow:-12px 0 40px #12241b2e;transform:translateX(106%);transition:transform .22s ease;visibility:hidden}
   aside.open{transform:none;visibility:visible}
-  aside.details-mode.open{left:10px;right:10px;bottom:132px;top:auto;width:auto;max-height:44dvh;border:1px solid var(--chip-border);border-radius:12px;box-shadow:0 8px 28px #14261c2e;background:var(--surface-elev);backdrop-filter:blur(10px)}
+  aside.details-mode.open{left:10px;right:10px;bottom:134px;top:auto;width:auto;max-height:46dvh;border:1px solid var(--chip-border);border-radius:12px;box-shadow:0 8px 28px #14261c2e;background:var(--surface-elev);backdrop-filter:blur(10px)}
   aside.details-mode .side-head{padding:10px 14px 4px}
   aside.details-mode .side-head small{display:none}
   aside.details-mode .side-head h2{font-size:15px;margin:0}
@@ -603,34 +644,34 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
   aside.details-mode h3{font-size:17px;margin:3px 0 5px}
   aside.details-mode .detail-text>p{font-size:12.5px;line-height:1.68;margin-bottom:8px}
   .atlas.focused .heading{padding:5px 9px}
-  .atlas.focused .heading h1{font-size:21px}
-  .atlas.focused .mobile-index{top:78px}
+  .atlas.focused .heading h1{font-size:20px}
+  .atlas.focused .mobile-index{top:74px}
   .atlas.focused .map-controls{bottom:235px}
   .atlas.focused .map-controls .zoombox{display:none}
   footer{height:28px;font-size:10px;padding:0 12px}
   .marker{font-size:10px;padding:4px 6px}
   .marker:after{height:8px;bottom:-8px}
   .marker:before{width:4px;height:4px;flex-basis:4px}
-  #journal{width:calc(100% - 18px);height:88dvh}
+  #journal{width:calc(100% - 16px);height:88dvh}
   .journal-top{padding:14px 16px 8px}
-  .journal-tabs{padding:0 16px;gap:15px}
+  .journal-tabs{padding:0 16px;gap:14px}
   #journalPane{padding:14px 16px 20px}
   .journal-hero{height:152px}
   .hero-caption{padding:14px 16px}
-  .hero-caption h3{font-size:23px}
+  .hero-caption h3{font-size:22px}
   .story-spots,.scenic-grid,.pillar-grid,.club-grid,.principals-grid,.season-grid,.pet-grid{grid-template-columns:1fr}
   .calendar-strip{grid-template-columns:repeat(2,1fr)}
-  .time-switcher button span,.env-pill-group button span{display:none}
   .animal-card{left:10px;bottom:146px;width:calc(100% - 20px)}
   .reference-head,.map-reading{flex-direction:column;align-items:flex-start}
   .history article{grid-template-columns:64px 1fr;gap:10px}
   .history article:before{left:57px}
 }
-@media(max-width:380px){
-  .brand b{font-size:15.5px}
-  .topbar{padding:0 10px}
-  .topbar nav{gap:8px}
+@media(max-width:410px){
+  .brand b{font-size:14px}
+  .topbar{padding:0 8px}
+  .topbar nav{gap:5px}
   .topbar nav button i{display:none}
+  .topbar nav button{font-size:11px}
 }
 @media(max-height:520px) and (orientation:landscape){
   .topbar{height:42px}
@@ -660,15 +701,19 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
       <svg viewBox="0 0 48 48"><path d="M6 31 18 15l7 9 7-14 10 17M6 37l12-15 8 10 7-13 9 14M10 40l9-11 8 10 7-12 7 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
     <div class="brand-title">
-      <b>校園圖誌</b>
+      <b data-i18n="brandName">校園圖誌</b>
       <span class="brand-en">YANGMEI CAMPUS ATLAS</span>
     </div>
   </div>
   <nav aria-label="主導覽">
-    <button class="nav-active" id="explore"><i data-icon="map"></i><span>地圖探索</span></button>
-    <button id="journalOpen"><i data-icon="book"></i><span>校園誌</span><span class="nav-badge">7 章節</span></button>
-    <button id="quizOpen"><i data-icon="spark"></i><span>梅岡問答</span></button>
-    <button id="guide"><i data-icon="help"></i><span>操作指南</span></button>
+    <button class="nav-active" id="explore"><i data-icon="map"></i><span data-i18n="navExplore">地圖探索</span></button>
+    <button id="journalOpen"><i data-icon="book"></i><span data-i18n="navJournal">校園誌</span><span class="nav-badge" data-i18n="navJournalBadge">7 章節</span></button>
+    <button id="quizOpen"><i data-icon="spark"></i><span data-i18n="navQuiz">梅岡問答</span></button>
+    <button id="guide"><i data-icon="help"></i><span data-i18n="navGuide">操作指南</span></button>
+    <div class="topbar-actions">
+      <button type="button" id="langSwitch" class="lang-switch" title="切換語言 / Switch Language" aria-label="切換中英文語言">🌐 <span id="langLabel">EN</span></button>
+      <button type="button" id="pwaInstall" class="pwa-install" hidden title="安裝為桌面或手機 App"><i data-icon="download"></i><span data-i18n="installApp">安裝 App</span></button>
+    </div>
   </nav>
 </header>
 
@@ -678,13 +723,13 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
     <div class="sky-stars" aria-hidden="true"></div>
     <div class="weather-veil" aria-hidden="true"></div>
     <div class="heading">
-      <div class="location"><i data-icon="pin"></i>桃園市<span>/</span>楊梅區・梅岡台地</div>
+      <div class="location"><i data-icon="pin"></i><span data-i18n="heroLoc">桃園市 / 楊梅區・梅岡台地</span></div>
       <div class="heading-line">
-        <h1>楊梅高中</h1>
-        <span class="view-tag"><i data-icon="cube"></i>3D 校園圖誌</span>
+        <h1 data-i18n="heroTitle">楊梅高中</h1>
+        <span class="view-tag"><i data-icon="cube"></i><span data-i18n="heroTag">3D 校園圖誌</span></span>
       </div>
-      <p>Taoyuan Municipal Yangmei Senior High School</p>
-      <div class="heading-motto">校訓：愛自己・愛學校・愛國家</div>
+      <p data-i18n="heroSub">Taoyuan Municipal Yangmei Senior High School</p>
+      <div class="heading-motto" data-i18n="heroMotto">校訓：愛自己・愛學校・愛國家</div>
     </div>
 
     <div id="stage" tabindex="0" aria-label="三維校園全景，可左鍵拖曳旋轉、右鍵平移，點選建築或動物查看詳情，使用方向鍵旋轉或加減鍵縮放">
@@ -694,38 +739,39 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
       <div id="notice" role="status" hidden></div>
     </div>
 
-    <div class="top-tools">
+    <div class="top-tools" id="topTools">
       <div class="tools-row">
+        <button id="envToggle" class="chip-button env-toggle-sm" type="button" aria-expanded="false" title="展開光影、四季、天候與萌寵面板"><i data-icon="sun"></i><span data-i18n="envBtn">氣象</span></button>
         <div class="time-switcher" role="group" aria-label="切換校園光影時段" id="timeSwitcher">
-          <button type="button" data-time="dawn" aria-pressed="false" title="晨曦模式（06:30 東方朝陽）"><i data-icon="sunrise"></i><span>晨曦</span></button>
-          <button type="button" data-time="day" aria-pressed="true" title="晴晝模式（11:00 明亮日照）"><i data-icon="sun"></i><span>晴晝</span></button>
-          <button type="button" data-time="dusk" aria-pressed="false" title="暮色模式（17:30 黃昏餘暉）"><i data-icon="sunset"></i><span>暮色</span></button>
-          <button type="button" data-time="night" aria-pressed="false" title="星夜模式（20:00 校園燈火）"><i data-icon="moon"></i><span>星夜</span></button>
+          <button type="button" data-time="dawn" aria-pressed="false" title="晨曦模式"><i data-icon="sunrise"></i><span data-i18n="timeDawn">晨曦</span></button>
+          <button type="button" data-time="day" aria-pressed="true" title="晴晝模式"><i data-icon="sun"></i><span data-i18n="timeDay">晴晝</span></button>
+          <button type="button" data-time="dusk" aria-pressed="false" title="暮色模式"><i data-icon="sunset"></i><span data-i18n="timeDusk">暮色</span></button>
+          <button type="button" data-time="night" aria-pressed="false" title="星夜模式"><i data-icon="moon"></i><span data-i18n="timeNight">星夜</span></button>
         </div>
         <button id="cameraMode" class="chip-button view-mode icon-only-sm" aria-pressed="false" title="切換等角模型與立體透視鏡頭"><i data-icon="eye"></i><span>透視</span></button>
         <button id="topView" class="chip-button view-mode" aria-pressed="false" title="切換正北俯視"><i data-icon="map"></i><span>俯視</span></button>
-        <button id="labelSwitch" class="chip-button icon-only-sm" aria-pressed="true" title="顯示或隱藏地標標籤"><i data-icon="layers"></i><span>地標標示</span><span class="switch"></span></button>
+        <button id="labelSwitch" class="chip-button icon-only-sm" aria-pressed="true" title="顯示或隱藏地標標籤"><i data-icon="layers"></i><span data-i18n="labelToggle">地標標示</span><span class="switch"></span></button>
       </div>
-      <div class="tools-row">
+      <div class="tools-row collapsible" id="envRow">
         <div class="env-pill-group" role="group" aria-label="切換校園四季變化" id="seasonSwitcher">
-          <button type="button" data-season="spring" aria-pressed="false" title="春季：梅岡櫻花與粉嫩花瓣飄落">🌸<span>春櫻</span></button>
-          <button type="button" data-season="summer" aria-pressed="true" title="夏季：盛夏翠綠與荷花池螢火">🌿<span>夏綠</span></button>
-          <button type="button" data-season="autumn" aria-pressed="false" title="秋季：金黃楓紅與落葉漫舞">🍁<span>秋楓</span></button>
-          <button type="button" data-season="winter" aria-pressed="false" title="冬季：霜雪松青與雪花紛飛">❄️<span>冬雪</span></button>
+          <button type="button" data-season="spring" aria-pressed="false" title="春季">🌸<span data-i18n="seaSpring">春櫻</span></button>
+          <button type="button" data-season="summer" aria-pressed="true" title="夏季">🌿<span data-i18n="seaSummer">夏綠</span></button>
+          <button type="button" data-season="autumn" aria-pressed="false" title="秋季">🍁<span data-i18n="seaAutumn">秋楓</span></button>
+          <button type="button" data-season="winter" aria-pressed="false" title="冬季">❄️<span data-i18n="seaWinter">冬雪</span></button>
         </div>
         <div class="env-pill-group" role="group" aria-label="切換校園天候狀態" id="weatherSwitcher">
-          <button type="button" data-weather="sunny" aria-pressed="true" title="晴天：晴朗明媚光影">☀️<span>晴天</span></button>
-          <button type="button" data-weather="cloudy" aria-pressed="false" title="陰天：柔和雲層與微霧">☁️<span>陰天</span></button>
-          <button type="button" data-weather="rain" aria-pressed="false" title="雨天：立體斜雨、地面漣漪與暖光窗火">🌧️<span>雨天</span></button>
+          <button type="button" data-weather="sunny" aria-pressed="true" title="晴天">☀️<span data-i18n="weaSunny">晴天</span></button>
+          <button type="button" data-weather="cloudy" aria-pressed="false" title="陰天">☁️<span data-i18n="weaCloudy">陰天</span></button>
+          <button type="button" data-weather="rain" aria-pressed="false" title="雨天">🌧️<span data-i18n="weaRain">雨天</span></button>
         </div>
-        <button id="findAnimal" class="pet-find-btn" type="button" title="鏡頭飛往並跟拍正在散步的校園萌寵（企鵝、無尾熊、熊貓、麋鹿等）">🐾<span>尋找萌寵</span></button>
-        <button id="animalSwitch" class="chip-button icon-only-sm" aria-pressed="true" title="顯示或隱藏走動中的 3D 動物"><i data-icon="paw"></i><span>動物</span><span class="switch"></span></button>
+        <button id="findAnimal" class="pet-find-btn" type="button" title="尋找可愛動物">🐾<span data-i18n="findPet">尋找萌寵</span></button>
+        <button id="animalSwitch" class="chip-button icon-only-sm" aria-pressed="true" title="顯示或隱藏 3D 動物"><i data-icon="paw"></i><span data-i18n="petToggle">動物</span><span class="switch"></span></button>
       </div>
     </div>
 
     <div id="animalCard" class="animal-card" hidden role="region" aria-label="校園萌寵觀察卡"></div>
 
-    <button class="mobile-index chip-button" id="openIndex"><i data-icon="list"></i>地標索引 (14)</button>
+    <button class="mobile-index chip-button" id="openIndex"><i data-icon="list"></i><span data-i18n="mobileIndex">地標索引 (14)</span></button>
 
     <div class="map-controls">
       <button id="compass" title="轉向正北" aria-label="轉向正北">
@@ -736,16 +782,16 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
         <button aria-label="放大" title="放大 (+)" id="zoomIn"><i data-icon="plus"></i></button>
         <button aria-label="縮小" title="縮小 (-)" id="zoomOut"><i data-icon="minus"></i></button>
       </div>
-      <button class="reset" id="reset" title="重設為全景視角 (Home)"><i data-icon="expand"></i><span>回到全景</span></button>
+      <button class="reset" id="reset" title="重設為全景視角 (Home)"><i data-icon="expand"></i><span data-i18n="resetBtn">回到全景</span></button>
     </div>
 
-    <div class="scene-note"><span></span>梅岡 5.4 公頃紅土台地立體模型・右鍵可平移</div>
+    <div class="scene-note"><span></span><em style="font-style:normal" data-i18n="sceneNote">梅岡 5.4 公頃紅土台地立體模型・右鍵可平移</em></div>
 
     <div class="tour">
       <button id="play" class="play" aria-label="播放校園漫遊" title="播放校園漫遊"><i data-icon="play"></i></button>
       <div class="tour-info">
         <div class="tour-head">
-          <div class="tour-title">校園漫遊</div>
+          <div class="tour-title" data-i18n="tourTitle">校園漫遊</div>
           <div class="route-pills" role="group" aria-label="選擇漫遊路線" id="routePills"></div>
         </div>
         <div class="tour-sub" id="tourSub">校門椰林大道經蘊慧樓至田徑場</div>
@@ -765,14 +811,14 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
 
   <aside id="sidebar" aria-label="校園地標索引">
     <div class="side-head">
-      <div><small>CAMPUS LANDMARKS</small><h2>地標索引</h2></div>
+      <div><small>CAMPUS LANDMARKS</small><h2 id="sideTitle" data-i18n="sideIndex">地標索引</h2></div>
       <span class="count" id="count">14</span>
       <button class="icon-button mobile-close" id="closeIndex" title="關閉索引" aria-label="關閉索引"><i data-icon="x"></i></button>
     </div>
 
     <div class="progress-strip" id="progressStrip" title="點選 3D 模型或索引清單以收集全部 14 處校園地標">
       <div class="progress-head">
-        <span>梅岡探索集章</span>
+        <span data-i18n="progressLabel">梅岡探索集章</span>
         <strong id="progressText">0 / 14 處</strong>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -787,28 +833,28 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
         </label>
       </div>
       <div class="filters" aria-label="依地標類別篩選">
-        <button data-filter="all" aria-pressed="true">全部</button>
-        <button data-filter="academic" aria-pressed="false">教學行政</button>
-        <button data-filter="culture" aria-pressed="false">藝文實習</button>
-        <button data-filter="outdoor" aria-pressed="false">運動綠景</button>
-        <button data-filter="around" aria-pressed="false">門戶周邊</button>
+        <button data-filter="all" aria-pressed="true" data-i18n="catAll">全部</button>
+        <button data-filter="academic" aria-pressed="false" data-i18n="catAcademic">教學行政</button>
+        <button data-filter="culture" aria-pressed="false" data-i18n="catCulture">藝文實習</button>
+        <button data-filter="outdoor" aria-pressed="false" data-i18n="catOutdoor">運動綠景</button>
+        <button data-filter="around" aria-pressed="false" data-i18n="catAround">門戶周邊</button>
       </div>
       <div class="place-list" id="placeList"></div>
       <div class="empty-state" id="emptyState" hidden>
-        <div>找不到符合條件的校園地標</div>
-        <button type="button" id="resetSearchBtn">顯示全部 14 處地標</button>
+        <div data-i18n="emptyMsg">找不到符合條件的校園地標</div>
+        <button type="button" id="resetSearchBtn" data-i18n="emptyBtn">顯示全部 14 處地標</button>
       </div>
       <div class="locator">
         <div class="locator-title">
-          <span class="locator-title-left"><i data-icon="locate"></i><h3>地理位置與交通</h3></span>
-          <button type="button" class="story-jump" id="openTransit" style="padding:3px 8px;font-size:11px">交通指南</button>
+          <span class="locator-title-left"><i data-icon="locate"></i><h3 data-i18n="locTitle">地理位置與交通</h3></span>
+          <button type="button" class="story-jump" id="openTransit" style="padding:3px 8px;font-size:11px" data-i18n="transitBtn">交通指南</button>
         </div>
         <a class="mini-map" id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=桃園市立楊梅高級中等學校" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟楊梅高中">
           <canvas id="mini"></canvas>
           <span class="pin-mark"><i data-icon="pinFill"></i></span>
           <span class="external"><i data-icon="external"></i></span>
         </a>
-        <p><span>桃園市楊梅區高獅路 5 號</span><span>台鐵楊梅站轉乘 10 分鐘</span></p>
+        <p><span data-i18n="addrText">桃園市楊梅區高獅路 5 號</span><span data-i18n="railText">台鐵楊梅站轉乘 10 分鐘</span></p>
       </div>
     </div>
 
@@ -817,15 +863,15 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
 </main>
 
 <footer>
-  <span class="foot-left"><span class="live-dot"></span>3D 互動圖誌・14 處校園與周邊地標</span>
+  <span class="foot-left"><span class="live-dot"></span><span data-i18n="footLeft">3D 互動圖誌・14 處校園與周邊地標</span></span>
   <div class="gestures">
-    <span><i data-icon="mouse"></i>左鍵旋轉・右鍵平移</span><b>·</b>
-    <span><i data-icon="zoom"></i>滾輪縮放</span><b>·</b>
-    <span><i data-icon="hand"></i>點選模型或標籤</span><b>·</b>
-    <span>[ / ] 切換地標</span>
+    <span><i data-icon="mouse"></i><em style="font-style:normal" data-i18n="gestDrag">左鍵旋轉・右鍵平移</em></span><b>·</b>
+    <span><i data-icon="zoom"></i><em style="font-style:normal" data-i18n="gestZoom">滾輪縮放</em></span><b>·</b>
+    <span><i data-icon="hand"></i><em style="font-style:normal" data-i18n="gestClick">點選模型或動物</em></span><b>·</b>
+    <span data-i18n="gestKeys">[ / ] 切換地標</span>
   </div>
   <div class="foot-right">
-    <button id="sources"><i data-icon="book"></i>圖資與來源</button>
+    <button id="sources"><i data-icon="book"></i><span data-i18n="sourcesBtn">圖資與來源</span></button>
   </div>
 </footer>
 
@@ -839,7 +885,7 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
 
 <dialog id="journal" aria-labelledby="journalTitle">
   <div class="journal-top">
-    <h2 id="journalTitle"><i data-icon="book"></i>梅岡校園誌</h2>
+    <h2 id="journalTitle"><i data-icon="book"></i><span data-i18n="journalTitle">梅岡校園誌</span></h2>
     <button id="journalClose" class="icon-button" aria-label="關閉校園誌"><i data-icon="x"></i></button>
   </div>
   <div class="journal-tabs" id="journalTabs" aria-label="校園誌章節"></div>
@@ -907,6 +953,7 @@ const drawings={
   eye:'<path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>',
   spark:'<path d="m12 3 1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3ZM19 3v3M20.5 4.5h-3M5 17v3M6.5 18.5h-3"/>',
   paw:'<circle cx="7.2" cy="8.8" r="1.8"/><circle cx="11.4" cy="6.6" r="1.8"/><circle cx="15.9" cy="8.2" r="1.8"/><circle cx="18.2" cy="12" r="1.6"/><path d="M12.2 12.2c-2.6 0-5 2.1-4.8 4.6.1 1.7 1.4 2.7 3 2.5 1.1-.1 1.5-.4 2.1-.4s1 .3 2.1.4c1.6.2 2.9-.8 3-2.5.2-2.5-2.6-4.6-5.4-4.6Z"/>',
+  download:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
   bus:'<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 15h.01M16 15h.01M6 18v3M18 18v3"/>',
   next:'<path d="m9 6 6 6-6 6"/>',
   back:'<path d="m14 6-6 6 6 6"/>',
@@ -915,6 +962,210 @@ const drawings={
 function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+drawings[name]+'</svg>'}
 function icons(root=document){root.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon))}
 icons();
+
+// 中英文雙語切換引擎（預設繁體中文，支援 localStorage 記憶）
+let lang=(()=>{try{return localStorage.getItem('ymhs_atlas_lang')==='en'?'en':'zh'}catch(_){return 'zh'}})();
+const UI_STR={
+  zh:{
+    docTitle:'楊梅高中 · 3D 校園圖誌 Campus Atlas',
+    brandName:'校園圖誌', navExplore:'地圖探索', navJournal:'校園誌', navJournalBadge:'7 章節',
+    navQuiz:'梅岡問答', navGuide:'操作指南', installApp:'安裝 App',
+    heroLoc:'桃園市 / 楊梅區・梅岡台地', heroTitle:'楊梅高中', heroTag:'3D 校園圖誌',
+    heroSub:'Taoyuan Municipal Yangmei Senior High School', heroMotto:'校訓：愛自己・愛學校・愛國家',
+    envBtn:'氣象', timeDawn:'晨曦', timeDay:'晴晝', timeDusk:'暮色', timeNight:'星夜',
+    camPersp:'透視', camIso:'等角', viewTop:'俯視', view3d:'立體', labelToggle:'地標標示',
+    seaSpring:'春櫻', seaSummer:'夏綠', seaAutumn:'秋楓', seaWinter:'冬雪',
+    weaSunny:'晴天', weaCloudy:'陰天', weaRain:'雨天', findPet:'尋找萌寵', petToggle:'動物',
+    mobileIndex:'地標索引 (14)', resetBtn:'回到全景',
+    sceneNote:'梅岡 5.4 公頃紅土台地立體模型・右鍵可平移', tourTitle:'校園漫遊',
+    sideIndex:'地標索引', sideDetail:'地標詳情', progressLabel:'梅岡探索集章',
+    searchPlaceholder:'搜尋校舍、圖書館、紅土、工場、咖啡…',
+    catAll:'全部', catAcademic:'教學行政', catCulture:'藝文實習', catOutdoor:'運動綠景', catAround:'門戶周邊',
+    emptyMsg:'找不到符合條件的校園地標', emptyBtn:'顯示全部 14 處地標',
+    locTitle:'地理位置與交通', transitBtn:'交通指南',
+    addrText:'桃園市楊梅區高獅路 5 號', railText:'台鐵楊梅站轉乘 10 分鐘',
+    footLeft:'3D 互動圖誌・14 處校園與周邊地標',
+    gestDrag:'左鍵旋轉・右鍵平移', gestZoom:'滾輪縮放', gestClick:'點選模型或動物', gestKeys:'[ / ] 切換地標',
+    sourcesBtn:'圖資與來源', journalTitle:'梅岡校園誌',
+    backToIndex:'返回索引', prevPlace:'上一處', nextPlace:'下一處',
+    factLoc:'所在位置', factScale:'空間規模', factYear:'重要紀事',
+    floorTitle:'空間與樓層導覽', readStory:'延伸探索校園誌',
+    petHoverHint:'點擊跟拍互動', petGoTo:'前往', petNext:'找下一隻 →', petCounter:'梅岡萌寵',
+    tourViewSpot:'查看',
+    guideTitle:'操作指南', sourcesTitle:'圖資與來源',
+    quizTitle:'梅岡校園知識挑戰', quizDoneTitle:'梅岡知識挑戰完成',
+    quizQPrefix:'第 ', quizQMid:' / ', quizQSuffix:' 題', quizScore:'目前得分：',
+    quizRight:'答對了！', quizWrong:'可惜差一點！', quizFly:'飛往 3D 模型查看',
+    quizNextBtn:'下一題 →', quizFinishBtn:'查看總成績', quizTotal:'總得分：',
+    quizRetry:'重新挑戰', quizReadJournal:'閱讀梅岡校園誌'
+  },
+  en:{
+    docTitle:'Yangmei High School · 3D Campus Atlas',
+    brandName:'Campus Atlas', navExplore:'Explore Map', navJournal:'Journal', navJournalBadge:'7 Chapters',
+    navQuiz:'Campus Quiz', navGuide:'Guide', installApp:'Install App',
+    heroLoc:'Taoyuan / Yangmei・Meigang Plateau', heroTitle:'Yangmei High', heroTag:'3D Campus Atlas',
+    heroSub:'Taoyuan Municipal Yangmei Senior High School', heroMotto:'Motto: Love Yourself・Love School・Love Country',
+    envBtn:'Scene', timeDawn:'Dawn', timeDay:'Day', timeDusk:'Dusk', timeNight:'Night',
+    camPersp:'3D Cam', camIso:'Iso', viewTop:'Top', view3d:'3D', labelToggle:'Labels',
+    seaSpring:'Spring', seaSummer:'Summer', seaAutumn:'Autumn', seaWinter:'Winter',
+    weaSunny:'Sunny', weaCloudy:'Cloudy', weaRain:'Rainy', findPet:'Find Pet', petToggle:'Pets',
+    mobileIndex:'Landmarks (14)', resetBtn:'Overview',
+    sceneNote:'5.4-ha Red-Soil Plateau 3D Model・Right-drag to Pan', tourTitle:'Walking Tour',
+    sideIndex:'Landmarks', sideDetail:'Details', progressLabel:'Campus Explorer',
+    searchPlaceholder:'Search halls, library, gallery, labs, cafe…',
+    catAll:'All', catAcademic:'Academic', catCulture:'Arts & Tech', catOutdoor:'Sports & Park', catAround:'Gate & Area',
+    emptyMsg:'No matching campus landmarks found', emptyBtn:'Show all 14 landmarks',
+    locTitle:'Location & Transit', transitBtn:'Transit',
+    addrText:'No. 5, Gaoshi Rd., Yangmei, Taoyuan', railText:'10 min from Yangmei TRA',
+    footLeft:'3D Interactive Atlas・14 Campus & Area Landmarks',
+    gestDrag:'Left-drag Orbit・Right-drag Pan', gestZoom:'Scroll Zoom', gestClick:'Click Building or Pet', gestKeys:'[ / ] Step Landmarks',
+    sourcesBtn:'Map & Sources', journalTitle:'Meigang Campus Journal',
+    backToIndex:'All Landmarks', prevPlace:'Prev', nextPlace:'Next',
+    factLoc:'Location', factScale:'Scale', factYear:'Milestone',
+    floorTitle:'Floor & Space Directory', readStory:'Read in Campus Journal',
+    petHoverHint:'Click to follow', petGoTo:'Visit ', petNext:'Next Pet →', petCounter:'Campus Pet',
+    tourViewSpot:'Inspect ',
+    guideTitle:'Controls & Guide', sourcesTitle:'Map Data & Sources',
+    quizTitle:'Meigang Campus Quiz', quizDoneTitle:'Quiz Completed',
+    quizQPrefix:'Q ', quizQMid:' / ', quizQSuffix:'', quizScore:'Score: ',
+    quizRight:'Correct!', quizWrong:'Almost there!', quizFly:'Fly to 3D ',
+    quizNextBtn:'Next →', quizFinishBtn:'See Results', quizTotal:'Final Score: ',
+    quizRetry:'Play Again', quizReadJournal:'Open Campus Journal'
+  }
+};
+const T_UI=k=>(UI_STR[lang]&&UI_STR[lang][k])||UI_STR.zh[k]||k;
+
+const LANDMARK_EN={
+  yun:{name:'Yunhui Hall',type:'Administration & Academic Hub',location:'South Main Gate Axis',floors:'4 Stories・Central Rotunda',year:'Rebuilt in 1992',
+    tags:['Principal & Admin Offices','Bilingual & Inquiry Labs','Signature Rotunda','Rooftop Solar PV'],
+    floorGuide:[['1F','Academic, Student & General Affairs, Rotunda Lobby'],['2F','Principal Office, Conference Room, Counseling & Skybridge'],['3F','Bilingual Experimental & Inquiry Practice Classrooms'],['4F','Computer Labs, Environmental Education Center & Solar Array']],
+    desc:'Facing the Royal Palm Boulevard and campus roundabout, Yunhui Hall serves as the primary administrative and academic gateway on the south wing.',
+    noteTitle:'Palm Boulevard & Central Rotunda',noteText:'Walking north from Gaoshi Rd. gate along twin rows of Royal Palms leads straight to Yunhui Hall’s iconic cylindrical lobby.'},
+  yue:{name:'Yuezhi Hall',type:'Comprehensive Hall & New Library',location:'North Side of Central Courtyard',floors:'5-Story Comprehensive Building',year:'Completed Dec 2021',
+    tags:['Next-Gen Library','Grades 10–11 Classrooms','2F Skybridge Link','Student-Voted Name'],
+    floorGuide:[['1F','High-Ceiling Lobby, Reading Plaza & Showcase Area'],['2F','New Campus Library Main Hall & South Skybridge'],['3–4F','General Classrooms with Wind-Protected Breezy Corridors'],['5F','Classrooms, Seminar Rooms & North Track View']],
+    desc:'Rebuilt in place and inaugurated in December 2021, Yuezhi Hall unites bright modern classrooms with a spacious new library voted on by faculty and students.',
+    noteTitle:'Knowledge Core Between Courtyard & Track',noteText:'South-facing corridors overlook the tranquil courtyard gardens, while north windows open onto ancient banyan canopies and the 400m track.'},
+  yu:{name:'Yufeng Hall',type:'West Wing Academic & Counseling',location:'West Edge of Courtyard',floors:'3 Stories',year:'West Courtyard Academic Wing',
+    tags:['General & Subject Rooms','Health Center','Club Spaces','Rooftop Solar'],
+    floorGuide:[['1F','Health Center, Student Support & Club Activity Rooms'],['2F','Homeroom Classrooms & Faculty Offices'],['3F','Classrooms, Rehearsal Rooms & Rooftop Solar Panels']],
+    desc:'Extending north-south along the west courtyard edge, Yufeng Hall houses homerooms, the health center, and student club spaces shielded from outer streets.',
+    noteTitle:'Quiet Western Acoustic Buffer',noteText:'Rotate the 3D model to see how Yufeng Hall buffers the central courtyard from Meigang Lane traffic outside.'},
+  ying:{name:'Yingxi Hall',type:'East Wing Teaching Building',location:'East Courtyard・Along Gaoshi Rd.',floors:'4 Stories',year:'East Courtyard Academic Wing',
+    tags:['Homerooms & Studios','Morning Sun Facade','Next to Red-Soil Gallery','Open Inner Corridor'],
+    floorGuide:[['1F','East Lobby, Classrooms & Barrier-Free Access'],['2–3F','General Classrooms & Study Rooms'],['4F','Specialized Rooms Facing the Eastern Morning Sunrise']],
+    desc:'Standing opposite Yufeng Hall on the east wing, Yingxi Hall welcomes the first morning sunlight across Gaoshi Road. Switch to Dawn mode to watch golden rays hit its facade.',
+    noteTitle:'Parallel to Gaoshi Road',noteText:'Switch to Top view to clearly see how Yingxi Hall aligns neatly with Gaoshi Road while opening inward to the courtyard.'},
+  ri:{name:'Rixin Hall',type:'Grade 12 & Arts Specialty Building',location:'Northwest Slope・Meigang Lane',floors:'6 Stories・Circular Tower',year:'Completed June 2014',
+    tags:['Grade 12 Classrooms','Music & Fine Arts','Home Economics','Circular Corner Tower'],
+    floorGuide:[['1F','Sports Equipment Room & Arts Exhibition Lobby'],['2–3F','Cooking, Home Economics, Music & Performing Arts'],['4F','Visual Arts Studio & Health Education Room'],['5–6F','Senior Classrooms & Panoramic Circular Tower']],
+    desc:'Completed in 2014 for the school’s 66th anniversary, the 6-story Rixin Hall aligns with Meigang Lane and features a signature circular tower overlooking Yangmei.',
+    noteTitle:'Northwest Landmark Aligned with the Terrain',noteText:'Its angled footprint follows Meigang Lane, offering sweeping views over the athletics track and Yangmei town center.'},
+  qiming:{name:'Qiming Hall・Red-Soil Gallery',type:'Arts Gallery & Study Center',location:'Southeast of Yunhui Hall',floors:'5 Stories・1 Basement',year:'Named After Qiming Junior High',
+    tags:['4F Red-Soil Art Space','5F Multi-Purpose Auditorium','1F Study Hall','School History Room'],
+    floorGuide:[['1F','Reading & Self-Study Hall (Xiyue Hall)'],['2–3F','School History Archive & Language Support Rooms'],['4F','Red-Soil Art Space (Faculty, Student & Alumni Exhibitions)'],['5F','Multi-Purpose Auditorium for Wind Band & Lectures']],
+    desc:'Named in honor of the pre-1968 Qiming Junior High on this site, Qiming Hall features the renowned 4F Red-Soil Art Space inspired by Taoyuan’s laterite plateau.',
+    noteTitle:'Campus Art Museum Born from Red Soil',noteText:'Look at the terracotta red-soil geological strata along the base of our 3D model—it directly echoes the gallery’s name.'},
+  tech:{name:'Engineering & Living Tech Halls',type:'CS, Electronics & Maker Labs',location:'West of Track・North of Yufeng Hall',floors:'2–3 Story Workshop Complex',year:'Vocational Track Since 1974',
+    tags:['9 CS & Electronics Labs','MCU & IoT Workshops','Woodworking & Maker Space','Rooftop Solar PV'],
+    floorGuide:[['1F','Basic Electricity, Basic Electronics & Woodworking Maker Lab'],['2F','Electronic Circuits, Digital Logic & Single-Chip MCU Lab'],['3F','Computer Networking, Programming, Chip Design & Microcomputer Labs']],
+    desc:'The hands-on hub of Yangmei High’s dual general-and-vocational education since 1974, housing nine specialized workshops for Computer Science and Electronics programs.',
+    noteTitle:'Dual Academic & Vocational Strength',noteText:'Students master coding, circuits, IoT, and maker fabrication here under solar-paneled roofs.'},
+  hall:{name:'Auditorium & Activity Center',type:'Assemblies, Performances & Wrestling Hall',location:'East Side of Main Gate',floors:'High-Span Vaulted Roof',year:'Built 1977・Renovated',
+    tags:['Graduation & Assemblies','Club Showcase Stage','Wrestling & Fitness Hall','Vaulted Metal Roof'],
+    floorGuide:[['Main Hall','High-Span Vaulted Stage for Ceremonies & Club Showcases'],['Annex','Wrestling Training Hall, Gym & Athletics Office']],
+    desc:'Positioned just inside the main gate to the right, the vaulted-roof auditorium supports graduation ceremonies, club showcases, and indoor athletics training.',
+    noteTitle:'First Landmark Inside the Main Gate',noteText:'Originally completed in 1977 and updated over the decades, it anchors campus-wide celebrations and sports training.'},
+  courtyard:{name:'Meigang Courtyard',type:'Green Heart・Eight Scenic Spots',location:'Enclosed by Four Main Halls',floors:'Open Garden・2-Story Skybridge',year:'Featured in Eight Scenic Spots',
+    tags:['Eight Scenic Spots: Courtyard','Mirror Pond & Lotus Pond','Central Skybridge','Pergolas & Shade Trees'],
+    floorGuide:[['Center','2-Story Covered Skybridge Linking Yunhui & Yuezhi Halls'],['Ponds','Mirror Pond & Flowing Lotus Pond with Swimming Ducks'],['Garden','East & West Lawns, Shade Trees & Wooden Pergolas']],
+    desc:'Framed by Yunhui, Yuezhi, Yufeng, and Yingxi Halls, this peaceful garden courtyard features twin ponds, pavilions, and lush lawns—home to our 3D penguins, pandas, and ducks.',
+    noteTitle:'Ponds, Pines & Daily Campus Life',noteText:'Zoom in to spot shimmering water ripples, lotus pads, and cute animals strolling across the grass.'},
+  banyan:{name:'Banyan Avenue & Grandstand',type:'Green Tunnel・Eight Scenic Spots',location:'North of Yuezhi Hall・South of Track',floors:'Ancient Banyan Row & Tensile Canopy',year:'Planted Since Founding Era',
+    tags:['Eight Scenic Spots: Banyan Ave','White Tensile Canopy Stand','Waving Campus Flagpole','Wooden Benches'],
+    floorGuide:[['South','Over 20 Ancient Banyan Trees Forming a Cool Green Tunnel'],['Center','Streamlined White Curved Grandstand Canopy & Terraced Seating'],['North','Flagpole Plaza Facing the 400m Athletics Track']],
+    desc:'Over twenty decades-old banyan trees weave a shaded green corridor between classrooms and sports fields, crowned by the sleek white tensile-canopy reviewing stand.',
+    noteTitle:'Iconic Green Divider in Satellite View',noteText:'Compare with Google Satellite imagery to spot the unmistakable white curved canopy and deep-green banyan row.'},
+  field:{name:'Athletics Track & Courts',type:'400m Track & Multi-Sport Field',location:'North Open Plateau',floors:'400m Red Track & Central Courts',year:'Renovated Jan 2023',
+    tags:['400m Red Athletics Track','6 Basketball/Volleyball Courts','East Tennis Courts','High-Mast Floodlights'],
+    floorGuide:[['Outer Ring','Standard 400m Track, Finish Line & Long-Jump Sand Pit'],['Infield','Six Basketball/Volleyball Courts & Turf Activity Field'],['East End','Two Outdoor Tennis Courts with Nets']],
+    desc:'The expansive 400-meter red athletics track defines Yangmei High from above. Fully renovated in January 2023, it shines brilliantly under floodlights in Night mode.',
+    noteTitle:'Cradle of National Champions',noteText:'Home training ground for Yangmei High’s renowned athletics, judo, wrestling, and taekwondo teams—plus Rudolph the Reindeer in 3D!'},
+  solar:{name:'Solar Covered Courts',type:'All-Weather Green-Energy Courts',location:'North Edge of Track・Meigang Lane',floors:'Twin Solar Steel Canopies',year:'Completed Dec 2023',
+    tags:['Solar Power Canopy Roof','5 All-Weather Courts','Steel Truss Lighting','Net-Zero Campus'],
+    floorGuide:[['North Canopy','Two All-Weather Courts Under Large-Span Solar PV Array'],['South Canopy','Three Standard Courts with Steel Trusses & Overhead Lamps']],
+    desc:'Completed in late 2023 along the north rim of the track, these twin solar-roofed pavilions generate clean energy while keeping basketball and volleyball playable rain or shine.',
+    noteTitle:'Modern Sustainability Landmark',noteText:'Easily recognized on satellite maps as two neat dark-blue solar grids above the north curve of the track.'},
+  gate:{name:'Gaoshi Gate & Palm Boulevard',type:'Main Entrance・Eight Scenic Spots Start',location:'No. 5 Gaoshi Rd. to Roundabout',floors:'Gate Pillars・Hero Slope・Palm Ave',year:'Campus Gateway Since 1968',
+    tags:['No. 5 Gaoshi Rd. Main Gate','Royal Palm Boulevard','Meigang Stone & Monument','Hero Slope & Ding Garden'],
+    floorGuide:[['Entrance','Main Gate Pillars, Guardhouse & Yangmei High Bus Stop'],['Midway','Twin Rows of Royal Palms & Principal Shih’s Ding Garden'],['Roundabout','Yunhui Front Plaza & Campus Motto Monument']],
+    desc:'Every school day begins at No. 5 Gaoshi Road. Ascending Hero Slope through the main gate, twin Royal Palm rows frame the Meigang Monument and Yunhui Rotunda.',
+    noteTitle:'Where Every Student’s Morning Begins',noteText:'Combines three of the Eight Scenic Spots—Hero Slope, Meigang Stone, and Ding Garden—right along the entry axis.'},
+  around:{name:'Meigang Neighborhood',type:'Gaoshi Rd. & Meigang Lane Context',location:'Northeast, South & Northwest Perimeter',floors:'Roastery Cafe・Coffee Farm・Community',year:'Calibrated to Google Maps',
+    tags:['Hunter Kaffe Roastery','Yuming Coffee Farm','Meizhong Community','Meigang Lane Bus Stops'],
+    floorGuide:[['Northeast','Hunter Kaffe Viennese Roastery Concept Store at Gaoshi Corner'],['South','Yuming Coffee Farm & Lush Plateau Slopes on Gaoshi Rd.'],['Northwest','Meizhong Residential Community & Dual Transit Bus Stops']],
+    desc:'Faithfully reflects surrounding Google Maps spots: Hunter Kaffe roastery at the northeast corner, Yuming Coffee Farm to the south, and Meizhong community along Meigang Lane.',
+    noteTitle:'Coffee Aroma & Hillside Living',noteText:'Watch yellow campus buses and local cars cruising along Gaoshi Road and Meigang Lane in our live 3D model.'}
+};
+
+const ROUTE_EN={
+  classic:{name:'Classic Axis',full:'Classic Campus Axis',summary:'Main Gate Palms via Yunhui Hall to Track',
+    stages:['Gaoshi Gate & Royal Palm Boulevard','Yunhui Roundabout & Campus Monument','Yufeng West Shaded Walkway','Yuezhi Library & Banyan Avenue','White Canopy Stand & 400m Track']},
+  eight:{name:'8 Scenics',full:'Eight Scenic Spots Trail',summary:'Hero Slope, Meigang Stone, Courtyard Ponds & Banyans',
+    stages:['Hero Slope Start, Gate & Ding Garden','Roundabout & Meigang Stone','Central Courtyard Mirror & Lotus Ponds','Through Yuezhi Hall to Ancient Banyans','Flagpole Plaza Overlooking the Track']},
+  arts:{name:'Arts Wing',full:'Auditorium & Red-Soil Arts Walk',summary:'Gate via Auditorium & Red-Soil Gallery to Library',
+    stages:['Vaulted Auditorium & Activity Center','Yunhui South Plaza Toward East Wing','Qiming Hall 4F Red-Soil Art Space','Yingxi Hall Morning Sun Corridor','Yuezhi New Library North Gallery']},
+  athletic:{name:'Tech & Sports',full:'Labs & Solar Courts Loop',summary:'Engineering Halls via Rixin Hall to Solar Courts',
+    stages:['North of Yufeng to Engineering Labs','Rixin Hall Plaza & Circular Tower','Northwest Curve of 400m Athletics Track','South Gallery of Solar Covered Courts','North Green-Energy Sports Park']}
+};
+
+const ANIMAL_EN={
+  'penguin-cap':{species:'Penguin',name:'Captain Bobo Penguin',home:'Courtyard・Mirror Pond',bio:'Wearing a bright red scarf, Captain Bobo waddles happily between Mirror Pond and Lotus Pond—and speeds up excitedly whenever it rains or snows!'},
+  'penguin-2':{species:'Penguin',name:'Icy Penguin',home:'Courtyard・Lotus Pond',bio:'Follows behind Captain Bobo inspecting the lotus pond, flapping tiny wings whenever the class bell rings.'},
+  'penguin-3':{species:'Penguin',name:'Snowy Penguin',home:'Solar Covered Courts',bio:'Smart penguin who loves hanging out under the solar court canopy, cheering on basketball players.'},
+  'penguin-4':{species:'Penguin',name:'Chubby Chick Penguin',home:'North Track Curve',bio:'The tiniest member of the penguin squad with the fastest waddle, cheering for track sprinters.'},
+  'koala-1':{species:'Koala',name:'Yoyo Koala',home:'Banyan Avenue Shade',bio:'Adores the cool shade beneath the ancient banyan trees and often pauses by wooden benches for a relaxed head-bob.'},
+  'koala-2':{species:'Koala',name:'Momo Koala',home:'West Grandstand Walk',bio:'Strolls slowly between Yuezhi Library and Banyan Avenue as the campus’s favorite lunch-break buddy.'},
+  'koala-3':{species:'Koala',name:'Mei Koala',home:'Palm Ave・Ding Garden',bio:'Greets students climbing Hero Slope every morning from beside Principal Shih’s Ding Garden.'},
+  'panda-1':{species:'Giant Panda',name:'Tuantuan Panda',home:'Courtyard West Lawn',bio:'Never seen without a fresh green bamboo stalk, munching happily on the quiet central courtyard lawn.'},
+  'panda-2':{species:'Giant Panda',name:'Momo Ink Panda',home:'Courtyard East・Arts Side',bio:'Naturally styled in ink-wash black and white, often lingering near the Red-Soil Art Space.'},
+  'panda-3':{species:'Giant Panda',name:'Bamboo Panda',home:'Rixin & Engineering Plaza',bio:'Explores the plaza near Rixin Hall’s circular tower and peeks curiously at engineering workshops.'},
+  'reindeer-1':{species:'Reindeer',name:'Captain Rudolph',home:'400m Athletics Track',bio:'Jogs gracefully around the renovated 400m red track every day—his bright red nose glows extra warm in Night and Winter modes!'},
+  'reindeer-2':{species:'Reindeer',name:'Starlight Reindeer',home:'Track Central Turf',bio:'Trots across the infield grass near the long-jump pit, looking magical under Autumn leaves and Winter snow.'},
+  'reindeer-3':{species:'Reindeer',name:'Meigang Fawn',home:'South Pine Slope',bio:'Gentle forest deer strolling peacefully along the shaded southwest walkways near Yunhui Hall.'},
+  'shiba-1':{species:'Campus Shiba',name:'A-Mei Shiba',home:'Gaoshi Gate & Palm Ave',bio:'Our super-friendly campus Shiba Inu whose curly tail wags like a propeller welcoming everyone at the main gate!'},
+  'shiba-2':{species:'Campus Shiba',name:'Gaoshi Shiba',home:'Yingxi East Walkway',bio:'Energetic patrol pup who loves soaking up early Dawn sunlight along Yingxi Hall and Gaoshi Road.'},
+  'duck-1':{species:'Pond Duckling',name:'Mirror Pond Duck',home:'Courtyard・Mirror Pond',bio:'Resident swimmer of Mirror Pond, gliding in gentle circles across shimmering reflections.'},
+  'duck-2':{species:'Pond Duckling',name:'Lotus Pond Duck',home:'Courtyard・Lotus Pond',bio:'Paddles happily between green lily pads and pink lotus buds in front of the Academic Affairs office.'}
+};
+
+const GUIDE_EN=[
+  ['mouse','Orbit, Pan & Click Anything','Left-drag to orbit the 3D campus; right-drag (or Shift + left-drag) to pan. Click any building or strolling animal to zoom in and explore!'],
+  ['sunrise','Time, Seasons & Weather Combos','Mix 4 times of day (Dawn/Day/Dusk/Night), 4 seasons (Spring cherry blossoms, Summer fireflies, Autumn maples, Winter snow) and Sunny/Cloudy/Rainy weather.'],
+  ['paw','Follow 17 Cute 3D Campus Pets','Penguins, koalas, pandas, Rudolph the reindeer, Shiba pups, and pond ducks roam the campus. Click any pet or tap "Find Pet" to follow them live!'],
+  ['eye','Isometric, Perspective & Top Views','Toggle between classic architectural isometric view, immersive 3D perspective camera, and north-up Top view to match Google Satellite maps.'],
+  ['route','4 Guided Walking Tours','Pick Classic Axis, 8 Scenics, Arts Wing, or Tech & Sports at the bottom bar with 1.8× speed and clickable stop highlights.'],
+  ['book','7-Chapter Journal, Quiz & PWA','Read the Campus Journal (anthem, history, clubs, pet field guide), take the 8-question Quiz, or install this page as an offline PWA app!']
+];
+
+const QUIZ_EN=[
+  {q:'Which building houses the 4F "Red-Soil Art Space", named after Yangmei’s iconic laterite plateau?',opts:['Qiming Hall','Rixin Hall','Yunhui Hall','Engineering Hall'],exp:'The 4F Red-Soil Art Space is inside Qiming Hall on the southeast side, hosting regular faculty, student, and alumni exhibitions.'},
+  {q:'Which 5-story comprehensive building and new library was completed in Dec 2021 and named by student vote?',opts:['Yingxi Hall','Yufeng Hall','Yuezhi Hall','Yunhui Hall'],exp:'Yuezhi Hall sits at the north heart of the courtyard, connecting classrooms and the new library via a 2F skybridge to Yunhui Hall.'},
+  {q:'Since 1974, Yangmei High has offered vocational programs alongside its general track. Which cluster do they belong to?',opts:['Hospitality','Electrical & Electronics (CS & Electronics)','Business Admin','Commercial Design'],exp:'The Engineering Halls house nine specialized labs for Computer Science and Electronics, covering networking, MCUs, circuits, and IoT.'},
+  {q:'Which of the "Eight Scenic Spots" forms a lush green tunnel between Yuezhi Hall and the 400m athletics track?',opts:['Palm Plaza','Banyan Avenue','Starlight Stand','Red-Soil Path'],exp:'Planted in the early founding era, Banyan Avenue’s ancient canopies bridge the academic courtyard and the northern sports complex.'},
+  {q:'Who served as the first provincial principal in 1968, wrote the school motto, and penned the Yangmei High school anthem?',opts:['Chang Fang-Chieh','Shih Chen-Ting','Chung Hsiang-Hua','Lin Kuei-Feng'],exp:'Principal Shih Chen-Ting established the motto "Love Yourself, Love School, Love Country" and wrote the anthem; Ding Garden honors his legacy.'},
+  {q:'Completed in Dec 2023 directly north of the 400m track, what new green-energy facility stands out as twin dark grids on satellite maps?',opts:['Indoor Pool','Underground Garage','Solar Covered Courts','Botanical Greenhouse'],exp:'The twin Solar Covered Courts shield five all-weather basketball and volleyball courts while generating clean solar power.'},
+  {q:'Which pair of water features in the central courtyard are celebrated among the "Eight Scenic Spots"?',opts:['Mirror Pond & Flowing Lotus Pond','Swan Lake & Crescent Spring','Frog Pond & Jade Lake','Egret Pond & Fountain'],exp:'Mirror Pond and Flowing Lotus Pond bring tranquil water reflections to the courtyard—and host two swimming 3D ducklings in our model!'},
+  {q:'What interdisciplinary required course at Yangmei High teaches students to turn researched data into clear visual infographics?',opts:['Visual Information Synthesis','Classical Poetry Chanting','Mountain Tea Roasting','Drone Mapping'],exp:'"Visual Information Synthesis" combines humanities, STEM, and design thinking to cultivate modern information literacy.'}
+];
+
+function L_OBJ(l){return lang==='en'&&LANDMARK_EN[l.id]?{...l,...LANDMARK_EN[l.id]}:l}
+function R_OBJ(r){
+  if(lang!=='en'||!ROUTE_EN[r.id])return r;
+  const en=ROUTE_EN[r.id];
+  return {...r,name:en.name,full:en.full,summary:en.summary,stages:r.stages.map((s,i)=>[s[0],en.stages[i]||s[1],s[2]])};
+}
+function A_OBJ(info){return lang==='en'&&ANIMAL_EN[info.id]?{...info,...ANIMAL_EN[info.id]}:info}
 
 const landmarks=[
   {
@@ -2101,7 +2352,9 @@ try{const saved=JSON.parse(localStorage.getItem('ymhs_atlas_visited')||'[]');if(
 function saveVisited(){try{localStorage.setItem('ymhs_atlas_visited',JSON.stringify([...visitedSet]))}catch(_){}}
 function updateProgressUI(){
   const n=visitedSet.size, tot=landmarks.length;
-  $('progressText').textContent=n===tot?'全數集滿 '+tot+' / '+tot+' 處！':n+' / '+tot+' 處';
+  $('progressText').textContent=lang==='en'
+    ?(n===tot?'Completed '+tot+' / '+tot+'!':n+' / '+tot+' visited')
+    :(n===tot?'全數集滿 '+tot+' / '+tot+' 處！':n+' / '+tot+' 處');
   $('progressFill').style.width=(n/tot*100)+'%';
   document.querySelectorAll('.place-item').forEach(b=>b.classList.toggle('visited',visitedSet.has(b.dataset.place)));
 }
@@ -2499,8 +2752,7 @@ function setCameraMode(isPersp){
   if(isPersp&&planView)setPlan(false);
   const b=$('cameraMode');
   b.setAttribute('aria-pressed',String(isPersp));
-  b.querySelector('span').textContent=isPersp?'等角':'透視';
-  b.title=isPersp?'切換為經典等角模型鏡頭':'切換為立體景深透視鏡頭';
+  b.querySelector('span').textContent=isPersp?T_UI('camIso'):T_UI('camPersp');
   dirty=true;
 }
 $('cameraMode').onclick=()=>setCameraMode(!perspMode);
@@ -2580,14 +2832,14 @@ function tourCamera(now=false){
   if(now)setCamera(p);else fly(p,820);
 }
 function timeUI(){
-  const route=tourRoutes[routeIdx], dur=route.duration, sec=Math.min(dur,Math.floor(elapsed));
+  const route=R_OBJ(tourRoutes[routeIdx]), dur=route.duration, sec=Math.min(dur,Math.floor(elapsed));
+  $('routeLabel').textContent=route.full;
   $('clock').innerHTML='00:'+String(sec).padStart(2,'0')+' <em>/ 00:'+String(dur).padStart(2,'0')+'</em>';
   $('seek').value=elapsed;$('seek').style.setProperty('--fill',elapsed/dur*100+'%');
-  $('seek').setAttribute('aria-valuetext',Math.floor(elapsed)+' 秒，共 '+dur+' 秒');
   if(!trail.visible){$('tourSub').textContent=route.summary;return}
   const stageRow=route.stages.find(([limit])=>elapsed<limit)||route.stages.at(-1);
   const spotId=stageRow[2];
-  $('tourSub').innerHTML='<span>'+stageRow[1]+'</span>'+(spotId&&byId[spotId]?'<button type="button" class="tour-stop-chip" data-tour-spot="'+spotId+'">查看'+byId[spotId].name+'</button>':'');
+  $('tourSub').innerHTML='<span>'+stageRow[1]+'</span>'+(spotId&&byId[spotId]?'<button type="button" class="tour-stop-chip" data-tour-spot="'+spotId+'">'+T_UI('tourViewSpot')+L_OBJ(byId[spotId]).name+'</button>':'');
 }
 $('tourSub').addEventListener('click',e=>{const b=e.target.closest('[data-tour-spot]');if(b)select(b.dataset.tourSpot)});
 function setPlaying(on){
@@ -2718,7 +2970,7 @@ function setHovered(id,clientX=null,clientY=null){
   }
   const tip=$('hoverTip');
   if(valid&&clientX!==null&&!small()){
-    const l=byId[valid];
+    const l=L_OBJ(byId[valid]);
     tip.innerHTML=l.name+'<small>'+l.type+'</small>';
     tip.style.left=Math.min(window.innerWidth-190,clientX)+'px';
     tip.style.top=Math.max(28,clientY)+'px';
@@ -2735,9 +2987,11 @@ function applyFilter(kind=landmarkFilter){
   const q=searchQuery.trim().toLowerCase();
   let count=0;
   document.querySelectorAll('.place-item').forEach(b=>{
-    const l=byId[b.dataset.place];
-    const catMatch=kind==='all'||l.cat===kind;
-    const textMatch=!q||[l.name,l.type,l.location,l.desc,...l.tags].some(s=>s.toLowerCase().includes(q));
+    const raw=byId[b.dataset.place], en=LANDMARK_EN[b.dataset.place];
+    const catMatch=kind==='all'||raw.cat===kind;
+    const pool=[raw.name,raw.type,raw.location,raw.desc,...raw.tags];
+    if(en)pool.push(en.name,en.type,en.location,en.desc,...en.tags);
+    const textMatch=!q||pool.some(s=>s.toLowerCase().includes(q));
     b.hidden=!(catMatch&&textMatch);
     if(!b.hidden)count++;
   });
@@ -2758,38 +3012,38 @@ function stepSelection(delta){
 }
 
 function renderDetail(){
-  const idx=landmarks.findIndex(x=>x.id===selection), l=landmarks[idx];
+  const idx=landmarks.findIndex(x=>x.id===selection), l=L_OBJ(landmarks[idx]);
   $('indexBody').hidden=true;$('detail').hidden=false;
   $('sidebar').classList.add('details-mode');
-  $('sidebar').querySelector('h2').textContent='地標詳情';
+  $('sidebar').querySelector('h2').textContent=T_UI('sideDetail');
   $('count').textContent=String(idx+1).padStart(2,'0')+' / '+String(landmarks.length).padStart(2,'0');
   const floorHTML=l.floorGuide?.length
-    ? '<section class="floor-guide"><h4><i>'+icon('layers')+'</i>空間與樓層導覽</h4><div class="floor-list">'+
+    ? '<section class="floor-guide"><h4><i>'+icon('layers')+'</i>'+T_UI('floorTitle')+'</h4><div class="floor-list">'+
       l.floorGuide.map(([fl,txt])=>'<div class="floor-row"><b>'+fl+'</b><span>'+txt+'</span></div>').join('')+
       '</div></section>'
     : '';
   $('detail').innerHTML=
     '<div class="detail-topbar">'+
-      '<button class="detail-nav" id="backToIndex"><i>'+icon('back')+'</i>返回索引</button>'+
+      '<button class="detail-nav" id="backToIndex"><i>'+icon('back')+'</i>'+T_UI('backToIndex')+'</button>'+
       '<div class="detail-step">'+
-        '<button type="button" id="prevPlace" title="上一處地標 ([)"><i>'+icon('back')+'</i>上一處</button>'+
-        '<button type="button" id="nextPlace" title="下一處地標 (])">下一處<i>'+icon('next')+'</i></button>'+
+        '<button type="button" id="prevPlace" title="["><i>'+icon('back')+'</i>'+T_UI('prevPlace')+'</button>'+
+        '<button type="button" id="nextPlace" title="]">'+T_UI('nextPlace')+'<i>'+icon('next')+'</i></button>'+
       '</div>'+
     '</div>'+
-    '<img class="detail-img" src="'+thumbs[l.id]+'" alt="'+l.name+'立體模型">'+
+    '<img class="detail-img" src="'+thumbs[l.id]+'" alt="'+l.name+'">'+
     '<div class="detail-text">'+
       '<div class="detail-type"><i>'+icon('cube')+'</i>'+l.type+'</div>'+
       '<h3>'+l.name+'</h3>'+
       '<p>'+l.desc+'</p>'+
       '<div class="detail-tags">'+l.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
-      '<div class="detail-fact"><span>所在位置</span><b>'+l.location+'</b></div>'+
-      '<div class="detail-fact"><span>空間規模</span><b>'+l.floors+'</b></div>'+
-      '<div class="detail-fact"><span>重要紀事</span><b>'+l.year+'</b></div>'+
+      '<div class="detail-fact"><span>'+T_UI('factLoc')+'</span><b>'+l.location+'</b></div>'+
+      '<div class="detail-fact"><span>'+T_UI('factScale')+'</span><b>'+l.floors+'</b></div>'+
+      '<div class="detail-fact"><span>'+T_UI('factYear')+'</span><b>'+l.year+'</b></div>'+
       floorHTML+
       '<section class="field-note">'+
         '<h4>'+l.noteTitle+'</h4>'+
         '<p>'+l.noteText+'</p>'+
-        '<button class="story-jump" id="readStory"><i>'+icon('book')+'</i>延伸探索校園誌</button>'+
+        '<button class="story-jump" id="readStory"><i>'+icon('book')+'</i>'+T_UI('readStory')+'</button>'+
       '</section>'+
     '</div>';
   icons($('detail'));
@@ -2807,7 +3061,7 @@ function leaveDetail(){
   updateFocusRing(null);
   $('indexBody').hidden=false;$('detail').hidden=true;
   $('sidebar').classList.remove('details-mode','open');
-  $('sidebar').querySelector('h2').textContent='地標索引';
+  $('sidebar').querySelector('h2').textContent=T_UI('sideIndex');
   applyFilter(landmarkFilter);dirty=true;
 }
 
@@ -2843,7 +3097,7 @@ function focusAnimal(id){
   stage.parentElement.classList.add('focused');
   animalHalo.visible=true;
   animalHalo.position.set(actor.g.position.x,actor.yBase+.25,actor.g.position.z);
-  const info=actor.info;
+  const info=A_OBJ(actor.info);
   const idx=animalActors.findIndex(a=>a.info.id===id);
   const card=$('animalCard');
   card.innerHTML=
@@ -2854,10 +3108,10 @@ function focusAnimal(id){
     '</div>'+
     '<p>'+info.bio+'</p>'+
     '<div class="animal-card-actions">'+
-      '<span>梅岡萌寵 '+(idx+1)+' / '+animalActors.length+'</span>'+
+      '<span>'+T_UI('petCounter')+' '+(idx+1)+' / '+animalActors.length+'</span>'+
       '<div class="animal-card-btns">'+
-        '<button type="button" id="animalSpotBtn">前往'+byId[info.spot].name+'</button>'+
-        '<button type="button" id="nextAnimalBtn">找下一隻 →</button>'+
+        '<button type="button" id="animalSpotBtn">'+T_UI('petGoTo')+L_OBJ(byId[info.spot]).name+'</button>'+
+        '<button type="button" id="nextAnimalBtn">'+T_UI('petNext')+'</button>'+
       '</div>'+
     '</div>';
   icons(card);
@@ -2892,8 +3146,7 @@ $('animalSwitch').onclick=e=>{
 function setPlan(on){
   planView=on;const b=$('topView');
   b.setAttribute('aria-pressed',String(on));
-  b.querySelector('span').textContent=on?'立體':'俯視';
-  b.title=on?'切換立體全景':'切換正北俯視';
+  b.querySelector('span').textContent=on?T_UI('view3d'):T_UI('viewTop');
   if(on&&perspMode)setCameraMode(false);
 }
 function topView(){stopAnimalFollow();stopTour();leaveDetail();setPlan(true);fly(homeParams(0,Math.PI/2-.001))}
@@ -2924,8 +3177,8 @@ function setAnimalHover(aid,clientX=null,clientY=null){
   hoveredAnimalId=aid||null;
   const tip=$('hoverTip');
   if(aid&&animalById[aid]&&clientX!==null&&!small()){
-    const info=animalById[aid].info;
-    tip.innerHTML=info.emoji+' '+info.name+'<small>點擊跟拍互動</small>';
+    const info=A_OBJ(animalById[aid].info);
+    tip.innerHTML=info.emoji+' '+info.name+'<small>'+T_UI('petHoverHint')+'</small>';
     tip.style.left=Math.min(window.innerWidth-210,clientX)+'px';
     tip.style.top=Math.max(28,clientY)+'px';
     tip.hidden=false;
@@ -3231,15 +3484,30 @@ const guideRows=[
   ['route','四條主題漫遊路線','底部提供「經典中軸」、「八景巡禮」、「藝文東翼」與「技職運動」四條步行路線，漫遊途經站點還可直接點擊查看該地標詳情。'],
   ['book','七章節校園誌與 8 題梅岡問答','點選頂部「校園誌」閱讀校歌、梅高八景、雙軌學制、青春社團、校史校長、四季萌寵圖鑑與交通圖資，也可參加「梅岡問答」測試校園知識！']
 ];
-$('guide').onclick=()=>showDialog('操作指南',guideRows.map(([i,t,d])=>'<div class="instruction"><i data-icon="'+i+'"></i><div><strong>'+t+'</strong><p>'+d+'</p></div></div>').join(''));
-$('sources').onclick=()=>showDialog('圖資與來源',
-  '<p>校園方位、十四處校舍與周邊地標輪廓（高獅路、梅岡巷、獵焰咖啡、郁明咖啡農園等）依據使用者提供之 Google 地圖街道圖及空拍衛星圖（楊梅高中1.png、楊梅高中2.png）校準繪製；校訓、校歌、梅高八景、社團、歷任校長與校史整理自校方與網路公開資料。</p>'+
-  '<p>三維模型呈現楊梅高山頂特有的紅土台地地質斷面，並加入四季樹冠變化、晴陰雨雪天候特效與互動式可愛動物彩蛋，增添探索樂趣。</p>'+
-  '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/home" target="_blank" rel="noopener"><span>桃園市立楊梅高級中等學校官網</span><i data-icon="external"></i></a>'+
-  '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/ischool/publish_page/182/?cid=5669" target="_blank" rel="noopener"><span>校方學校簡介與梅高八景</span><i data-icon="external"></i></a>'+
-  '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/ischool/public/resource_view/open.php?file=2d90b5c4fe6c879ab28d32bba00c6c23.pdf" target="_blank" rel="noopener"><span>校方校舍配置及教學空間圖 (PDF)</span><i data-icon="external"></i></a>'+
-  '<a class="source-link" href="https://www.google.com/maps/search/?api=1&amp;query=桃園市立楊梅高級中等學校" target="_blank" rel="noopener"><span>在 Google 地圖查看楊梅高中</span><i data-icon="external"></i></a>'
-);
+let activeDialogKind=null;
+function openGuideDialog(){
+  activeDialogKind='guide';
+  const rows=lang==='en'?GUIDE_EN:guideRows;
+  showDialog(T_UI('guideTitle'),rows.map(([i,t,d])=>'<div class="instruction"><i data-icon="'+i+'"></i><div><strong>'+t+'</strong><p>'+d+'</p></div></div>').join(''));
+}
+function openSourcesDialog(){
+  activeDialogKind='sources';
+  const html=lang==='en'
+    ? '<p>Campus orientation, 14 building & neighborhood footprints (Gaoshi Rd., Meigang Lane, Hunter Kaffe, Yuming Coffee Farm) are calibrated to Google Street and Satellite imagery. School motto, anthem, Eight Scenic Spots, clubs, and history are compiled from public school records.</p>'+
+      '<p>The 3D diorama visualizes Yangmei’s red-soil laterite plateau strata with interactive 4 seasons, weather effects, and 17 roaming animals.</p>'+
+      '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/home" target="_blank" rel="noopener"><span>Taoyuan Municipal Yangmei Senior High School Website</span><i data-icon="external"></i></a>'+
+      '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/ischool/publish_page/182/?cid=5669" target="_blank" rel="noopener"><span>School Introduction & Eight Scenic Spots</span><i data-icon="external"></i></a>'+
+      '<a class="source-link" href="https://www.google.com/maps/search/?api=1&amp;query=桃園市立楊梅高級中等學校" target="_blank" rel="noopener"><span>Open Yangmei High in Google Maps</span><i data-icon="external"></i></a>'
+    : '<p>校園方位、十四處校舍與周邊地標輪廓（高獅路、梅岡巷、獵焰咖啡、郁明咖啡農園等）依據使用者提供之 Google 地圖街道圖及空拍衛星圖（楊梅高中1.png、楊梅高中2.png）校準繪製；校訓、校歌、梅高八景、社團、歷任校長與校史整理自校方與網路公開資料。</p>'+
+      '<p>三維模型呈現楊梅高山頂特有的紅土台地地質斷面，並加入四季樹冠變化、晴陰雨雪天候特效與互動式可愛動物彩蛋，增添探索樂趣。</p>'+
+      '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/home" target="_blank" rel="noopener"><span>桃園市立楊梅高級中等學校官網</span><i data-icon="external"></i></a>'+
+      '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/ischool/publish_page/182/?cid=5669" target="_blank" rel="noopener"><span>校方學校簡介與梅高八景</span><i data-icon="external"></i></a>'+
+      '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/ischool/public/resource_view/open.php?file=2d90b5c4fe6c879ab28d32bba00c6c23.pdf" target="_blank" rel="noopener"><span>校方校舍配置及教學空間圖 (PDF)</span><i data-icon="external"></i></a>'+
+      '<a class="source-link" href="https://www.google.com/maps/search/?api=1&amp;query=桃園市立楊梅高級中等學校" target="_blank" rel="noopener"><span>在 Google 地圖查看楊梅高中</span><i data-icon="external"></i></a>';
+  showDialog(T_UI('sourcesTitle'),html);
+}
+$('guide').onclick=openGuideDialog;
+$('sources').onclick=openSourcesDialog;
 
 // 梅岡校園知識問答（8 題互動挑戰）
 const quizItems=[
@@ -3286,13 +3554,15 @@ const quizItems=[
 ];
 let quizIdx=0, quizScore=0, quizAnswered=false;
 function renderQuiz(){
-  const item=quizItems[quizIdx];
+  activeDialogKind='quiz';
+  const raw=quizItems[quizIdx], en=QUIZ_EN[quizIdx];
+  const item=lang==='en'&&en?{...raw,...en}:raw;
   const letters=['A','B','C','D'];
-  let html='<div class="quiz-box"><div class="quiz-meta"><span>第 '+(quizIdx+1)+' / '+quizItems.length+' 題</span><span>目前得分：<strong>'+quizScore+'</strong></span></div>'+
+  let html='<div class="quiz-box"><div class="quiz-meta"><span>'+T_UI('quizQPrefix')+(quizIdx+1)+T_UI('quizQMid')+quizItems.length+T_UI('quizQSuffix')+'</span><span>'+T_UI('quizScore')+'<strong>'+quizScore+'</strong></span></div>'+
     '<div class="quiz-q">'+item.q+'</div><div class="quiz-opts">'+
     item.opts.map((opt,i)=>'<button type="button" class="quiz-opt" data-qopt="'+i+'"><b>'+letters[i]+'.</b><span>'+opt+'</span></button>').join('')+
     '</div><div id="quizFeedback"></div></div>';
-  showDialog('梅岡校園知識挑戰',html);
+  showDialog(T_UI('quizTitle'),html);
   $('dialogBody').querySelectorAll('[data-qopt]').forEach(btn=>{
     btn.onclick=()=>{
       if(quizAnswered)return;
@@ -3307,21 +3577,23 @@ function renderQuiz(){
       });
       const isLast=quizIdx===quizItems.length-1;
       $('quizFeedback').innerHTML=
-        '<div class="quiz-explain"><strong>'+(ok?'答對了！':'可惜差一點！')+'</strong> '+item.exp+'</div>'+
+        '<div class="quiz-explain"><strong>'+(ok?T_UI('quizRight'):T_UI('quizWrong'))+'</strong> '+item.exp+'</div>'+
         '<div class="quiz-actions">'+
-          '<button type="button" class="story-jump" id="quizFly"><i>'+icon('locate')+'</i>飛往 3D 模型查看'+byId[item.spot].name+'</button>'+
-          '<button type="button" class="story-jump" id="quizNext">'+(isLast?'查看總成績':'下一題 →')+'</button>'+
+          '<button type="button" class="story-jump" id="quizFly"><i>'+icon('locate')+'</i>'+T_UI('quizFly')+L_OBJ(byId[item.spot]).name+'</button>'+
+          '<button type="button" class="story-jump" id="quizNext">'+(isLast?T_UI('quizFinishBtn'):T_UI('quizNextBtn'))+'</button>'+
         '</div>';
       icons($('quizFeedback'));
       $('quizFly').onclick=()=>{dialog.close();select(item.spot)};
       $('quizNext').onclick=()=>{
         quizAnswered=false;
         if(isLast){
-          const msg=quizScore===quizItems.length?'太厲害了！你是名副其實的梅岡校園達人！':quizScore>=4?'表現很棒！對楊梅高中已相當熟悉。':'歡迎繼續在 3D 校園與「梅岡校園誌」中探索更多故事！';
-          showDialog('梅岡知識挑戰完成',
-            '<div class="quiz-box"><div class="quiz-q">總得分：'+quizScore+' / '+quizItems.length+' 題</div>'+
+          const msg=lang==='en'
+            ?(quizScore===quizItems.length?'Perfect score! You are a true Meigang Campus Master!':quizScore>=5?'Great job! You know Yangmei High very well.':'Keep exploring the 3D campus and Campus Journal to uncover more stories!')
+            :(quizScore===quizItems.length?'太厲害了！你是名副其實的梅岡校園達人！':quizScore>=5?'表現很棒！對楊梅高中已相當熟悉。':'歡迎繼續在 3D 校園與「梅岡校園誌」中探索更多故事！');
+          showDialog(T_UI('quizDoneTitle'),
+            '<div class="quiz-box"><div class="quiz-q">'+T_UI('quizTotal')+quizScore+' / '+quizItems.length+'</div>'+
             '<p style="margin:0;color:var(--muted);line-height:1.8">'+msg+'</p>'+
-            '<div class="quiz-actions"><button type="button" class="story-jump" id="quizRetry">重新挑戰</button><button type="button" class="story-jump" id="quizToJournal"><i>'+icon('book')+'</i>閱讀梅岡校園誌</button></div></div>'
+            '<div class="quiz-actions"><button type="button" class="story-jump" id="quizRetry">'+T_UI('quizRetry')+'</button><button type="button" class="story-jump" id="quizToJournal"><i>'+icon('book')+'</i>'+T_UI('quizReadJournal')+'</button></div></div>'
           );
           $('quizRetry').onclick=()=>{quizIdx=0;quizScore=0;quizAnswered=false;renderQuiz()};
           $('quizToJournal').onclick=()=>{dialog.close();openJournal('place')};
@@ -3497,7 +3769,128 @@ function journalSources(two=true){
 }
 function spotButton(id,label){return '<button type="button" class="story-jump" data-jump="'+id+'"><i>'+icon('locate')+'</i>'+label+'</button>'}
 
+const journalTabsEn=[
+  ['place','Meigang & Anthem'],
+  ['eight','8 Scenic Spots'],
+  ['academics','Academics'],
+  ['clubs','Clubs & Life'],
+  ['ecology','Seasons & Pets'],
+  ['history','History'],
+  ['maps','Maps & Transit']
+];
+
+function renderJournalEn(){
+  $('journalTabs').innerHTML=journalTabsEn.map(([key,title])=>'<button type="button" data-tab="'+key+'" aria-pressed="'+(key===journalTab)+'">'+title+'</button>').join('');
+  const pane=$('journalPane');pane.scrollTop=0;
+  const src='<p class="journal-source">Sources: <a target="_blank" rel="noopener" href="'+schoolStoryURL+'">YMHS Introduction & Eight Scenic Spots</a> ／ <a target="_blank" rel="noopener" href="https://www.ymhs.tyc.edu.tw/home">YMHS Official Website</a></p>';
+  if(journalTab==='place'){
+    pane.innerHTML=
+      '<div class="journal-hero"><img src="'+journalSnapshot()+'" alt="3D campus overview"><div class="hero-caption"><small>TAOYUAN YANGMEI・MEIGANG PLATEAU</small><h3>Campus Atlas on Meigang</h3><p>No. 5, Gaoshi Rd., Yangmei Dist., Taoyuan</p></div></div>'+
+      '<div class="fact-strip"><div class="fact-cell"><small>Plateau & Nickname</small><strong>Meigang (Red-Soil Terrace)</strong></div><div class="fact-cell"><small>Campus Scale</small><strong>5.4 ha・14 Landmarks</strong></div><div class="fact-cell"><small>Founded / Relocated</small><strong>1948 Founded・1968 Here</strong></div><div class="fact-cell"><small>School Motto</small><strong>Love Self・School・Country</strong></div></div>'+
+      '<p class="journal-intro">Known affectionately as "Meigang", Yangmei Senior High School sits atop the red-soil laterite plateau of Yangmei, Taoyuan. Its 5.4-hectare layout follows a clear "South Academics, Central Green Belt, North Athletics" structure—framing a serene courtyard with Yunhui, Yuezhi, Yufeng, and Yingxi Halls, bridged by ancient banyan trees to the 400m athletics track and solar covered courts.</p>'+
+      '<section class="anthem-box"><div class="anthem-head"><h4>Yangmei High School Anthem</h4><small>Lyrics: Principal Shih Chen-Ting · Music: Lee Yung-Kang</small></div><p class="anthem-lyrics">Scenic hills and stately halls, melodies rise on Meigang’s crest;<br>Scholar and athlete united, four virtues bloom under spring’s gentle breeze.<br>Rooted deep to strive with strength; reaching high with soaring vision.<br>Knowledge is our hope, youth our power—reviving culture and honoring our nation.</p></section>'+
+      '<div class="story-spots">'+
+        [['gate','Through Royal Palms to Yunhui Hall','Entering No. 5 Gaoshi Rd. via Hero Slope, twin palm rows lead straight to the Meigang Monument and Yunhui Rotunda.'],
+         ['courtyard','Four Halls Framing Meigang Courtyard','Yunhui, Yuezhi, Yufeng, and Yingxi enclose peaceful lawns, twin ponds, and a two-story covered skybridge.'],
+         ['qiming','Red-Soil Art Space on the Plateau','Inspired by Taoyuan’s laterite soil, Qiming Hall’s 4F gallery hosts year-round student, faculty, and alumni exhibitions.'],
+         ['banyan','Across Banyan Avenue to the 400m Track','Pass Yuezhi Library beneath ancient banyans and the curved white canopy grandstand into the renovated athletics complex.']].map(([id,h,t])=>'<article><div class="story-spot-title"><img src="'+thumbs[id]+'" alt=""><div><h4>'+h+'</h4><small style="color:var(--muted);font-size:11.5px">'+L_OBJ(byId[id]).location+'</small></div></div><p>'+t+'</p>'+spotButton(id,'Inspect in 3D')+'</article>').join('')+
+      '</div>'+src;
+  }else if(journalTab==='eight'){
+    const list=[
+      ['01','Hero Slope','Entry Terrace','The iconic sloped approach up Meigang Plateau that builds grit and campus memories every morning.','gate'],
+      ['02','Meigang Stone','Front Plaza','Monumental stone engraved with the campus nickname, embodying the school motto since 1968.','gate'],
+      ['03','Ding Garden','Memorial Pines','Pine-shaded memorial garden honoring Principal Shih Chen-Ting, founding leader of Provincial Yangmei High.','gate'],
+      ['04','Mirror Pond','Student Affairs Front','Reflective pond mirroring corridor arches, passing clouds, and swimming 3D ducklings.','courtyard'],
+      ['05','Flowing Lotus Pond','Academic Affairs Front','Ecological pond bursting with green lily pads and summer lotus blooms.','courtyard'],
+      ['06','Central Courtyard','Four-Hall Core','Expansive green heart bisected by a covered skybridge—favorite gathering spot between classes.','courtyard'],
+      ['07','Banyan Avenue','North of Yuezhi Hall','Cool green tunnel woven by over twenty founding-era banyan trees with hanging aerial roots.','banyan'],
+      ['08','Dream Lake','Ecological Corner','Natural water-and-greenery habitat supporting environmental education and quiet reflection.','courtyard']
+    ];
+    pane.innerHTML='<h3 class="page-title">The Cherished "Eight Scenic Spots"</h3><p class="page-lead">Eight timeless natural and cultural landmarks recorded in school history. Click any button to fly straight to its 3D location.</p><div class="scenic-grid">'+
+      list.map(([num,name,loc,desc,id])=>'<article class="scenic-card"><div class="scenic-head"><span class="scenic-num">'+num+'</span><h4>'+name+'</h4><span class="scenic-loc">'+loc+'</span></div><p>'+desc+'</p>'+spotButton(id,'Locate '+L_OBJ(byId[id]).name)+'</article>').join('')+'</div>'+src;
+  }else if(journalTab==='academics'){
+    const pillars=[
+      ['General High School & 108 Curriculum','General, Math-Science, Bilingual & Cross-Disciplinary','Features Bilingual Experimental and Math-Science classes alongside the signature required course "Visual Information Synthesis" plus Arduino, woodworking, acoustics, and Japanese/Korean/Spanish electives.',['Bilingual & STEM Classes','Visual Information Synthesis','Arduino & Woodworking','2nd Foreign Languages'],'yue'],
+      ['Vocational Track (Since 1974)','Computer Science & Electronics — 9 Specialized Labs','One of Taoyuan’s rare comprehensive municipal high schools offering dual academic and vocational pathways with nine labs covering networking, MCUs, digital logic, circuits, and IoT.',['Computer Science','Electronics Dept.','9 Hands-On Workshops','National Skills Contests'],'tech'],
+      ['Athletics Excellence','Sports Class & National Championship Teams','Renowned training programs in judo, wrestling, taekwondo, and track & field, complemented by baseball, basketball, volleyball, badminton, and table tennis teams on renovated 2023 venues.',['Judo・Wrestling・Taekwondo','Wrestling & Gym Hall','Renovated 400m Track','Twin Solar Courts'],'field'],
+      ['Arts & Local Sustainability','Red-Soil Art Space & Community Curricula','Connects Qiming Hall’s 4F gallery, 5F auditorium, and Rixin arts studios with Yangmei community resources for environmental education and local placemaking.',['4F Red-Soil Art Space','5F Auditorium','Music & Fine Arts Studios','Local Eco-Education'],'qiming']
+    ];
+    pane.innerHTML='<h3 class="page-title">Dual Academic & Vocational Excellence</h3><p class="page-lead">Combining general senior high education, Electrical & Electronics vocational tracks, athletics, and visual arts on one vibrant campus.</p><div class="pillar-grid">'+
+      pillars.map(([ey,ti,de,it,id])=>'<article class="pillar-card"><span class="pillar-eyebrow">'+ey+'</span><h4>'+ti+'</h4><p>'+de+'</p><ul class="pillar-list">'+it.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+spotButton(id,'Visit '+L_OBJ(byId[id]).name)+'</article>').join('')+'</div>'+src;
+  }else if(journalTab==='clubs'){
+    const clubs=[
+      ['Music & Performing Clubs','Energizing the Auditorium and 5F stage with annual welcome concerts and grand showcases.',['Wind Band','Acoustic Guitar','Pop Rock Band','Street Dance','Campus Guidance'],'hall'],
+      ['Media, Arts & Academic','Documenting campus life through film, visual art, coding, and cultural exchange.',['Xiangfeng Mass Media','Computer Club','Fine Arts Club','Japanese Club','Anime & Film'],'qiming'],
+      ['Student Governance & Service','Organizing campus festivals, sports days, and Yangmei community outreach.',['Student Union','Chunhui Charity','Eco Volunteers','Library Crew'],'yun'],
+      ['Sports & Recreation','Filling the 400m track and solar covered courts with afternoon energy.',['Basketball','Volleyball','Badminton','Table Tennis','Baseball','Swimming'],'solar']
+    ];
+    const cal=[['Fall・Sep–Oct','Club Expo & Welcome','Freshmen climb Hero Slope to explore vibrant student clubs.'],['Winter・Nov–Dec','Anniversary Sports Day','400m relay races, creative parades, and campus fair.'],['Spring・Mar–May','Red-Soil Show & Concerts','Art exhibitions at Qiming 4F and club music showcases.'],['Summer・Jun','Graduation Ceremony','Singing the Meigang anthem under Royal Palms.']];
+    pane.innerHTML='<h3 class="page-title">Student Clubs, Annual Events & Neighborhood</h3><p class="page-lead">Vibrant club life inside the gates paired with cozy coffee roasteries and hillside calm along Gaoshi Road.</p><div class="club-grid">'+
+      clubs.map(([t,d,tg,id])=>'<article class="club-card"><h4>'+t+'</h4><p>'+d+'</p><div class="club-tags">'+tg.map(x=>'<span>'+x+'</span>').join('')+'</div><div style="margin-top:12px">'+spotButton(id,'Visit '+L_OBJ(byId[id]).name)+'</div></article>').join('')+
+      '</div><h4 style="margin:20px 0 8px;font-size:16px">Annual Campus Highlights</h4><div class="calendar-strip">'+
+      cal.map(([s,t,d])=>'<div class="cal-item"><small>'+s+'</small><strong>'+t+'</strong><p>'+d+'</p></div>').join('')+
+      '</div><section class="anthem-box" style="margin-top:14px"><div class="anthem-head"><h4>Gaoshi Rd. & Meigang Lane Neighborhood</h4><small>Google Maps Context</small></div><p style="margin:0 0 10px;font-size:13.5px;line-height:1.78;color:var(--muted)">Step outside toward northeast Gaoshi Rd. for <strong>Hunter Kaffe Viennese Roastery</strong>, head south to lush <strong>Yuming Coffee Farm</strong>, or explore <strong>Meizhong Community</strong> and local bus stops along Meigang Lane.</p>'+spotButton('around','Inspect Neighborhood in 3D')+'</section>'+src;
+  }else if(journalTab==='ecology'){
+    const sea=[
+      ['spring','🌸 Spring・Cherry Blossoms','Pink blossoms sweep across campus slopes as drifting petals float through the central courtyard.'],
+      ['summer','🌿 Summer・Lush Greens & Fireflies','Royal Palms and ancient banyans offer deep shade; switch to Night mode to watch golden fireflies glow!'],
+      ['autumn','🍁 Autumn・Golden Maples','Warm amber and crimson foliage blankets the plateau with swirling autumn leaves over the track.'],
+      ['winter','❄️ Winter・Snowy Wonderland','Frosty pines, gently falling snowflakes, warm lit windows, and glowing-nosed Captain Rudolph!']
+    ];
+    const pets=[
+      ['🐧','Penguin Squad (4)','Mirror Pond・Lotus Pond・Solar Courts','Led by red-scarfed Captain Bobo, waddling merrily—and even faster on rainy days!','penguin-cap'],
+      ['🐨','Koala Trio (3)','Banyan Avenue・Ding Garden','Yoyo, Momo, and Mei strolling beneath cool banyan and royal palm shade.','koala-1'],
+      ['🐼','Giant Pandas (3)','Courtyard・Arts Wing・Rixin Plaza','Tuantuan, Momo Ink, and Bamboo nibbling fresh green bamboo stalks on the grass.','panda-1'],
+      ['🦌','Reindeer Herd (3)','400m Track・South Slope','Captain Rudolph (with glowing red nose!) jogging around the red track with Starlight and Fawn.','reindeer-1'],
+      ['🐕','Campus Shibas (2)','Main Gate・Yingxi East Walk','Tail-wagging welcome pups A-Mei and Gaoshi patrolling campus walkways.','shiba-1'],
+      ['🦆','Pond Ducklings (2)','Mirror & Lotus Ponds','Gliding in peaceful circles across the courtyard twin ponds.','duck-1']
+    ];
+    pane.innerHTML='<h3 class="page-title">Four Seasons & 3D Campus Pet Field Guide</h3><p class="page-lead">Experience Meigang across all four seasons and sunny/cloudy/rainy weather, or follow any of our 17 adorable 3D animals roaming the campus!</p><div class="season-grid">'+
+      sea.map(([sk,t,d])=>'<article class="season-card"><div class="season-card-head"><h4>'+t+'</h4><button type="button" class="story-jump" data-apply-season="'+sk+'" style="padding:3px 8px;font-size:11px">Apply Season</button></div><p>'+d+'</p></article>').join('')+
+      '</div><h3 class="page-title" style="font-size:18px;margin-top:6px">Campus Pet Directory (6 Species・17 Animals)</h3><div class="pet-grid">'+
+      pets.map(([em,n,h,d,aid])=>'<article class="pet-card"><div class="pet-card-top"><span class="pet-card-icon">'+em+'</span><div><h4>'+n+'</h4><small>Habitat: '+h+'</small></div></div><p>'+d+'</p><button type="button" class="story-jump" data-find-pet="'+aid+'"><i>'+icon('paw')+'</i>Follow in 3D</button></article>').join('')+'</div>'+src;
+  }else if(journalTab==='history'){
+    const hist=[
+      ['1948','Founding','Established as Yangmei Junior High','Founded in August 1948 under Principal Chang Fang-Chieh at the original town site.'],
+      ['1951','Founding','Added Senior High Division','Expanded into a complete secondary school serving southern Taoyuan.'],
+      ['1968','Provincial','Relocated to Meigang Plateau','Established Provincial Yangmei Senior High School on the former Qiming site; Principal Shih Chen-Ting wrote the motto and anthem.','gate'],
+      ['1974','Provincial','Added Vocational Programs','Launched technical classes, beginning five decades of dual general-and-vocational education.','tech'],
+      ['1977','Provincial','Auditorium Completed','Completed the vaulted-roof assembly hall beside the south entrance.','hall'],
+      ['1992','Provincial','Yunhui Hall & Palm Front Plaza','Rebuilt the main administrative hall and shaped the iconic Royal Palm entry boulevard.','yun'],
+      ['2000','National','National Yangmei Senior High','Transferred to the Ministry of Education in February 2000.','qiming'],
+      ['2014','National','6-Story Rixin Hall Inaugurated','Opened in June 2014 for senior classes and music, fine arts, and home economics studios.','ri'],
+      ['2018','Municipal','Taoyuan Municipal Yangmei High','Transferred to Taoyuan City Government Department of Education on January 1, 2018.'],
+      ['2021','Municipal','Yuezhi Hall & New Library','Inaugurated the 5-story comprehensive teaching hall and next-gen library in Dec 2021.','yue'],
+      ['2023','Municipal','Renovated Track & Solar Courts','Completed the 400m athletics track upgrade (Jan) and twin solar covered courts (Dec).','solar']
+    ];
+    const eras=[
+      ['County Era (1948–1968)',['Chang Fang-Chieh (1948–1968)']],
+      ['Provincial Era (1968–2000)',['Shih Chen-Ting (1968–1975) — Motto & Anthem','Feng Yao-Chun・Tung Pao-Ching・Luan Tse-Chiu','Kuo Chih-Hua・Kung Chien-Kuo・Chung Hsiang-Hua']],
+      ['National Era (2000–2017)',['Chung Hsiang-Hua・Su Ching-Chin (Lin Yu-Feng acting)','Lin Kuei-Feng (Rixin Hall)・Tsou Yueh-Ting']],
+      ['Taoyuan Municipal Era (2018–Present)',['Tsou Yueh-Ting (Yuezhi Hall)','Chung Pi-Hsia (Current Principal)']]
+    ];
+    pane.innerHTML='<h3 class="page-title">Over 75 Years of Meigang Heritage</h3><p class="page-lead">Tracing Yangmei High’s evolution from county junior high to a modern comprehensive municipal high school.</p><div class="history">'+
+      hist.map(([y,e,h,t,id])=>'<article><time>'+y+'</time><div><h4>'+h+'<span class="era-tag">'+e+'</span></h4><p>'+t+'</p>'+(id?spotButton(id,'View '+L_OBJ(byId[id]).name):'')+'</div></article>').join('')+
+      '</div><section class="principals-wrap"><h3 class="page-title" style="font-size:17.5px">Lineage of Principals</h3><div class="principals-grid">'+
+      eras.map(([er,ls])=>'<div class="principal-era"><h5>'+er+'</h5><ul>'+ls.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('')+'</div></section>'+src;
+  }else{
+    const sat=mapKind==='satellite';
+    pane.innerHTML=
+      '<div class="reference-head"><div><h3 class="page-title">Satellite Comparison & Transit Guide</h3></div><div class="segmented"><button type="button" data-map="satellite" aria-pressed="'+sat+'">Satellite View</button><button type="button" data-map="street" aria-pressed="'+(!sat)+'">Street Map</button></div></div>'+
+      '<figure class="source-figure"><img src="'+originalMaps[mapKind]+'" alt="Google Maps reference"><figcaption><span>Google Maps Reference・'+(sat?'400m track, solar courts, banyan row & white curved stand':'Yunhui, Yufeng, Yingxi, Rixin & Red-Soil Art Space')+'</span><span>North-Up</span></figcaption></figure>'+
+      '<div class="map-hotspots">'+['field','solar','yun','qiming','ri','around'].map(id=>spotButton(id,'Compare '+L_OBJ(byId[id]).name)).join('')+'</div>'+
+      '<div class="map-reading"><p>'+(sat?'Tip: Spot the 400m red track and twin dark solar roofs to the north, then look south across the green banyan strip to the rectangular courtyard.':'Tip: Follow diagonal Gaoshi Road along the east side to locate Yingxi Hall, Hunter Kaffe, and the purple Red-Soil Art Space pin.')+'</p><button type="button" class="story-jump" id="compareModel"><i>'+icon('layers')+'</i>Switch to 3D Top View</button></div>'+
+      '<section class="transit-section"><h3 class="page-title" style="font-size:17.5px">Getting to Yangmei High</h3><div class="transit-grid">'+
+        '<div class="transit-card"><h4><i>'+icon('pin')+'</i>Address & Walking</h4><p>No. 5, Gaoshi Rd., Yangmei Dist., Taoyuan City 326. Bus stops sit right outside the main gate and along Meigang Lane.</p></div>'+
+        '<div class="transit-card"><h4><i>'+icon('bus')+'</i>TRA Rail Transfers</h4><p>10–12 min by local bus or YouBike from <strong>Yangmei TRA Station</strong>; direct buses also run from <strong>Puxin Station</strong>.</p><div class="bus-badges"><span>T621</span><span>251</span><span>T623</span><span>T620</span></div></div>'+
+        '<div class="transit-card"><h4><i>'+icon('route')+'</i>Coaches & School Shuttles</h4><p>Served by regional coaches, free municipal shuttles, and dedicated semester <strong>Student Express Buses</strong> from Zhongli & Qingpu.</p><div class="bus-badges"><span>5623A</span><span>L608</span><span>School Bus</span></div></div>'+
+      '</div></section>';
+  }
+  icons(pane);
+}
+
 function renderJournal(){
+  if(lang==='en'){renderJournalEn();return}
   $('journalTabs').innerHTML=journalTabs.map(([key,title])=>'<button type="button" data-tab="'+key+'" aria-pressed="'+(key===journalTab)+'">'+title+'</button>').join('');
   const pane=$('journalPane');pane.scrollTop=0;
   if(journalTab==='place'){
@@ -3675,6 +4068,83 @@ journal.addEventListener('click',e=>{
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)journal.close();
   }
 });
+
+// 全站雙語即時同步套用（中文 / English）
+function applyLanguage(){
+  document.documentElement.lang=lang==='en'?'en':'zh-Hant-TW';
+  document.title=T_UI('docTitle');
+  $('langLabel').textContent=lang==='en'?'中文':'EN';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.dataset.i18n;
+    if(UI_STR[lang][key]!==undefined)el.textContent=UI_STR[lang][key];
+  });
+  $('placeSearch').placeholder=T_UI('searchPlaceholder');
+  // 同步視角按鈕文字
+  $('cameraMode').querySelector('span').textContent=perspMode?T_UI('camIso'):T_UI('camPersp');
+  $('topView').querySelector('span').textContent=planView?T_UI('view3d'):T_UI('viewTop');
+  // 同步 3D 標籤文字與側邊欄 14 處地標名稱與類型
+  for(const m of markers){
+    const l=L_OBJ(byId[m.id]);
+    m.button.textContent=l.name;
+    m.button.setAttribute('aria-label',(lang==='en'?'Explore ':'探索')+l.name);
+  }
+  document.querySelectorAll('.place-item').forEach(b=>{
+    const l=L_OBJ(byId[b.dataset.place]);
+    b.querySelector('strong').textContent=l.name;
+    b.querySelector('small').textContent=l.type;
+  });
+  // 同步四條漫遊路線按鈕與文字
+  document.querySelectorAll('#routePills button').forEach((b,i)=>{
+    const r=R_OBJ(tourRoutes[i]);
+    b.textContent=r.name;
+    b.title=r.full+' ('+r.duration+'s)';
+  });
+  updateProgressUI();
+  timeUI();
+  if(selection)renderDetail();
+  else $('sidebar').querySelector('h2').textContent=T_UI('sideIndex');
+  if(followedAnimalId)focusAnimal(followedAnimalId);
+  if(journal.open)renderJournal();
+  if(dialog.open){
+    if(activeDialogKind==='guide')openGuideDialog();
+    else if(activeDialogKind==='sources')openSourcesDialog();
+    else if(activeDialogKind==='quiz')renderQuiz();
+  }
+  dirty=true;
+}
+$('langSwitch').onclick=()=>{
+  lang=lang==='zh'?'en':'zh';
+  try{localStorage.setItem('ymhs_atlas_lang',lang)}catch(_){}
+  applyLanguage();
+};
+applyLanguage();
+
+// 手機版環境／氣象面板收合控制
+$('envToggle').onclick=e=>{
+  const open=$('topTools').classList.toggle('env-open');
+  e.currentTarget.setAttribute('aria-expanded',String(open));
+};
+
+// PWA 離線 Service Worker 註冊、桌面安裝事件與捷徑 Hash 支援
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  $('pwaInstall').hidden=false;
+});
+$('pwaInstall').onclick=async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  try{await deferredInstallPrompt.userChoice}catch(_){}
+  deferredInstallPrompt=null;
+  $('pwaInstall').hidden=true;
+};
+window.addEventListener('appinstalled',()=>{$('pwaInstall').hidden=true});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.protocol==='http:')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+}
+if(location.hash==='#journal')setTimeout(()=>openJournal('place'),260);
+else if(location.hash==='#quiz')setTimeout(()=>$('quizOpen').click(),260);
 
 })();
 </script>
