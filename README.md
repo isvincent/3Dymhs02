@@ -31,7 +31,7 @@
 ### 4. 雙語（中／英）、RWD 與 PWA 離線支援
 - **中文／英文雙語即時切換**：點擊頂部 `🌐 EN / 中文` 即時切換全站介面、16 處 3D 地標標籤、樓層資訊、21 隻動物卡片、8 章節校園誌與 10 題問答。
 - **全裝置 RWD 響應式設計**：針對桌機、筆電、平板、手機直式／橫式與瀏海安全區域最佳化，手機版自動折疊氣象控制列與側欄抽屜。
-- **完整 PWA 規格**：內附 `manifest.webmanifest`、離線快取 `sw.js`（v3）與多尺寸 App 圖示，部署至 HTTPS（如 GitHub Pages）即可安裝至手機主畫面或電腦桌面離線開啟。
+- **完整 PWA 規格**：內附 `manifest.webmanifest`、離線快取 `sw.js`（v5：頁面網路優先、靜態資源快取優先）與多尺寸 App 圖示，部署至 HTTPS（如 GitHub Pages）即可安裝至手機主畫面或電腦桌面離線開啟。
 
 ---
 
@@ -39,9 +39,11 @@
 
 ```text
 .
-├── index.html               # 網站首頁（內嵌 Three.js r160、3D 場景、雙語引擎與 UI）
+├── index.html               # 網站首頁（3D 場景、雙語引擎與 UI）
+├── vendor/three.min.js      # Three.js r160（獨立檔案，可被瀏覽器與 PWA 快取）
+├── assets/campus-map.png    # 校園誌「圖資與交通」章節使用的 Google 街道參考圖
 ├── manifest.webmanifest     # PWA 應用程式設定檔（名稱、圖示、捷徑、獨立視窗）
-├── sw.js                    # PWA Service Worker（v3 離線快取策略）
+├── sw.js                    # PWA Service Worker（v5 離線快取策略）
 ├── README.md                # 專案說明文件
 ├── .nojekyll                # 告知 GitHub Pages 直接以純靜態網站發佈
 ├── .gitignore               # Git 忽略清單
