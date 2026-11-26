@@ -1,5 +1,5 @@
 // 楊梅高中 3D 校園圖誌 PWA Service Worker（離線快取核心資源）
-const CACHE_NAME = 'ymhs-campus-atlas-v2';
+const CACHE_NAME = 'ymhs-campus-atlas-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

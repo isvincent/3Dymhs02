@@ -527,9 +527,30 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
 .quiz-explain{padding:11px 13px;border-radius:8px;background:var(--green-soft);border:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--ink)}
 .quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
 
-/* 四季生態與萌寵圖鑑（校園誌第 7 章） */
-.season-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0 20px}
-.season-card{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+/* 四季生態與萌寵圖鑑、榮耀國際與一日作息時間軸 */
+.season-grid,.honor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0 20px}
+.season-card,.honor-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.honor-badge{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:11px;font-weight:700;padding:2.5px 8px;border-radius:5px;background:var(--green-soft);color:var(--green)}
+.honor-card h4{margin:2px 0;font-size:16px;color:var(--ink)}
+.honor-card p{margin:0 0 6px;font-size:13px;color:var(--muted);line-height:1.72}
+.honor-card .story-jump{margin-top:auto;align-self:flex-start}
+.day-schedule{display:flex;flex-direction:column;gap:8px;margin:10px 0 18px}
+.day-row{display:grid;grid-template-columns:68px 1fr auto;align-items:center;gap:12px;padding:10px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface)}
+.day-row time{font:700 13px/1.2 "DM Sans",Consolas,monospace;color:var(--amber);background:var(--green-soft);padding:4px 7px;border-radius:6px;text-align:center}
+.day-row strong{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.day-row small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.snap-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:16;padding:8px 16px;border-radius:20px;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;box-shadow:0 6px 22px #10241840;pointer-events:none;transition:opacity .28s ease}
+body.dusk .snap-toast,body.night .snap-toast{color:#0f1d22}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+#autoCycleBtn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:transparent;box-shadow:0 4px 14px #2f5b4648}
+body.dusk #autoCycleBtn[aria-pressed="true"],body.night #autoCycleBtn[aria-pressed="true"]{color:#101f24}
+#autoCycleBtn[aria-pressed="true"] svg{animation:spinSlow 5.5s linear infinite}
+.animal-state-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;padding:5px 8px;border-radius:8px;background:var(--green-soft);border:1px solid var(--line)}
+.animal-state-badge{font-size:11.5px;font-weight:700;color:var(--green)}
+.animal-act-btns{display:inline-flex;gap:4px}
+.animal-act-btns button{height:22px;padding:0 7px;border-radius:6px;border:1px solid var(--chip-border);background:var(--surface);color:var(--muted);font-size:10.5px;font-weight:700;cursor:pointer;transition:all .15s}
+.animal-act-btns button:hover,.animal-act-btns button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:transparent}
+body.dusk .animal-act-btns button[aria-pressed="true"],body.night .animal-act-btns button[aria-pressed="true"]{color:#101f24}
 .season-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .season-card-head h4{margin:0;font-size:15px;color:var(--green)}
 .season-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
@@ -607,9 +628,11 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
   .top-tools{top:10px;right:10px;gap:5px;max-width:calc(100vw - 20px);z-index:6}
   .env-toggle-sm{display:inline-flex!important;padding:6px 10px!important;font-size:11.5px!important}
   .top-tools .tools-row:first-child .time-switcher,
+  .top-tools .tools-row:first-child #autoCycleBtn,
   .top-tools .tools-row:first-child #cameraMode,
   .top-tools .tools-row:first-child #labelSwitch{display:none}
   .top-tools.env-open .tools-row:first-child .time-switcher,
+  .top-tools.env-open .tools-row:first-child #autoCycleBtn,
   .top-tools.env-open .tools-row:first-child #cameraMode,
   .top-tools.env-open .tools-row:first-child #labelSwitch{display:inline-flex}
   .top-tools.env-open{left:10px;right:10px;align-items:stretch;background:var(--surface-elev);padding:8px;border-radius:12px;border:1px solid var(--chip-border);box-shadow:0 10px 30px #10201638;backdrop-filter:blur(12px)}
@@ -659,7 +682,9 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
   .journal-hero{height:152px}
   .hero-caption{padding:14px 16px}
   .hero-caption h3{font-size:22px}
-  .story-spots,.scenic-grid,.pillar-grid,.club-grid,.principals-grid,.season-grid,.pet-grid{grid-template-columns:1fr}
+  .story-spots,.scenic-grid,.pillar-grid,.club-grid,.principals-grid,.season-grid,.pet-grid,.honor-grid{grid-template-columns:1fr}
+  .day-row{grid-template-columns:62px 1fr}
+  .day-row button{grid-column:1/-1;justify-self:flex-start}
   .calendar-strip{grid-template-columns:repeat(2,1fr)}
   .animal-card{left:10px;bottom:146px;width:calc(100% - 20px)}
   .reference-head,.map-reading{flex-direction:column;align-items:flex-start}
@@ -707,7 +732,7 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
   </div>
   <nav aria-label="主導覽">
     <button class="nav-active" id="explore"><i data-icon="map"></i><span data-i18n="navExplore">地圖探索</span></button>
-    <button id="journalOpen"><i data-icon="book"></i><span data-i18n="navJournal">校園誌</span><span class="nav-badge" data-i18n="navJournalBadge">7 章節</span></button>
+    <button id="journalOpen"><i data-icon="book"></i><span data-i18n="navJournal">校園誌</span><span class="nav-badge" data-i18n="navJournalBadge">8 章節</span></button>
     <button id="quizOpen"><i data-icon="spark"></i><span data-i18n="navQuiz">梅岡問答</span></button>
     <button id="guide"><i data-icon="help"></i><span data-i18n="navGuide">操作指南</span></button>
     <div class="topbar-actions">
@@ -748,6 +773,7 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
           <button type="button" data-time="dusk" aria-pressed="false" title="暮色模式"><i data-icon="sunset"></i><span data-i18n="timeDusk">暮色</span></button>
           <button type="button" data-time="night" aria-pressed="false" title="星夜模式"><i data-icon="moon"></i><span data-i18n="timeNight">星夜</span></button>
         </div>
+        <button id="autoCycleBtn" class="chip-button icon-only-sm" type="button" aria-pressed="false" title="自動平滑輪播四季與日夜光影"><i data-icon="cycle"></i><span data-i18n="autoCycle">自動輪播</span></button>
         <button id="cameraMode" class="chip-button view-mode icon-only-sm" aria-pressed="false" title="切換等角模型與立體透視鏡頭"><i data-icon="eye"></i><span>透視</span></button>
         <button id="topView" class="chip-button view-mode" aria-pressed="false" title="切換正北俯視"><i data-icon="map"></i><span>俯視</span></button>
         <button id="labelSwitch" class="chip-button icon-only-sm" aria-pressed="true" title="顯示或隱藏地標標籤"><i data-icon="layers"></i><span data-i18n="labelToggle">地標標示</span><span class="switch"></span></button>
@@ -765,13 +791,15 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
           <button type="button" data-weather="rain" aria-pressed="false" title="雨天">🌧️<span data-i18n="weaRain">雨天</span></button>
         </div>
         <button id="findAnimal" class="pet-find-btn" type="button" title="尋找可愛動物">🐾<span data-i18n="findPet">尋找萌寵</span></button>
+        <button id="fireworkBtn" class="pet-find-btn" type="button" title="施放梅高校慶 3D 璀璨煙火">🎆<span data-i18n="fireworkLabel">煙火</span></button>
         <button id="animalSwitch" class="chip-button icon-only-sm" aria-pressed="true" title="顯示或隱藏 3D 動物"><i data-icon="paw"></i><span data-i18n="petToggle">動物</span><span class="switch"></span></button>
       </div>
     </div>
 
     <div id="animalCard" class="animal-card" hidden role="region" aria-label="校園萌寵觀察卡"></div>
+    <div id="snapToast" class="snap-toast" hidden role="status"></div>
 
-    <button class="mobile-index chip-button" id="openIndex"><i data-icon="list"></i><span data-i18n="mobileIndex">地標索引 (14)</span></button>
+    <button class="mobile-index chip-button" id="openIndex"><i data-icon="list"></i><span data-i18n="mobileIndex">地標索引 (16)</span></button>
 
     <div class="map-controls">
       <button id="compass" title="轉向正北" aria-label="轉向正北">
@@ -782,6 +810,7 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
         <button aria-label="放大" title="放大 (+)" id="zoomIn"><i data-icon="plus"></i></button>
         <button aria-label="縮小" title="縮小 (-)" id="zoomOut"><i data-icon="minus"></i></button>
       </div>
+      <button class="icon-button" id="snapBtn" title="拍攝下載 3D 梅岡明信片 (Snapshot)" aria-label="拍攝下載 3D 明信片"><i data-icon="camera"></i></button>
       <button class="reset" id="reset" title="重設為全景視角 (Home)"><i data-icon="expand"></i><span data-i18n="resetBtn">回到全景</span></button>
     </div>
 
@@ -812,14 +841,14 @@ body.dusk .quiz-opt.wrong,body.night .quiz-opt.wrong{background:#472222;border-c
   <aside id="sidebar" aria-label="校園地標索引">
     <div class="side-head">
       <div><small>CAMPUS LANDMARKS</small><h2 id="sideTitle" data-i18n="sideIndex">地標索引</h2></div>
-      <span class="count" id="count">14</span>
+      <span class="count" id="count">16</span>
       <button class="icon-button mobile-close" id="closeIndex" title="關閉索引" aria-label="關閉索引"><i data-icon="x"></i></button>
     </div>
 
-    <div class="progress-strip" id="progressStrip" title="點選 3D 模型或索引清單以收集全部 14 處校園地標">
+    <div class="progress-strip" id="progressStrip" title="點選 3D 模型或索引清單以收集全部 16 處校園地標">
       <div class="progress-head">
         <span data-i18n="progressLabel">梅岡探索集章</span>
-        <strong id="progressText">0 / 14 處</strong>
+        <strong id="progressText">0 / 16 處</strong>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -953,6 +982,9 @@ const drawings={
   eye:'<path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>',
   spark:'<path d="m12 3 1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3ZM19 3v3M20.5 4.5h-3M5 17v3M6.5 18.5h-3"/>',
   paw:'<circle cx="7.2" cy="8.8" r="1.8"/><circle cx="11.4" cy="6.6" r="1.8"/><circle cx="15.9" cy="8.2" r="1.8"/><circle cx="18.2" cy="12" r="1.6"/><path d="M12.2 12.2c-2.6 0-5 2.1-4.8 4.6.1 1.7 1.4 2.7 3 2.5 1.1-.1 1.5-.4 2.1-.4s1 .3 2.1.4c1.6.2 2.9-.8 3-2.5.2-2.5-2.6-4.6-5.4-4.6Z"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.2"/>',
+  cycle:'<path d="M21 12a9 9 0 0 0-15.4-6.4L3 8m0-5v5h5m-5 4a9 9 0 0 0 15.4 6.4L21 16m0 5v-5h-5"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6m12 5h1.5a2.5 2.5 0 0 0 0-5H18M6 4h12v5a6 6 0 0 1-12 0V4Zm6 11v5m-4 0h8"/>',
   download:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
   bus:'<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 15h.01M16 15h.01M6 18v3M18 18v3"/>',
   next:'<path d="m9 6 6 6-6 6"/>',
@@ -968,25 +1000,31 @@ let lang=(()=>{try{return localStorage.getItem('ymhs_atlas_lang')==='en'?'en':'z
 const UI_STR={
   zh:{
     docTitle:'楊梅高中 · 3D 校園圖誌 Campus Atlas',
-    brandName:'校園圖誌', navExplore:'地圖探索', navJournal:'校園誌', navJournalBadge:'7 章節',
+    brandName:'校園圖誌', navExplore:'地圖探索', navJournal:'校園誌', navJournalBadge:'8 章節',
     navQuiz:'梅岡問答', navGuide:'操作指南', installApp:'安裝 App',
     heroLoc:'桃園市 / 楊梅區・梅岡台地', heroTitle:'楊梅高中', heroTag:'3D 校園圖誌',
     heroSub:'Taoyuan Municipal Yangmei Senior High School', heroMotto:'校訓：愛自己・愛學校・愛國家',
-    envBtn:'氣象', timeDawn:'晨曦', timeDay:'晴晝', timeDusk:'暮色', timeNight:'星夜',
+    envBtn:'氣象', timeDawn:'晨曦', timeDay:'晴晝', timeDusk:'暮色', timeNight:'星夜', autoCycle:'自動輪播',
     camPersp:'透視', camIso:'等角', viewTop:'俯視', view3d:'立體', labelToggle:'地標標示',
     seaSpring:'春櫻', seaSummer:'夏綠', seaAutumn:'秋楓', seaWinter:'冬雪',
-    weaSunny:'晴天', weaCloudy:'陰天', weaRain:'雨天', findPet:'尋找萌寵', petToggle:'動物',
-    mobileIndex:'地標索引 (14)', resetBtn:'回到全景',
+    weaSunny:'晴天', weaCloudy:'陰天', weaRain:'雨天', findPet:'尋找萌寵', fireworkLabel:'煙火', petToggle:'動物',
+    mobileIndex:'地標索引 (16)', resetBtn:'回到全景',
     sceneNote:'梅岡 5.4 公頃紅土台地立體模型・右鍵可平移', tourTitle:'校園漫遊',
     sideIndex:'地標索引', sideDetail:'地標詳情', progressLabel:'梅岡探索集章',
-    searchPlaceholder:'搜尋校舍、圖書館、紅土、工場、咖啡…',
+    searchPlaceholder:'搜尋校舍、夢湖、合作社、紅土、工場…',
     catAll:'全部', catAcademic:'教學行政', catCulture:'藝文實習', catOutdoor:'運動綠景', catAround:'門戶周邊',
-    emptyMsg:'找不到符合條件的校園地標', emptyBtn:'顯示全部 14 處地標',
+    emptyMsg:'找不到符合條件的校園地標', emptyBtn:'顯示全部 16 處地標',
     locTitle:'地理位置與交通', transitBtn:'交通指南',
     addrText:'桃園市楊梅區高獅路 5 號', railText:'台鐵楊梅站轉乘 10 分鐘',
-    footLeft:'3D 互動圖誌・14 處校園與周邊地標',
+    footLeft:'3D 互動圖誌・16 處校園與周邊地標',
     gestDrag:'左鍵旋轉・右鍵平移', gestZoom:'滾輪縮放', gestClick:'點選模型或動物', gestKeys:'[ / ] 切換地標',
     sourcesBtn:'圖資與來源', journalTitle:'梅岡校園誌',
+    snapSaved:'📸 已拍攝並下載梅岡 3D 紀念明信片！',
+    fireworkToast:'🎆 梅高校慶璀璨煙火綻放中！',
+    autoCycleOnToast:'🔄 已開啟四季與日夜自動輪播！',
+    autoCycleOffToast:'⏸️ 已暫停自動輪播',
+    actWalk:'🚶 悠閒散步中', actForage:'🌿 停下覓食中', actRest:'💤 停下休息中',
+    btnWalk:'散步', btnForage:'覓食', btnRest:'休息',
     backToIndex:'返回索引', prevPlace:'上一處', nextPlace:'下一處',
     factLoc:'所在位置', factScale:'空間規模', factYear:'重要紀事',
     floorTitle:'空間與樓層導覽', readStory:'延伸探索校園誌',
@@ -1001,25 +1039,31 @@ const UI_STR={
   },
   en:{
     docTitle:'Yangmei High School · 3D Campus Atlas',
-    brandName:'Campus Atlas', navExplore:'Explore Map', navJournal:'Journal', navJournalBadge:'7 Chapters',
+    brandName:'Campus Atlas', navExplore:'Explore Map', navJournal:'Journal', navJournalBadge:'8 Chapters',
     navQuiz:'Campus Quiz', navGuide:'Guide', installApp:'Install App',
     heroLoc:'Taoyuan / Yangmei・Meigang Plateau', heroTitle:'Yangmei High', heroTag:'3D Campus Atlas',
     heroSub:'Taoyuan Municipal Yangmei Senior High School', heroMotto:'Motto: Love Yourself・Love School・Love Country',
-    envBtn:'Scene', timeDawn:'Dawn', timeDay:'Day', timeDusk:'Dusk', timeNight:'Night',
+    envBtn:'Scene', timeDawn:'Dawn', timeDay:'Day', timeDusk:'Dusk', timeNight:'Night', autoCycle:'Auto Cycle',
     camPersp:'3D Cam', camIso:'Iso', viewTop:'Top', view3d:'3D', labelToggle:'Labels',
     seaSpring:'Spring', seaSummer:'Summer', seaAutumn:'Autumn', seaWinter:'Winter',
-    weaSunny:'Sunny', weaCloudy:'Cloudy', weaRain:'Rainy', findPet:'Find Pet', petToggle:'Pets',
-    mobileIndex:'Landmarks (14)', resetBtn:'Overview',
+    weaSunny:'Sunny', weaCloudy:'Cloudy', weaRain:'Rainy', findPet:'Find Pet', fireworkLabel:'Fireworks', petToggle:'Pets',
+    mobileIndex:'Landmarks (16)', resetBtn:'Overview',
     sceneNote:'5.4-ha Red-Soil Plateau 3D Model・Right-drag to Pan', tourTitle:'Walking Tour',
     sideIndex:'Landmarks', sideDetail:'Details', progressLabel:'Campus Explorer',
-    searchPlaceholder:'Search halls, library, gallery, labs, cafe…',
+    searchPlaceholder:'Search halls, Dream Lake, Co-op, labs…',
     catAll:'All', catAcademic:'Academic', catCulture:'Arts & Tech', catOutdoor:'Sports & Park', catAround:'Gate & Area',
-    emptyMsg:'No matching campus landmarks found', emptyBtn:'Show all 14 landmarks',
+    emptyMsg:'No matching campus landmarks found', emptyBtn:'Show all 16 landmarks',
     locTitle:'Location & Transit', transitBtn:'Transit',
     addrText:'No. 5, Gaoshi Rd., Yangmei, Taoyuan', railText:'10 min from Yangmei TRA',
-    footLeft:'3D Interactive Atlas・14 Campus & Area Landmarks',
+    footLeft:'3D Interactive Atlas・16 Campus & Area Landmarks',
     gestDrag:'Left-drag Orbit・Right-drag Pan', gestZoom:'Scroll Zoom', gestClick:'Click Building or Pet', gestKeys:'[ / ] Step Landmarks',
     sourcesBtn:'Map & Sources', journalTitle:'Meigang Campus Journal',
+    snapSaved:'📸 Saved 3D Meigang Postcard PNG!',
+    fireworkToast:'🎆 Campus Anniversary Fireworks Launched!',
+    autoCycleOnToast:'🔄 Auto Day-Night & Season Cycle ON!',
+    autoCycleOffToast:'⏸️ Auto Cycle Paused',
+    actWalk:'🚶 Strolling', actForage:'🌿 Foraging', actRest:'💤 Resting',
+    btnWalk:'Walk', btnForage:'Feed', btnRest:'Rest',
     backToIndex:'All Landmarks', prevPlace:'Prev', nextPlace:'Next',
     factLoc:'Location', factScale:'Scale', factYear:'Milestone',
     floorTitle:'Floor & Space Directory', readStory:'Read in Campus Journal',
@@ -1033,7 +1077,7 @@ const UI_STR={
     quizRetry:'Play Again', quizReadJournal:'Open Campus Journal'
   }
 };
-const T_UI=k=>(UI_STR[lang]&&UI_STR[lang][k])||UI_STR.zh[k]||k;
+const T_UI=k=>(UI_STR[lang]&&UI_STR[lang][k]!==undefined)?UI_STR[lang][k]:(UI_STR.zh[k]!==undefined?UI_STR.zh[k]:k);
 
 const LANDMARK_EN={
   yun:{name:'Yunhui Hall',type:'Administration & Academic Hub',location:'South Main Gate Axis',floors:'4 Stories・Central Rotunda',year:'Rebuilt in 1992',
@@ -1105,14 +1149,24 @@ const LANDMARK_EN={
     tags:['Hunter Kaffe Roastery','Yuming Coffee Farm','Meizhong Community','Meigang Lane Bus Stops'],
     floorGuide:[['Northeast','Hunter Kaffe Viennese Roastery Concept Store at Gaoshi Corner'],['South','Yuming Coffee Farm & Lush Plateau Slopes on Gaoshi Rd.'],['Northwest','Meizhong Residential Community & Dual Transit Bus Stops']],
     desc:'Faithfully reflects surrounding Google Maps spots: Hunter Kaffe roastery at the northeast corner, Yuming Coffee Farm to the south, and Meizhong community along Meigang Lane.',
-    noteTitle:'Coffee Aroma & Hillside Living',noteText:'Watch yellow campus buses and local cars cruising along Gaoshi Road and Meigang Lane in our live 3D model.'}
+    noteTitle:'Coffee Aroma & Hillside Living',noteText:'Watch yellow campus buses and local cars cruising along Gaoshi Road and Meigang Lane in our live 3D model.'},
+  menghu:{name:'Dream Lake Eco-Garden',type:'Waterside Sanctuary・Eight Scenic Spots',location:'Southwest Forested Slope',floors:'Twin Eco-Ponds・Red Arch Bridge・Pavilion',year:'Eighth of the Eight Scenic Spots',
+    tags:['Eight Scenic Spots: Dream Lake','Wooden Red Arch Bridge','Swimming Koi & Reeds','Eco-Observation Pavilion'],
+    floorGuide:[['Waterside','Natural twin ecological ponds with shimmering reflections and swimming koi'],['Bridge','Curved wooden footbridge with vermilion railings spanning the lake'],['Pavilion','Hexagonal timber gazebo shaded by pine and cherry trees']],
+    desc:'Celebrated as the eighth of Yangmei High’s Eight Scenic Spots, Dream Lake nestles quietly within the southwest woodland slope with a vermilion-railed wooden bridge and lakeside pavilion.',
+    noteTitle:'Poetic Woodland Hideaway',noteText:'Zoom in to spot orange-red koi swimming beneath the wooden bridge and two playful foxes exploring the mossy shore!'},
+  coop:{name:'Student Co-op & Plaza',type:'Recess Hub & Lunchtime Culture',location:'West Plaza Beside Yufeng Hall',floors:'Co-op Store・Umbrella Patio・Vending Lightboxes',year:'Beloved Daily Student Hub',
+    tags:['Student Consumer Co-op','10-Min Recess Snack Run','Steamed Bento & Group Lunch','Glowing Vending Machines'],
+    floorGuide:[['Storefront','Snacks, drinks, stationery, uniforms & embroidered student ID service'],['Lunch','Iconic steamed-bento cabinets & class group-meal distribution point'],['Patio','Colorful umbrella tables & glowing night-lit vending machines']],
+    desc:'Every Yangmei High alumni remembers sprinting to the Student Co-op during the 10-minute recess for drinks and snacks, or picking up warm lunchboxes from classroom bento steamers at noon.',
+    noteTitle:'Heartbeat of Everyday Campus Memories',noteText:'Switch to Night mode to see the glowing vending machines, and watch snow-white bunnies hopping beside the patio umbrellas!'}
 };
 
 const ROUTE_EN={
   classic:{name:'Classic Axis',full:'Classic Campus Axis',summary:'Main Gate Palms via Yunhui Hall to Track',
     stages:['Gaoshi Gate & Royal Palm Boulevard','Yunhui Roundabout & Campus Monument','Yufeng West Shaded Walkway','Yuezhi Library & Banyan Avenue','White Canopy Stand & 400m Track']},
-  eight:{name:'8 Scenics',full:'Eight Scenic Spots Trail',summary:'Hero Slope, Meigang Stone, Courtyard Ponds & Banyans',
-    stages:['Hero Slope Start, Gate & Ding Garden','Roundabout & Meigang Stone','Central Courtyard Mirror & Lotus Ponds','Through Yuezhi Hall to Ancient Banyans','Flagpole Plaza Overlooking the Track']},
+  eight:{name:'8 Scenics',full:'Eight Scenic Spots Trail',summary:'Hero Slope, Dream Lake, Courtyard Ponds & Banyans',
+    stages:['Hero Slope Start, Gate & Ding Garden','Southwest Woodland・Dream Lake Bridge','Roundabout & Meigang Stone','Central Courtyard Mirror & Lotus Ponds','Banyan Avenue & White Canopy Stand']},
   arts:{name:'Arts Wing',full:'Auditorium & Red-Soil Arts Walk',summary:'Gate via Auditorium & Red-Soil Gallery to Library',
     stages:['Vaulted Auditorium & Activity Center','Yunhui South Plaza Toward East Wing','Qiming Hall 4F Red-Soil Art Space','Yingxi Hall Morning Sun Corridor','Yuezhi New Library North Gallery']},
   athletic:{name:'Tech & Sports',full:'Labs & Solar Courts Loop',summary:'Engineering Halls via Rixin Hall to Solar Courts',
@@ -1136,16 +1190,20 @@ const ANIMAL_EN={
   'shiba-1':{species:'Campus Shiba',name:'A-Mei Shiba',home:'Gaoshi Gate & Palm Ave',bio:'Our super-friendly campus Shiba Inu whose curly tail wags like a propeller welcoming everyone at the main gate!'},
   'shiba-2':{species:'Campus Shiba',name:'Gaoshi Shiba',home:'Yingxi East Walkway',bio:'Energetic patrol pup who loves soaking up early Dawn sunlight along Yingxi Hall and Gaoshi Road.'},
   'duck-1':{species:'Pond Duckling',name:'Mirror Pond Duck',home:'Courtyard・Mirror Pond',bio:'Resident swimmer of Mirror Pond, gliding in gentle circles across shimmering reflections.'},
-  'duck-2':{species:'Pond Duckling',name:'Lotus Pond Duck',home:'Courtyard・Lotus Pond',bio:'Paddles happily between green lily pads and pink lotus buds in front of the Academic Affairs office.'}
+  'duck-2':{species:'Pond Duckling',name:'Lotus Pond Duck',home:'Courtyard・Lotus Pond',bio:'Paddles happily between green lily pads and pink lotus buds in front of the Academic Affairs office.'},
+  'fox-1':{species:'Woodland Fox',name:'Amber Fox',home:'Dream Lake・Arch Bridge',bio:'Fluffy orange fox with a white-tipped tail who loves trotting around Dream Lake’s wooden bridge and watching the koi.'},
+  'fox-2':{species:'Woodland Fox',name:'Maple Fox',home:'Southwest Pine Woods',bio:'Nimble little fox playing hide-and-seek beneath the pine and cherry trees beside Dream Lake.'},
+  'bunny-1':{species:'Snow Bunny',name:'Mochi Bunny',home:'Student Co-op Patio',bio:'Fluffy white bunny with long pink ears hopping cheerfully around the Student Co-op umbrella tables!'},
+  'bunny-2':{species:'Snow Bunny',name:'Puff Bunny',home:'Courtyard East Lawn',bio:'Bouncy little bunny hopping across the soft grass between Yingxi Hall and the central skybridge.'}
 };
 
 const GUIDE_EN=[
-  ['mouse','Orbit, Pan & Click Anything','Left-drag to orbit the 3D campus; right-drag (or Shift + left-drag) to pan. Click any building or strolling animal to zoom in and explore!'],
-  ['sunrise','Time, Seasons & Weather Combos','Mix 4 times of day (Dawn/Day/Dusk/Night), 4 seasons (Spring cherry blossoms, Summer fireflies, Autumn maples, Winter snow) and Sunny/Cloudy/Rainy weather.'],
-  ['paw','Follow 17 Cute 3D Campus Pets','Penguins, koalas, pandas, Rudolph the reindeer, Shiba pups, and pond ducks roam the campus. Click any pet or tap "Find Pet" to follow them live!'],
-  ['eye','Isometric, Perspective & Top Views','Toggle between classic architectural isometric view, immersive 3D perspective camera, and north-up Top view to match Google Satellite maps.'],
-  ['route','4 Guided Walking Tours','Pick Classic Axis, 8 Scenics, Arts Wing, or Tech & Sports at the bottom bar with 1.8× speed and clickable stop highlights.'],
-  ['book','7-Chapter Journal, Quiz & PWA','Read the Campus Journal (anthem, history, clubs, pet field guide), take the 8-question Quiz, or install this page as an offline PWA app!']
+  ['mouse','Orbit, Pan & Click Anything','Left-drag to orbit the 3D campus; right-drag (or Shift + left-drag) to pan. Click any of the 16 landmarks or 21 animals to zoom in!'],
+  ['cycle','Auto Day-Night & 4-Season Cycle','Tap "Auto Cycle" on the top bar for smooth continuous transitions across Dawn, Day, Dusk, Night, and all four seasons—complete with 3D starry nights and stadium floodlights!'],
+  ['paw','Pets Stroll, Forage & Rest','Penguins peck fish, koalas munch eucalyptus, pandas sit to eat bamboo, and reindeer graze or lie down to rest! Click any pet to watch or trigger behaviors.'],
+  ['sunrise','Rain Puddle Reflections & Fireworks','Switch to Rainy mode to see wet-pavement mirror puddles reflecting glowing windows and campus trees, or launch 3D Fireworks (🎆) anytime!'],
+  ['camera','3D Postcard Snapshot & Immersive Cam','Click the camera button (📸) to save a framed HD 3D postcard, or enable 3D Cam during a walking tour for street-level views!'],
+  ['book','8-Chapter Journal, 10-Q Quiz & PWA','Explore Honors & Sister Schools, Daily Student Schedule, Anthem, History, and Pet Guide—or install as an offline PWA app!']
 ];
 
 const QUIZ_EN=[
@@ -1156,7 +1214,9 @@ const QUIZ_EN=[
   {q:'Who served as the first provincial principal in 1968, wrote the school motto, and penned the Yangmei High school anthem?',opts:['Chang Fang-Chieh','Shih Chen-Ting','Chung Hsiang-Hua','Lin Kuei-Feng'],exp:'Principal Shih Chen-Ting established the motto "Love Yourself, Love School, Love Country" and wrote the anthem; Ding Garden honors his legacy.'},
   {q:'Completed in Dec 2023 directly north of the 400m track, what new green-energy facility stands out as twin dark grids on satellite maps?',opts:['Indoor Pool','Underground Garage','Solar Covered Courts','Botanical Greenhouse'],exp:'The twin Solar Covered Courts shield five all-weather basketball and volleyball courts while generating clean solar power.'},
   {q:'Which pair of water features in the central courtyard are celebrated among the "Eight Scenic Spots"?',opts:['Mirror Pond & Flowing Lotus Pond','Swan Lake & Crescent Spring','Frog Pond & Jade Lake','Egret Pond & Fountain'],exp:'Mirror Pond and Flowing Lotus Pond bring tranquil water reflections to the courtyard—and host two swimming 3D ducklings in our model!'},
-  {q:'What interdisciplinary required course at Yangmei High teaches students to turn researched data into clear visual infographics?',opts:['Visual Information Synthesis','Classical Poetry Chanting','Mountain Tea Roasting','Drone Mapping'],exp:'"Visual Information Synthesis" combines humanities, STEM, and design thinking to cultivate modern information literacy.'}
+  {q:'What interdisciplinary required course at Yangmei High teaches students to turn researched data into clear visual infographics?',opts:['Visual Information Synthesis','Classical Poetry Chanting','Mountain Tea Roasting','Drone Mapping'],exp:'"Visual Information Synthesis" combines humanities, STEM, and design thinking to cultivate modern information literacy.'},
+  {q:'What prestigious top award do Yangmei High’s CS and Electronics students frequently win in the National High School Skills Competition?',opts:['Golden Hand Award','Golden Horse Award','Golden Melody Award','Emerald Medal'],exp:'Yangmei High students regularly win the prestigious "Golden Hand Award" (金手獎) in computer maintenance, microcomputers, and electronics!'},
+  {q:'Which tranquil woodland pond in the southwest campus completes the eighth spot of Yangmei High’s "Eight Scenic Spots"?',opts:['Sun Moon Pond','Dream Lake (Menghu)','Crystal Lagoon','Pine Creek'],exp:'Dream Lake (夢湖) is a poetic waterside corner shaded by woodland trees, complete with a wooden arch bridge and swimming koi in 3D.'}
 ];
 
 function L_OBJ(l){return lang==='en'&&LANDMARK_EN[l.id]?{...l,...LANDMARK_EN[l.id]}:l}
@@ -1365,6 +1425,34 @@ const landmarks=[
     noteTitle:'台地綠意與在地咖啡香交織的校外風景',
     noteText:'在 3D 模型中可見高獅路與梅岡巷上的行駛公車與街屋輪廓，打開「校園誌 → 圖資與交通」還可與原始 Google 衛星圖及街道圖逐一核對！',
     journalTab:'clubs'
+  },
+  {
+    id:'menghu', name:'夢湖生態園區', cat:'outdoor', type:'林間水岸・梅高八景之八', pos:[228,16,512],
+    location:'校園西南側松林綠坡', floors:'雙曲生態池・朱紅木拱橋・觀湖亭', year:'收錄於「梅高八景」',
+    tags:['梅高八景：夢湖','朱紅欄杆木拱橋','錦鯉悠游與水生植物','六角觀湖木涼亭'],
+    floorGuide:[
+      ['水岸','自然雙曲生態池面、卵石護岸與水中悠游錦鯉'],
+      ['拱橋','橫跨湖心之弧形木棧拱橋與朱紅木欄杆'],
+      ['涼亭','松林環抱的六角觀湖亭，師生散步談心秘境']
+    ],
+    desc:'名列「梅高八景」第八景的夢湖，靜臥於校園西南側青翠坡林之間。湖面映照松影與四季花木，朱紅欄杆木拱橋輕巧橫跨水面，是環境教育觀察與師生課餘沉澱心靈的詩意角落。',
+    noteTitle:'藏在梅岡林蔭間的水岸秘境',
+    noteText:'拉近 3D 畫面可見木拱橋下橘紅錦鯉游動，岸邊還有兩隻蓬鬆大尾巴的小狐狸在樹蔭間輕巧穿梭！',
+    journalTab:'eight'
+  },
+  {
+    id:'coop', name:'員生合作社與活力廣場', cat:'around', type:'下課補給與午餐記憶據點', pos:[148,18,355],
+    location:'御風樓西側・實習工場南側廣場', floors:'合作社門市・陽傘座位區・販賣機', year:'歷屆梅高人共同青春記憶',
+    tags:['員生消費合作社','下課十分鐘衝刺聖地','蒸飯箱與團膳午餐文化','夜間發光自動販賣機'],
+    floorGuide:[
+      ['門市','飲品點心、文具用品、制服運動服與繡學號服務'],
+      ['午餐','梅高經典班級蒸飯箱飄香與營養團膳補給動線'],
+      ['廣場','三組彩色遮陽傘休憩圓桌與雙座發光自動販賣機']
+    ],
+    desc:'「鐘聲一響衝合作社！」是無數楊梅高中校友最鮮明的青春記憶。座落於御風樓西側的活力廣場結合員生消費合作社、自動販賣機與遮陽傘座位區，見證每日課間歡笑與中午蒸飯箱飄香的日常。',
+    noteTitle:'十點十分最熱鬧的活力補給站',
+    noteText:'切換至「星夜」模式可見自動販賣機亮起溫暖燈箱，草地旁還有兩隻長耳雪白小兔一蹦一跳陪伴大家下課！',
+    journalTab:'clubs'
   }
 ];
 const byId=Object.fromEntries(landmarks.map(x=>[x.id,x]));
@@ -1396,10 +1484,10 @@ const tourRoutes=[
     stages:[[8,'高獅路校門・大王椰子樹列','gate'],[16,'蘊慧樓前庭圓環與精神堡壘','yun'],[26,'御風樓西側綠蔭步道','yu'],[35,'悅知樓新圖書館與榕蔭大道','yue'],[41,'抵達白色頂棚司令台與田徑場','banyan']]
   },
   {
-    id:'eight', name:'八景巡禮', full:'梅高八景人文水景線', duration:38,
-    summary:'好漢坡校門・梅岡石・中庭鏡池・榕蔭大道',
-    pts:[[279,592],[292,548],[304,495],[306,466],[306,442],[305,405],[282,395],[304,376],[334,394],[304,352],[304,308],[250,301],[310,295],[351,284]],
-    stages:[[9,'好漢坡起點・高獅路校門與鼎園','gate'],[16,'前庭圓環・梅岡石精神意象','yun'],[26,'梅岡中庭・鏡池與流水荷花池','courtyard'],[33,'穿越悅知樓步入老榕樹隧道','banyan'],[39,'司令台升旗廣場遠眺北側田徑場','field']]
+    id:'eight', name:'八景巡禮', full:'梅高八景人文水景線', duration:42,
+    summary:'好漢坡・夢湖拱橋・梅岡石・中庭鏡池・榕蔭大道',
+    pts:[[279,592],[288,548],[252,526],[228,512],[266,486],[306,466],[305,405],[282,395],[304,376],[334,394],[304,352],[304,308],[260,301],[315,295],[351,284]],
+    stages:[[8,'好漢坡起點・高獅路校門與鼎園','gate'],[16,'林間秘境・夢湖生態園區與木拱橋','menghu'],[23,'前庭圓環・梅岡石精神意象','yun'],[32,'梅岡中庭・鏡池與流水荷花池','courtyard'],[43,'榕蔭大道老榕隧道與純白司令台','banyan']]
   },
   {
     id:'arts', name:'藝文東翼', full:'禮堂與紅土藝文巡禮', duration:38,
@@ -1821,7 +1909,7 @@ function roadDist(x,z,line){
   }
   return shortest;
 }
-const forest=[];
+const forest=[[228,512,24],[148,355,19]];
 function grove(poly,count,rlo,rhi){
   const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);
   for(let k=0,n=0;k<count*80&&n<count;k++){
@@ -1831,6 +1919,76 @@ function grove(poly,count,rlo,rhi){
     forest.push([x,z,r]);tree(x,z,r,r*rand(1.7,2.9),random()<.14?1:random()<.32?2:0);n++;
   }
 }
+
+// 12. 夢湖生態園區（梅高八景之八：雙曲生態水岸、朱紅欄杆木拱橋、六角觀湖涼亭）
+function buildDreamLake(){
+  const key='menghu', cx=228, cz=512;
+  // 卵石護岸與雙圓自然水體
+  cylinder(key,cx-5,.45,cz+1,13.5,.9,'#bfb9a2');
+  cylinder(key,cx+7,.45,cz-3,11.2,.9,'#bfb9a2');
+  for(const [wx,wz,wr] of [[cx-5,cz+1,11.8],[cx+7,cz-3,9.6]]){
+    const wMat=new T.MeshStandardMaterial({color:'#4c8f8b',roughness:.14,metalness:.3,transparent:true,opacity:.93});
+    wMat.userData={kind:'water',key};
+    const wm=addMesh(key,new T.CylinderGeometry(wr,wr,.45,24),wMat);
+    wm.position.set(wx,.92,wz);wm.castShadow=false;
+    waterMeshes.push(wm);
+  }
+  // 湖畔景石、睡蓮與水草
+  for(const [sx,sz,sr] of [[cx-15,cz-4,2.2],[cx+15,cz-8,1.9],[cx-11,cz+11,2.0],[cx+13,cz+5,1.7]]){
+    part(key,'stone',sx,1.2,sz,sr,sr*.72,sr*.9,'#8e8c7d',sx);
+  }
+  for(const [lx,lz] of [[cx-8,cz+4],[cx-3,cz+6],[cx+9,cz-5]])cylinder(key,lx,1.18,lz,1.35,.15,'#72a15e');
+  // 橫跨湖心的弧形木棧拱橋與朱紅木欄杆
+  for(let i=-4;i<=4;i++){
+    const bx=cx+1+i*2.1, bz=cz-1-i*1.3, by=1.45+Math.cos(i/4.5*Math.PI/2)*2.15;
+    box(key,bx,by,bz,3.2,.42,4.4,'#9e734e',.55);
+    for(const s of [-1,1]){
+      box(key,bx+s*1.5,by+1.05,bz+s*1.1,.28,1.7,.28,'#b94738',.55);
+      box(key,bx+s*1.5,by+1.85,bz+s*1.1,2.5,.24,.28,'#c84e3d',.55);
+    }
+  }
+  // 湖畔六角觀湖木涼亭
+  const px=cx-14, pz=cz-10;
+  cylinder(key,px,.65,pz,5.8,1.3,'#cfc8b2');
+  for(let k=0;k<6;k++){const a=k*TAU/6;part(key,'pole',px+Math.cos(a)*4.4,4.2,pz+Math.sin(a)*4.4,.32,6.8,.32,'#875c3e')}
+  part(key,'tip',px,8.9,pz,6.6,3.4,6.6,'#9e543e');
+  contact(cx,cz,22,17,.22);
+}
+buildDreamLake();
+
+// 13. 員生合作社與活力廣場（御風樓西側：合作社門市、發光自動販賣機、彩色陽傘圓桌）
+function buildStudentCoop(){
+  const key='coop', x=148, z=355, angle=Math.PI/2+tilt, at=local(x,z,angle);
+  box(key,x,.42,z,26,.84,22,'#d8d4be',angle);
+  // 合作社暖色小屋門市
+  const shop=at(0,-4.5);
+  box(key,shop[0],4.4,shop[1],18,8.2,10.5,'#ede2c8',angle);
+  part(key,'gable',shop[0],8.5,shop[1],20,3.2,12.2,'#b56548',angle);
+  // 店門大玻璃窗與條紋雨遮
+  const front=at(0,1.0);
+  part(key,'glass',front[0],3.8,front[1],11.5,4.4,.5,'#557778',angle);
+  box(key,front[0],6.4,front[1]+.6,14,.55,3.2,'#c86446',angle);
+  // 兩台星夜會發亮的自動販賣機燈箱
+  for(const [vx,col] of [[-7.2,'#4f8ba6'],[-4.8,'#d46a4c']]){
+    const vp=at(vx,1.1);
+    box(key,vp[0],2.6,vp[1],2.0,4.5,1.6,col,angle);
+    part(key,'lamp',vp[0],2.9,vp[1]+.15,1.55,2.6,1.65,'#fff4d2',angle);
+  }
+  // 三組彩色遮陽傘與圓桌休憩座
+  for(const [ux,uz,ucol] of [[-6,6.8,'#d97a48'],[1.5,7.4,'#538c76'],[7.8,5.6,'#d6a244']]){
+    const up=at(ux,uz);
+    cylinder(key,up[0],1.2,up[1],2.1,.35,'#e6dec6');
+    part(key,'pole',up[0],2.8,up[1],.18,5.2,.18,'#7c7465');
+    part(key,'tip',up[0],5.7,up[1],3.8,1.5,3.8,ucol);
+  }
+  contact(x,z,15,13,.2);
+}
+buildStudentCoop();
+
+// 14. 禮堂北側廣場「梅高之光」傑出校友榮譽碑牆
+box('hall',336,1.1,492,12,2.0,3.2,'#cfc8b4',tilt);
+box('hall',336,4.2,492,9.6,5.2,1.2,'#a66348',tilt);
+part('hall','lamp',336,4.4,492,7.8,3.2,1.35,'#f5e4b8',tilt);
 grove([[24,246],[54,300],[141,431],[214,493],[249,556],[143,509],[35,428],[19,364]],82,5,9.5);
 grove([[451,345],[505,287],[555,258],[566,363],[524,479],[418,588],[389,594],[426,480]],72,6,10.5);
 grove([[424,32],[501,58],[558,113],[554,136],[517,155],[493,161],[466,108]],36,6,10);
@@ -1928,7 +2086,7 @@ function sign(key,text,x,y,z,w,h,angle,vertical=false,bgColor=null){
   g.font='bold '+(vertical?62:52)+'px "Microsoft JhengHei", sans-serif';
   if(vertical)[...text].forEach((s,i)=>g.fillText(s,48,44+i*75));else g.fillText(text,c.width/2,c.height/2);
   const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
-  const mat=new T.MeshStandardMaterial({map,roughness:.86});mat.userData={kind:'sign',key};
+  const mat=new T.MeshStandardMaterial({map,emissiveMap:map,emissive:new T.Color('#ffe6b0'),emissiveIntensity:0,roughness:.78});mat.userData={kind:'sign',key};
   const m=addMesh(key,new T.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=angle;m.castShadow=false;
 }
 sign('gate','楊梅高中',301,6.5,584.81,3.7,10.6,0,true);
@@ -1936,6 +2094,7 @@ sign('yun','蘊　慧　樓',309,28.2,443.4,17,3,.015);
 sign('yue','悅　知　樓',303,35.2,341.2,16,2.8,tilt);
 sign('qiming','紅土藝術',412,29.5,466.3,13,2.6,tilt,false,'#9e4b37');
 sign('around','獵焰咖啡',525,9.8,186.6,11.5,2.3,-.22,false,'#5c3d2e');
+sign('coop','員生合作社',154.2,7.2,355,11,2.2,Math.PI/2+tilt,false,'#9e4e39');
 box('banyan',336,.34,285.8,280,.34,8.2,'#a8b781',.065);
 
 const roadInk=shadePen;
@@ -2027,12 +2186,13 @@ function buildPenguin(scarf=false){
   const body=new T.Group();g.add(body);
   aPart(body,geom.leaf,'#242c36',0,3.2,0,2.2,2.7,2.0); // 黑背身體
   aPart(body,geom.leaf,'#fafbf6',0,2.95,.72,1.55,2.1,1.5); // 圓白肚皮
-  aPart(body,geom.leaf,'#242c36',0,5.6,.15,1.65,1.55,1.6); // 圓頭
-  aPart(body,geom.leaf,'#ffffff',-.58,5.65,1.18,.42,.45,.32); // 左眼白
-  aPart(body,geom.leaf,'#ffffff',.58,5.65,1.18,.42,.45,.32); // 右眼白
-  aPart(body,geom.box,'#111111',-.58,5.68,1.42,.26,.28,.2); // 左眼珠
-  aPart(body,geom.box,'#111111',.58,5.68,1.42,.26,.28,.2); // 右眼珠
-  aPart(body,geom.tip,'#f2932e',0,5.15,1.82,.58,1.15,.58,Math.PI/2,0,0); // 橘黃小嘴
+  const head=new T.Group();head.position.set(0,5.6,.15);body.add(head);
+  aPart(head,geom.leaf,'#242c36',0,0,0,1.65,1.55,1.6); // 圓頭
+  aPart(head,geom.leaf,'#ffffff',-.58,.05,1.03,.42,.45,.32); // 左眼白
+  aPart(head,geom.leaf,'#ffffff',.58,.05,1.03,.42,.45,.32); // 右眼白
+  aPart(head,geom.box,'#111111',-.58,.08,1.27,.26,.28,.2); // 左眼珠
+  aPart(head,geom.box,'#111111',.58,.08,1.27,.26,.28,.2); // 右眼珠
+  aPart(head,geom.tip,'#f2932e',0,-.45,1.67,.58,1.15,.58,Math.PI/2,0,0); // 橘黃小嘴
   if(scarf){
     aPart(body,geom.round,'#d6493e',0,4.5,.1,1.72,.58,1.68); // 紅色小圍巾
     aPart(body,geom.box,'#d6493e',.85,3.7,1.15,.55,1.4,.45,0,0,-.22);
@@ -2043,7 +2203,11 @@ function buildPenguin(scarf=false){
   aPart(wingR,geom.box,'#242c36',.35,-1.05,0,.55,2.35,1.15,0,0,-.18);
   const footL=aPart(g,geom.box,'#f2932e',-.85,.35,.55,1.05,.45,1.6);
   const footR=aPart(g,geom.box,'#f2932e',.85,.35,.55,1.05,.45,1.6);
-  return {g,rig:{kind:'penguin',body,wingL,wingR,footL,footR}};
+  // 覓食時出現的小銀魚點心
+  const food=new T.Group();food.position.set(0,.42,2.45);food.visible=false;g.add(food);
+  aPart(food,geom.leaf,'#70b7d9',0,0,0,.52,.26,.98);
+  aPart(food,geom.tip,'#549ec2',0,0,-.92,.36,.52,.24,-Math.PI/2,0,0);
+  return {g,rig:{kind:'penguin',body,head,wingL,wingR,footL,footR,food}};
 }
 
 function buildKoala(){
@@ -2063,9 +2227,11 @@ function buildKoala(){
   aPart(armL,geom.box,'#858b91',0,-.85,.45,.9,1.8,1.15,-.35,0,0);
   const armR=new T.Group();armR.position.set(1.75,3.5,.5);body.add(armR);
   aPart(armR,geom.box,'#858b91',0,-.85,.45,.9,1.8,1.15,-.35,0,0);
+  // 手中翠綠尤加利嫩葉（覓食時捧到嘴邊細嚼）
+  const food=aPart(armR,geom.leaf,'#67b856',-.45,-1.05,1.08,.72,.34,.95,.25,0,.35);
   const legL=aPart(g,geom.box,'#7c8288',-.95,.85,.15,1.05,1.7,1.25);
   const legR=aPart(g,geom.box,'#7c8288',.95,.85,.15,1.05,1.7,1.25);
-  return {g,rig:{kind:'koala',body,head,armL,armR,legL,legR}};
+  return {g,rig:{kind:'koala',body,head,armL,armR,legL,legR,food}};
 }
 
 function buildPanda(){
@@ -2119,7 +2285,12 @@ function buildReindeer(rudolph=false){
     aPart(lg,geom.box,'#3b2b22',0,-3.3,0,.74,.55,.85);
     legs.push({lg,side});
   }
-  return {g,rig:{kind:'reindeer',body,neck,legs,nose,rudolph}};
+  // 麋鹿低頭覓食時嘴邊浮現的嫩綠青草叢
+  const food=new T.Group();food.position.set(0,.45,4.15);food.visible=false;g.add(food);
+  aPart(food,geom.tip,'#6bbf54',-.38,.55,0,.35,1.15,.35,0,0,.22);
+  aPart(food,geom.tip,'#7cd162',.35,.65,.15,.36,1.3,.36,0,0,-.2);
+  aPart(food,geom.leaf,'#ffd54f',0,.85,.25,.28,.28,.28);
+  return {g,rig:{kind:'reindeer',body,neck,legs,nose,rudolph,food}};
 }
 
 function buildShiba(){
@@ -2151,12 +2322,56 @@ function buildDuck(){
   const body=new T.Group();g.add(body);
   aPart(body,geom.leaf,'#f5cf47',0,1.2,0,1.4,1.05,1.85);
   aPart(body,geom.leaf,'#f7d659',0,2.35,.95,1.05,1.0,1.05);
-  aPart(body,geom.box,'#eb7c28',0,2.15,1.95,.75,.36,.95); // 扁橘嘴
+  aPart(body,geom.box,'#eb7c28',0,2.15,1.95,.75,.36,.95);
   for(const s of [-1,1]){
     aPart(body,geom.box,'#1c1a16',s*.55,2.55,1.55,.22,.22,.2);
     aPart(body,geom.leaf,'#e8be35',s*1.25,1.35,-.1,.35,.65,1.15);
   }
   return {g,rig:{kind:'duck',body}};
+}
+
+function buildFox(){
+  const g=new T.Group();
+  const body=new T.Group();g.add(body);
+  aPart(body,geom.box,'#de6d31',0,2.3,0,1.85,1.65,3.5);
+  aPart(body,geom.box,'#faf4e8',0,1.75,.35,1.35,.65,2.6); // 雪白胸腹
+  const head=new T.Group();head.position.set(0,3.5,1.75);body.add(head);
+  aPart(head,geom.leaf,'#e37437',0,0,0,1.45,1.25,1.45);
+  aPart(head,geom.tip,'#faf4e8',0,-.2,1.35,.75,1.15,.68,Math.PI/2,0,0); // 尖白吻部
+  aPart(head,geom.box,'#1c1816',0,-.15,1.95,.3,.28,.3); // 黑鼻頭
+  for(const s of [-1,1]){
+    aPart(head,geom.tip,'#c95722',s*.85,1.25,-.1,.52,1.15,.42,0,0,s*-.22); // 大尖耳
+    aPart(head,geom.box,'#221a16',s*.52,.18,1.18,.22,.22,.18);
+  }
+  const tail=new T.Group();tail.position.set(0,2.6,-1.75);body.add(tail);
+  aPart(tail,geom.leaf,'#de6d31',0,.45,-1.05,.82,.75,1.65,-.38,0,0); // 蓬鬆橘大尾
+  aPart(tail,geom.leaf,'#fbf8f0',0,.85,-2.15,.62,.58,.85,-.38,0,0); // 白尾尖
+  const legs=[];
+  for(const [lx,lz,side] of [[-.6,1.1,1],[.6,1.1,-1],[-.6,-1.1,-1],[.6,-1.1,1]]){
+    const lg=new T.Group();lg.position.set(lx,1.5,lz);g.add(lg);
+    aPart(lg,geom.box,'#30241e',0,-.75,0,.48,1.5,.5);
+    legs.push({lg,side});
+  }
+  return {g,rig:{kind:'fox',body,head,tail,legs}};
+}
+
+function buildBunny(){
+  const g=new T.Group();
+  const body=new T.Group();g.add(body);
+  aPart(body,geom.leaf,'#fbfcf9',0,1.85,0,1.55,1.45,1.85); // 雪白圓絨身
+  aPart(body,geom.leaf,'#ffffff',0,2.0,-1.68,.62,.62,.62); // 圓球小尾巴
+  const head=new T.Group();head.position.set(0,3.2,.85);body.add(head);
+  aPart(head,geom.leaf,'#ffffff',0,0,0,1.25,1.15,1.25);
+  aPart(head,geom.box,'#f296a6',0,-.1,1.18,.3,.24,.22); // 粉紅小鼻
+  const ears=[];
+  for(const s of [-1,1]){
+    const eg=new T.Group();eg.position.set(s*.48,.95,-.05);head.add(eg);
+    aPart(eg,geom.box,'#fbfcf9',0,1.05,0,.42,2.1,.28,0,0,s*-.1); // 長白兔耳
+    aPart(eg,geom.box,'#f7b5c2',0,1.02,.12,.22,1.6,.12,0,0,s*-.1); // 粉嫩內耳
+    ears.push({eg,side:s});
+    aPart(head,geom.box,'#231c1e',s*.48,.12,1.02,.2,.22,.18);
+  }
+  return {g,rig:{kind:'bunny',body,head,ears}};
 }
 
 const animalRoster=[
@@ -2210,7 +2425,19 @@ const animalRoster=[
     build:()=>buildDuck(), spd:.075, waterY:1.15, pts:[[275,397],[282,396],[289,399],[283,403],[276,402]]},
   {id:'duck-2',species:'池畔小鴨',emoji:'🦆',name:'荷花小鴨',home:'梅岡中庭・流水荷花池',spot:'courtyard',scale:1.0,
     bio:'自在穿梭在教務處前「流水荷花池」荷葉與花苞間的小鴨，夏天荷花盛開時最開心。',
-    build:()=>buildDuck(), spd:.068, waterY:1.15, pts:[[322,395],[330,394],[337,397],[331,401],[323,400]]}
+    build:()=>buildDuck(), spd:.068, waterY:1.15, pts:[[322,395],[330,394],[337,397],[331,401],[323,400]]},
+  {id:'fox-1',species:'森林小狐狸',emoji:'🦊',name:'琥珀小狐狸',home:'夢湖生態園區・木拱橋畔',spot:'menghu',scale:1.08,
+    bio:'拖著蓬鬆白尖大尾巴的橘色小狐狸，最喜歡沿著梅高八景「夢湖」的朱紅木拱橋散步看錦鯉！',
+    build:()=>buildFox(), spd:.044, pts:[[210,504],[222,494],[242,498],[245,516],[226,527],[212,518]]},
+  {id:'fox-2',species:'森林小狐狸',emoji:'🦊',name:'楓糖小狐狸',home:'夢湖松林綠坡',spot:'menghu',scale:.98,
+    bio:'在夢湖西南側松樹與櫻花林間輕巧穿梭的小狐狸，秋天楓葉飄落時跟牠的毛色一模一樣！',
+    build:()=>buildFox(), spd:.048, pts:[[196,492],[208,482],[220,490],[206,502]]},
+  {id:'bunny-1',species:'雪白小兔',emoji:'🐰',name:'麻糬小白兔',home:'員生合作社・陽傘廣場',spot:'coop',scale:1.08,
+    bio:'長長粉紅耳朵、一蹦一跳超有活力的雪白小兔！下課鐘響就會跟著同學一起蹦跳到合作社遮陽傘旁。',
+    build:()=>buildBunny(), spd:.055, pts:[[138,362],[148,368],[160,362],[158,348],[144,346]]},
+  {id:'bunny-2',species:'雪白小兔',emoji:'🐰',name:'棉花糖小兔',home:'梅岡中庭東草坪',spot:'courtyard',scale:1.0,
+    bio:'最愛在迎曦樓與中央連廊之間的柔軟草地上開心彈跳，跟旁邊啃竹子的大熊貓是好鄰居！',
+    build:()=>buildBunny(), spd:.052, pts:[[336,368],[352,362],[364,372],[348,382]]}
 ];
 
 for(let i=0;i<animalRoster.length;i++){
@@ -2221,7 +2448,11 @@ for(let i=0;i<animalRoster.length;i++){
   animalsGroup.add(g);
   const yBase=info.waterY||.9;
   const pathCurve=new T.CatmullRomCurve3(info.pts.map(([x,z])=>new T.Vector3(x,yBase,z)),true,'centripetal');
-  animalActors.push({info,g,rig,curve:pathCurve,t:(i*.17)%1,phase:i*1.37,yBase});
+  const initState=rig.kind==='duck'?'walk':(i%5===2?'forage':i%6===4?'rest':'walk');
+  animalActors.push({
+    info,g,rig,curve:pathCurve,t:(i*.17)%1,phase:i*1.37,yBase,
+    state:initState, stateTimer:4.5+(i*2.3)%7.5, poseBlend:initState==='walk'?0:1
+  });
 }
 const animalById=Object.fromEntries(animalActors.map(a=>[a.info.id,a]));
 // 追蹤動物時的專屬腳下發光環
@@ -2285,11 +2516,178 @@ for(const [lx,ly,lz,sz] of [...streetLampPos,...stadiumLightPos]){
   const disc=new T.Mesh(new T.PlaneGeometry(sz*1.6,sz*1.6),mat);
   disc.rotation.x=-Math.PI/2;disc.position.set(lx,.95,lz);glowGroup.add(disc);
   if(isFlood){
-    const coneMat=new T.MeshBasicMaterial({color:'#ffefc4',transparent:true,opacity:.11,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});
-    glowMats.push({mat:coneMat,base:.11});
-    const cone=new T.Mesh(new T.ConeGeometry(sz*.85,ly-1,16,1,true),coneMat);
+    const coneMat=new T.MeshBasicMaterial({color:'#ffefc4',transparent:true,opacity:.15,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});
+    glowMats.push({mat:coneMat,base:.16});
+    const cone=new T.Mesh(new T.ConeGeometry(sz*.95,ly-1,20,1,true),coneMat);
     cone.position.set(lx,ly/2+.5,lz);glowGroup.add(cone);
   }
+}
+// 補充夜間校園景觀洗牆燈、椰林投樹燈、中庭連廊燈帶與夢湖朱紅木拱橋燈籠
+const accentNightSpots=[
+  [290,545,22],[298,505,22],[308,448,30],[306,385,26],[225,388,20],[375,388,20],
+  [342,286,28],[412,464,26],[344,504,22],[152,356,26],[228,510,24],[170,224,24]
+];
+for(const [ax,az,asz] of accentNightSpots){
+  const m=new T.MeshBasicMaterial({map:warmGlowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.58,side:T.DoubleSide});
+  glowMats.push({mat:m,base:.62});
+  const d=new T.Mesh(new T.PlaneGeometry(asz,asz),m);
+  d.rotation.x=-Math.PI/2;d.position.set(ax,.96,az);glowGroup.add(d);
+}
+// 夢湖木拱橋兩側 6 盞暖橘燈籠光珠與中庭連廊暖白燈帶
+const bridgeLanternMat=new T.MeshBasicMaterial({color:'#ffbe6b'});
+for(const i of [-3,0,3]){
+  const bx=229+i*2.1, bz=509-i*1.3, by=1.45+Math.cos(i/4.5*Math.PI/2)*2.15+2.15;
+  for(const s of [-1,1]){
+    const lan=new T.Mesh(geom.leaf,bridgeLanternMat);
+    lan.scale.setScalar(.36);lan.position.set(bx+s*1.5,by,bz+s*1.1);
+    glowGroup.add(lan);
+  }
+}
+const corridorStripMat=new T.MeshBasicMaterial({color:'#ffe6a8',transparent:true,opacity:.72,blending:T.AdditiveBlending,depthWrite:false});
+glowMats.push({mat:corridorStripMat,base:.72});
+const corridorStrip=new T.Mesh(new T.BoxGeometry(3.2,.35,62),corridorStripMat);
+corridorStrip.position.set(304,8.6,376);corridorStrip.rotation.y=tilt;glowGroup.add(corridorStrip);
+
+// 3B. 夜間真實 3D 點光源群（照亮校舍立面、老榕樹冠、木拱橋與走動中的動物）
+const nightPointLights=[];
+for(const [px,py,pz,hex,maxI,dist] of [
+  [294,18,526,0xffc978,1.85,135], // 高獅路校門與椰林大道暖金光
+  [306,20,402,0xffcf86,2.10,145], // 蘊慧樓圓廳與梅岡中庭暖光
+  [338,18,288,0xffe4b5,1.75,130], // 悅知樓北廊與榕蔭大道司令台
+  [352,48,196,0xeef6ff,2.35,210], // 400m 田徑場夜間運動探照光
+  [230,13,508,0xffae5c,1.65,95],  // 夢湖朱紅木拱橋與水岸柔光
+  [154,14,356,0xffcc80,1.55,105], // 員生合作社活力廣場暖光
+  [412,20,462,0xffba75,1.65,115]  // 啟明樓紅土藝術與禮堂廣場
+]){
+  const pl=new T.PointLight(hex,0,dist,1.5);
+  pl.position.set(px,py,pz);
+  scene.add(pl);
+  nightPointLights.push({light:pl,maxI});
+}
+
+// 3C. 3D 環場璀璨星空粒子穹頂（星夜與暮色浮現閃爍星辰）
+const STAR_COUNT=300;
+const starGeo=new T.IcosahedronGeometry(.95,0);
+const starMat=new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+const starDome=new T.InstancedMesh(starGeo,starMat,STAR_COUNT);
+starDome.visible=false;fxGroup.add(starDome);
+const starSeeds=[];
+{
+  const sc=new T.Color();
+  const starPalette=['#ffffff','#dcebff','#fff1cf','#b9d8ff'];
+  for(let i=0;i<STAR_COUNT;i++){
+    const ang=rand(0,TAU), elevA=rand(.18,1.32), rad=rand(540,780);
+    const sx=300+Math.cos(ang)*Math.cos(elevA)*rad;
+    const sy=95+Math.sin(elevA)*rad*.68;
+    const sz=310+Math.sin(ang)*Math.cos(elevA)*rad;
+    const szScale=rand(.45,1.45);
+    dummy.position.set(sx,sy,sz);dummy.scale.setScalar(szScale);dummy.updateMatrix();
+    starDome.setMatrixAt(i,dummy.matrix);
+    sc.set(starPalette[i%starPalette.length]);
+    starDome.setColorAt(i,sc);
+    starSeeds.push({sx,sy,sz,szScale,phase:rand(0,TAU)});
+  }
+  if(starDome.instanceColor)starDome.instanceColor.needsUpdate=true;
+}
+
+// 3D. 雨天地面積水鏡面倒影系統（不規則羽化積水水窪 + 建築暖窗波光倒影）
+const puddleGroup=new T.Group();puddleGroup.visible=false;fxGroup.add(puddleGroup);
+function makePuddleAlpha(){
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  g.fillStyle='#000';g.fillRect(0,0,256,256);
+  const grad=g.createRadialGradient(128,128,18,128,128,118);
+  grad.addColorStop(0,'rgba(255,255,255,.96)');
+  grad.addColorStop(.68,'rgba(255,255,255,.78)');
+  grad.addColorStop(.90,'rgba(255,255,255,.25)');
+  grad.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=grad;
+  g.beginPath();
+  for(let i=0;i<=64;i++){
+    const a=TAU*i/64, r=106+12*Math.sin(a*3+.7)+7*Math.cos(a*5+1.4);
+    const px=128+Math.cos(a)*r, py=128+Math.sin(a)*r;
+    i?g.lineTo(px,py):g.moveTo(px,py);
+  }
+  g.closePath();g.fill();
+  return new T.CanvasTexture(c);
+}
+function makeShimmerTex(){
+  const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d');
+  const grad=g.createLinearGradient(64,10,64,246);
+  grad.addColorStop(0,'rgba(255,212,128,0)');
+  grad.addColorStop(.3,'rgba(255,216,138,.55)');
+  grad.addColorStop(.5,'rgba(255,238,186,.82)');
+  grad.addColorStop(.7,'rgba(255,206,120,.50)');
+  grad.addColorStop(1,'rgba(255,212,128,0)');
+  g.fillStyle=grad;
+  for(let y=18;y<238;y+=9){
+    const w=26+18*Math.sin(y*.13);
+    g.fillRect(64-w/2+Math.sin(y*.3)*5,y,w,5);
+  }
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;
+}
+const puddleAlphaTex=makePuddleAlpha();
+const puddleShimmerTex=makeShimmerTex();
+const mirrorUniforms={
+  tMirror:{value:null},
+  tAlpha:{value:puddleAlphaTex},
+  uRes:{value:new T.Vector2(1,1)},
+  uTime:{value:0},
+  uTint:{value:new T.Color('#5a7588')},
+  uReflect:{value:.82}
+};
+const puddleMat=new T.ShaderMaterial({
+  uniforms:mirrorUniforms,
+  transparent:true,
+  depthWrite:false,
+  vertexShader:`
+    varying vec2 vUv;
+    void main(){
+      vUv=uv;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+    }`,
+  fragmentShader:`
+    uniform sampler2D tMirror;
+    uniform sampler2D tAlpha;
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform vec3 uTint;
+    uniform float uReflect;
+    varying vec2 vUv;
+    void main(){
+      float mask=texture2D(tAlpha,vUv).r;
+      if(mask<0.02)discard;
+      vec2 wave=vec2(
+        sin(vUv.y*30.0+uTime*4.2)+cos(vUv.x*18.0-uTime*2.8),
+        cos(vUv.x*26.0+uTime*3.6)+sin(vUv.y*20.0+uTime*3.1)
+      )*0.0038;
+      vec2 mUv=clamp(vec2(gl_FragCoord.x/uRes.x,1.0-gl_FragCoord.y/uRes.y)+wave,0.002,0.998);
+      vec4 refl=texture2D(tMirror,mUv);
+      vec3 skyBase=uTint;
+      vec3 boosted=min(vec3(1.0),refl.rgb*1.28);
+      vec3 col=mix(skyBase,mix(skyBase,boosted,refl.a),uReflect);
+      // 水窪邊緣微亮水膜高光
+      float rim=smoothstep(0.18,0.45,mask)*(1.0-smoothstep(0.65,0.95,mask))*0.15;
+      gl_FragColor=vec4(col+rim,mask*0.94);
+    }`
+});
+const puddleGlowMats=[];
+const puddleSpots=[
+  [308,456,38,24,.12],[292,508,28,34,-.08],[286,556,24,28,-.14],
+  [248,382,34,24,.28],[356,380,34,24,-.24],[305,354,28,20,.08],
+  [342,298,38,18,.06],[248,302,32,17,.08],[148,368,28,22,.32],
+  [156,236,30,22,-.35],[342,254,42,20,.06],[336,206,38,24,.12],[386,194,34,22,-.18],
+  [362,104,36,18,.05],[414,480,30,20,.22],[448,386,22,36,-.32],[208,486,26,18,.42]
+];
+for(const [px,pz,pw,pd,rot] of puddleSpots){
+  const pm=new T.Mesh(new T.PlaneGeometry(pw,pd),puddleMat);
+  pm.rotation.x=-Math.PI/2;pm.rotation.z=rot;pm.position.set(px,.92,pz);
+  puddleGroup.add(pm);
+  // 水窪內的暖色窗光與路燈拉絲倒影
+  const smMat=new T.MeshBasicMaterial({map:puddleShimmerTex,transparent:true,opacity:.38,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});
+  const sm=new T.Mesh(new T.PlaneGeometry(pw*.65,pd*.82),smMat);
+  sm.rotation.x=-Math.PI/2;sm.position.set(px,.94,pz);
+  puddleGroup.add(sm);
+  puddleGlowMats.push({mat:smMat,mesh:sm,baseX:px,baseZ:pz,phase:px*.13+pz*.07});
 }
 
 // 4. 點選地標時的動態旋轉脈動定位光環
@@ -2300,6 +2698,114 @@ const focusOuter=new T.Mesh(new T.RingGeometry(.88,1.0,48),focusOuterMat);focusO
 const focusInner=new T.Mesh(new T.RingGeometry(.66,.74,48),focusInnerMat);focusInner.rotation.x=-Math.PI/2;
 focusRingGroup.add(focusOuter,focusInner);
 let focusRingRadius=26;
+
+// 5. 高空立體太陽／彎月天體與微光七彩雙拱彩虹
+const celestialGroup=new T.Group();fxGroup.add(celestialGroup);
+const sunOrbMat=new T.MeshBasicMaterial({color:'#fff3c4'});
+const sunOrb=new T.Mesh(geom.leaf,sunOrbMat);sunOrb.scale.setScalar(14);
+const sunHaloMat=new T.MeshBasicMaterial({map:makeGlowTexture('255,228,156'),transparent:true,opacity:.75,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});
+const sunHalo=new T.Mesh(new T.PlaneGeometry(88,88),sunHaloMat);
+celestialGroup.add(sunOrb,sunHalo);
+
+const rainbowGroup=new T.Group();
+rainbowGroup.position.set(355,6,48);
+rainbowGroup.rotation.y=.12;
+const rainbowColors=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#748ffc','#b197fc'];
+const rainbowMats=[];
+rainbowColors.forEach((col,idx)=>{
+  const r=178-idx*3.2;
+  const m=new T.MeshBasicMaterial({color:col,transparent:true,opacity:.20,side:T.DoubleSide,depthWrite:false});
+  rainbowMats.push(m);
+  const ring=new T.Mesh(new T.RingGeometry(r-2.8,r,64,1,0,Math.PI),m);
+  rainbowGroup.add(ring);
+});
+rainbowGroup.visible=false;
+fxGroup.add(rainbowGroup);
+
+// 6. 梅岡盤旋白鷺飛鳥群（5 隻拍翼飛鳥）與夢湖錦鯉、球場動態投籃籃球
+const birdsGroup=new T.Group();fxGroup.add(birdsGroup);
+const birds=[];
+for(let i=0;i<5;i++){
+  const bg=new T.Group();
+  const body=new T.Mesh(geom.box,new T.MeshStandardMaterial({color:'#fbfcf8',roughness:.7}));
+  body.scale.set(.55,.42,2.1);bg.add(body);
+  const wL=new T.Group();wL.position.set(-.25,.1,0);bg.add(wL);
+  const mL=new T.Mesh(geom.box,new T.MeshStandardMaterial({color:'#f2f5f0',roughness:.7}));
+  mL.scale.set(2.3,.12,.85);mL.position.x=-1.15;wL.add(mL);
+  const wR=new T.Group();wR.position.set(.25,.1,0);bg.add(wR);
+  const mR=new T.Mesh(geom.box,new T.MeshStandardMaterial({color:'#f2f5f0',roughness:.7}));
+  mR.scale.set(2.3,.12,.85);mR.position.x=1.15;wR.add(mR);
+  birdsGroup.add(bg);
+  birds.push({g:bg,wL,wR,cx:i<3?335:232,cz:i<3?210:506,rx:48+i*14,rz:34+i*10,y:76+i*7,spd:.26+i*.03,phase:i*1.3});
+}
+
+// 夢湖水中悠游橘紅錦鯉（4 尾）
+const koiList=[];
+for(let i=0;i<4;i++){
+  const km=new T.Mesh(geom.leaf,new T.MeshStandardMaterial({color:i%2?'#eb5e38':'#f29b38',roughness:.4}));
+  km.scale.set(.42,.22,1.05);
+  fxGroup.add(km);
+  koiList.push({m:km,cx:i<2?223:235,cz:i<2?513:509,r:3.6+i*1.2,spd:.75+i*.12,phase:i*1.7});
+}
+
+// 田徑場中央籃球場空中動態拋物線投籃籃球（3 顆）
+const bouncingBalls=[];
+const ballMat=new T.MeshStandardMaterial({color:'#df6c2e',roughness:.65});
+for(const [bx1,bz1,bx2,bz2,ph] of [[310,208,325,208,0],[349,208,364,208,2.1],[376,83,388,83,4.2]]){
+  const bm=new T.Mesh(geom.leaf,ballMat);bm.scale.setScalar(.72);fxGroup.add(bm);
+  bouncingBalls.push({m:bm,x1:bx1,z1:bz1,x2:bx2,z2:bz2,phase:ph});
+}
+
+// 7. 梅高校慶 3D 璀璨煙火系統（點擊「🎆 煙火」施放多波高空球狀粒子煙火）
+const FW_SPARKS=240;
+const fwGeo=new T.BoxGeometry(1.15,1.15,1.15);
+const fwMat=new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false});
+const fwMesh=new T.InstancedMesh(fwGeo,fwMat,FW_SPARKS);
+fwMesh.visible=false;
+fxGroup.add(fwMesh);
+const fwParticles=Array.from({length:FW_SPARKS},()=>({life:0,maxLife:1,x:0,y:-999,z:0,vx:0,vy:0,vz:0}));
+let fwQueue=[], fwCursor=0;
+
+function spawnFireworkBurst(cx,cy,cz,hexList){
+  const col=new T.Color();
+  for(let i=0;i<40;i++){
+    const idx=(fwCursor++)%FW_SPARKS;
+    const p=fwParticles[idx];
+    const u=Math.random()*TAU, v=Math.acos(2*Math.random()-1), spd=24+Math.random()*26;
+    p.x=cx;p.y=cy;p.z=cz;
+    p.vx=Math.sin(v)*Math.cos(u)*spd;
+    p.vy=Math.cos(v)*spd+8;
+    p.vz=Math.sin(v)*Math.sin(u)*spd;
+    p.maxLife=1.35+Math.random()*.55;
+    p.life=p.maxLife;
+    col.set(hexList[i%hexList.length]);
+    fwMesh.setColorAt(idx,col);
+  }
+  if(fwMesh.instanceColor)fwMesh.instanceColor.needsUpdate=true;
+  fwMesh.visible=true;
+}
+
+function showToast(msg){
+  const el=$('snapToast');
+  el.textContent=msg;el.hidden=false;el.style.opacity='1';
+  clearTimeout(showToast._t);
+  showToast._t=setTimeout(()=>{el.style.opacity='0';setTimeout(()=>{el.hidden=true},280)},2400);
+}
+
+function triggerFireworksShow(){
+  const palettes=[
+    ['#ffd460','#ff8b5c','#fff4cc'],
+    ['#ff85b3','#ffd1e3','#a8e6cf'],
+    ['#6ce5b1','#56ccf2','#fff59d'],
+    ['#ffb347','#ff5e62','#ffeaa7']
+  ];
+  const spots=[[352,96,185],[298,88,245],[405,94,165],[312,92,425],[368,102,95],[255,90,340]];
+  spots.forEach(([x,y,z],i)=>{
+    fwQueue.push({at:performance.now()+i*380,x,y,z,pal:palettes[i%palettes.length]});
+  });
+  showToast(T_UI('fireworkToast'));
+  dirty=true;
+}
 
 // 三點光源架構：半球天光 + 主日光（投射陰影）+ 柔和輪廓補光
 const hemiLight=new T.HemisphereLight(0xfffbee,0xb5c1ab,1.42);
@@ -2462,6 +2968,57 @@ try{
   renderer.toneMappingExposure=1.08;
 }catch(error){soft=softwareRenderer(canvas)}
 
+// 建立即時 360° 校園環境反射探針（CubeCamera）與平面鏡像水窪相機（Planar Mirror Camera）
+let cubeRT=null, cubeCam=null, mirrorRT=null, mirrorOrtho=null, mirrorPersp=null, probeDirty=true, lastProbeAt=0;
+const drawBufSize=new T.Vector2();
+if(renderer){
+  cubeRT=new T.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
+  cubeCam=new T.CubeCamera(2,980,cubeRT);
+  cubeCam.position.set(306,15,372);
+  scene.add(cubeCam);
+  baseTopMesh.material.envMap=cubeRT.texture;
+  baseTopMesh.material.envMapIntensity=0;
+  for(const wm of waterMeshes){wm.material.envMap=cubeRT.texture;wm.material.envMapIntensity=1.55;wm.material.needsUpdate=true}
+
+  mirrorRT=new T.WebGLRenderTarget(720,460,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+  mirrorRT.texture.colorSpace=T.SRGBColorSpace;
+  mirrorUniforms.tMirror.value=mirrorRT.texture;
+  mirrorOrtho=camera.clone();
+  mirrorPersp=new T.PerspectiveCamera(34,1,4,5200);
+}
+function refreshReflectionProbe(now=0){
+  if(!renderer||!cubeCam)return;
+  lastProbeAt=now;probeDirty=false;
+  const pVis=puddleGroup.visible, rVis=rainMesh.visible, rpVis=rippleMesh.visible, fVis=focusRingGroup.visible;
+  puddleGroup.visible=false;rainMesh.visible=false;rippleMesh.visible=false;focusRingGroup.visible=false;
+  cubeCam.update(renderer,scene);
+  puddleGroup.visible=pVis;rainMesh.visible=rVis;rippleMesh.visible=rpVis;focusRingGroup.visible=fVis;
+}
+function renderPuddleMirror(mainCam,ratio){
+  if(!renderer||!mirrorRT||!puddleGroup.visible)return;
+  const planeY=.92;
+  const mCam=mainCam.isPerspectiveCamera?mirrorPersp:mirrorOrtho;
+  const mParams={
+    theta:cameraData.theta,
+    elev:-cameraData.elev,
+    height:cameraData.height,
+    center:V(cameraData.center.x,2*planeY-cameraData.center.y,cameraData.center.z)
+  };
+  position(mCam,mParams,ratio);
+  const bVis=groups.base.visible, sVis=shadow.visible, pVis=puddleGroup.visible, rVis=rainMesh.visible, rpVis=rippleMesh.visible;
+  groups.base.visible=false;shadow.visible=false;puddleGroup.visible=false;rainMesh.visible=false;rippleMesh.visible=false;
+  const skyHex=timeMode==='night'?0x0d1924:timeMode==='dusk'?0x243342:timeMode==='dawn'?0xcfd8dc:0xb8c9d4;
+  renderer.setRenderTarget(mirrorRT);
+  renderer.setClearColor(skyHex,1);
+  renderer.clear();
+  renderer.render(scene,mCam);
+  renderer.setRenderTarget(null);
+  renderer.setClearColor(0x000000,0);
+  groups.base.visible=bVis;shadow.visible=sVis;puddleGroup.visible=pVis;rainMesh.visible=rVis;rippleMesh.visible=rpVis;
+  renderer.getDrawingBufferSize(drawBufSize);
+  mirrorUniforms.uRes.value.copy(drawBufSize);
+}
+
 const perspCamera=new T.PerspectiveCamera(34,1,4,5200);
 function activeCamera(){return (perspMode&&renderer&&!planView)?perspCamera:camera}
 
@@ -2521,6 +3078,8 @@ function focusParams(id){
   else if(id==='qiming'){angle=-.58;elev=.54}
   else if(id==='gate'){angle=-.32;elev=.48}
   else if(id==='around'){angle=-.72;elev=.56}
+  else if(id==='menghu'){angle=-.52;elev=.54}
+  else if(id==='coop'){angle=-.58;elev=.58}
   const p=fit(bounds(groups[id]),angle,elev,width/height,small()?1.48:1.55);
   p.height=Math.max(p.height,132)*(small()?1.25:1.08);
   if(small()){
@@ -2542,31 +3101,32 @@ function updateFocusRing(id){
   focusRingGroup.visible=true;
 }
 
-// 統一管理四時段光影 + 雨天暖燈 + 滑鼠懸停 + 選取高亮材質
+// 統一管理四時段光影（支援平滑暖光權重 warmFactor）+ 雨天暖燈 + 滑鼠懸停 + 選取高亮材質
+let customWarmFactor=null;
 function syncGroupMaterials(id){
   const grp=groups[id];if(!grp)return;
   const isSel=id===selection, isHov=!isSel&&id===hoveredId;
-  const isWarmLit=timeMode==='dusk'||timeMode==='night';
   const isRainDim=weatherMode==='rain';
+  const baseWarm=customWarmFactor!==null?customWarmFactor:(timeMode==='night'?1:timeMode==='dusk'?.66:0);
+  const wLvl=Math.max(baseWarm,isRainDim?.42:0);
+  const isDawnGlow=customWarmFactor===null&&timeMode==='dawn'&&wLvl===0;
   grp.traverse(o=>{
     if(!o.material?.emissive)return;
     const kind=o.material.userData?.kind;
     let hex=0x000000, intensity=0;
-    if(isWarmLit){
-      if(kind==='glass'){hex=timeMode==='night'?0xffc966:0xf2b95c;intensity=timeMode==='night'?.84:.56}
-      else if(kind==='lamp'){hex=0xffe9a8;intensity=timeMode==='night'?1.45:.98}
-    }else if(isRainDim){
-      if(kind==='glass'){hex=0xf5ca78;intensity=.34}
-      else if(kind==='lamp'){hex=0xffe6a6;intensity=.75}
-    }else if(timeMode==='dawn'&&kind==='glass'){
+    if(wLvl>0.02){
+      if(kind==='glass'){hex=wLvl>.75?0xffcf6e:0xf5be5e;intensity=.18+wLvl*.82}
+      else if(kind==='lamp'){hex=0xffecad;intensity=.35+wLvl*1.35}
+      else if(kind==='sign'){hex=0xffe6b0;intensity=wLvl*.56}
+    }else if(isDawnGlow&&kind==='glass'){
       hex=0xffb478;intensity=.16;
     }
     if(isSel){
-      hex=kind==='glass'&&(isWarmLit||isRainDim)?0xffdc8c:0xeab74d;
-      intensity=kind==='glass'&&(isWarmLit||isRainDim)?.92:.36;
+      hex=kind==='glass'&&wLvl>.2?0xffe094:0xeab74d;
+      intensity=kind==='glass'&&wLvl>.2?Math.max(intensity,1.02):.36;
     }else if(isHov){
-      hex=kind==='glass'&&(isWarmLit||isRainDim)?0xfad17a:0xe6b856;
-      intensity=kind==='glass'&&(isWarmLit||isRainDim)?.76:.16;
+      hex=kind==='glass'&&wLvl>.2?0xfad582:0xe6b856;
+      intensity=kind==='glass'&&wLvl>.2?Math.max(intensity,.84):.16;
     }
     o.material.emissive.setHex(hex);
     o.material.emissiveIntensity=intensity;
@@ -2714,10 +3274,31 @@ function applyEnvironment(){
 
   shadow.material.opacity=cfg.shadowOp*(isRain?.55:isCloudy?.78:1);
 
-  // 光暈（暮色、星夜，或雨天微啟路燈光暈）
-  const glowLvl=Math.max(cfg.glow,isRain?.42:0);
+  // 光暈、3D 夜間真實點光源與星空穹頂（暮色、星夜，或雨天微啟暖燈）
+  const glowLvl=Math.max(cfg.glow,isRain?.46:0);
   glowGroup.visible=glowLvl>0;
   for(const gm of glowMats)gm.mat.opacity=gm.base*glowLvl;
+  for(const np of nightPointLights)np.light.intensity=np.maxI*glowLvl*(timeMode==='night'?1.12:.72);
+  starDome.visible=(!isRain&&!isCloudy&&(timeMode==='night'||timeMode==='dusk'));
+  starMat.opacity=timeMode==='night'?.88:timeMode==='dusk'?.28:0;
+
+  // 雨天濕潤地面反光與積水鏡面倒影水窪
+  puddleGroup.visible=isRain;
+  if(isRain){
+    baseTopMesh.material.roughness=.30;
+    baseTopMesh.material.metalness=.20;
+    baseTopMesh.material.envMapIntensity=.62;
+    mirrorUniforms.uTint.value.set(timeMode==='night'?'#132230':timeMode==='dusk'?'#2c3c4c':'#748d9e');
+    mirrorUniforms.uReflect.value=duskMode?.92:.82;
+  }else{
+    baseTopMesh.material.roughness=.98;
+    baseTopMesh.material.metalness=0;
+    baseTopMesh.material.envMapIntensity=0;
+  }
+  baseTopMesh.material.needsUpdate=true;
+  for(const wm of waterMeshes){
+    wm.material.envMapIntensity=duskMode?2.1:1.45;
+  }
 
   // 四季飄落粒子與雨天斜雨/漣漪顯示
   const showFireflies=seasonMode==='summer'&&(timeMode==='dusk'||timeMode==='night')&&!isRain;
@@ -2734,13 +3315,131 @@ function applyEnvironment(){
     }
   }
 
-  if(renderer){renderer.toneMappingExposure=cfg.exp*(isRain?.94:1);renderer.shadowMap.needsUpdate=true}
+  // 高空太陽／彎月天體光球與雨後／春晴微光彩虹拱橋
+  celestialGroup.visible=!isRain;
+  if(!isRain){
+    const cPos=timeMode==='dawn'?[535,148,145]:timeMode==='day'?[145,215,65]:timeMode==='dusk'?[-95,136,365]:[465,182,78];
+    celestialGroup.position.set(...cPos);
+    sunOrb.material.color.set(timeMode==='night'?'#eef6ff':timeMode==='dusk'?'#ff964f':timeMode==='dawn'?'#ffc285':'#fff5cc');
+    sunOrb.scale.setScalar(timeMode==='night'?.82:1.05);
+    sunHalo.material.color.set(timeMode==='night'?'#9bc5ff':timeMode==='dusk'?'#ff8b42':'#ffe299');
+    sunHalo.material.opacity=isCloudy?.16:(timeMode==='night'?.34:.42);
+  }
+  const showRainbow=(weatherMode==='sunny'&&!duskMode&&(seasonMode==='spring'||rainbowAfterRain));
+  rainbowGroup.visible=showRainbow;
+  birdsGroup.visible=!isRain;
+
+  if(renderer){renderer.toneMappingExposure=cfg.exp*(isRain?.96:1);renderer.shadowMap.needsUpdate=true}
   syncAllMaterials();
+  probeDirty=true;
 }
 
-function setTimeMode(mode){if(!timeThemes[mode])mode='day';timeMode=mode;applyEnvironment()}
-function setSeason(season){if(!seasonPalettes[season])season='summer';seasonMode=season;applySeasonFoliage(season);applyEnvironment()}
-function setWeather(weather){if(!['sunny','cloudy','rain'].includes(weather))weather='sunny';weatherMode=weather;applyEnvironment()}
+let rainbowAfterRain=false;
+const TIME_ORDER=['dawn','day','dusk','night'];
+const SEASON_ORDER=['spring','summer','autumn','winter'];
+const CELESTIAL_POS={dawn:[535,148,145],day:[145,215,65],dusk:[-95,136,365],night:[465,182,78]};
+let autoCycleOn=false, autoDayCursor=1, autoLastMatSync=0;
+
+function setTimeMode(mode,fromAuto=false){
+  if(!timeThemes[mode])mode='day';
+  timeMode=mode;
+  if(!fromAuto){
+    customWarmFactor=null;
+    autoDayCursor=TIME_ORDER.indexOf(mode);
+  }
+  applyEnvironment();
+}
+function setSeason(season,fromAuto=false){
+  if(!seasonPalettes[season])season='summer';
+  seasonMode=season;
+  applySeasonFoliage(season);
+  applyEnvironment();
+}
+function setWeather(weather){
+  if(!['sunny','cloudy','rain'].includes(weather))weather='sunny';
+  if(weatherMode==='rain'&&weather==='sunny')rainbowAfterRain=true;
+  else if(weather!=='sunny')rainbowAfterRain=false;
+  weatherMode=weather;applyEnvironment();
+}
+function setAutoCycle(on){
+  autoCycleOn=on;
+  $('autoCycleBtn').setAttribute('aria-pressed',String(on));
+  if(on){
+    autoDayCursor=Math.max(0,TIME_ORDER.indexOf(timeMode));
+    showToast(T_UI('autoCycleOnToast'));
+  }else{
+    customWarmFactor=null;
+    applyEnvironment();
+    showToast(T_UI('autoCycleOffToast'));
+  }
+  dirty=true;
+}
+$('autoCycleBtn').onclick=()=>setAutoCycle(!autoCycleOn);
+
+// 自動輪播引擎：連續平滑插值日夜天光、太陽月亮軌跡、夜間燈火，並於破曉時自動推進四季
+const _c1=new T.Color(), _c2=new T.Color();
+function stepAutoCycle(now,dt){
+  const prevDayCount=Math.floor(autoDayCursor/4);
+  autoDayCursor+=dt/4.5; // 每個時段約 4.5 秒，完整日夜循環 18 秒
+  const newDayCount=Math.floor(autoDayCursor/4);
+  if(newDayCount>prevDayCount){
+    const nextS=SEASON_ORDER[(SEASON_ORDER.indexOf(seasonMode)+1)%4];
+    setSeason(nextS,true);
+  }
+  const slot=autoDayCursor%4;
+  const i0=Math.floor(slot)%4, i1=(i0+1)%4;
+  const rawU=slot-Math.floor(slot), u=rawU*rawU*(3-2*rawU);
+  const k0=TIME_ORDER[i0], k1=TIME_ORDER[i1];
+  const dominant=u<.5?k0:k1;
+  if(dominant!==timeMode){
+    timeMode=dominant;
+    applyEnvironment();
+  }
+  const A=timeThemes[k0], B=timeThemes[k1];
+  const sPal=seasonPalettes[seasonMode]||seasonPalettes.summer;
+  const isCloudy=weatherMode==='cloudy', isRain=weatherMode==='rain';
+  const sunMult=isRain?.38:isCloudy?.62:1, hemiMult=isRain?.86:isCloudy?.96:1;
+
+  _c1.setHex(A.hemi[0]).lerp(_c2.setHex(B.hemi[0]),u).lerp(_c2.set(sPal.hemiTint),.25);
+  if(isCloudy)_c1.lerp(_c2.set('#c8d4dc'),.38);
+  else if(isRain)_c1.lerp(_c2.set('#7f98ab'),.55);
+  hemiLight.color.copy(_c1);
+  hemiLight.groundColor.copy(_c1.setHex(A.hemi[1]).lerp(_c2.setHex(B.hemi[1]),u));
+  hemiLight.intensity=T.MathUtils.lerp(A.hemi[2],B.hemi[2],u)*hemiMult;
+
+  sunlight.color.copy(_c1.setHex(A.sun[0]).lerp(_c2.setHex(B.sun[0]),u));
+  sunlight.intensity=T.MathUtils.lerp(A.sun[1],B.sun[1],u)*sunMult;
+  sunlight.position.set(
+    T.MathUtils.lerp(A.sun[2][0],B.sun[2][0],u),
+    T.MathUtils.lerp(A.sun[2][1],B.sun[2][1],u),
+    T.MathUtils.lerp(A.sun[2][2],B.sun[2][2],u)
+  );
+  rimLight.color.copy(_c1.setHex(A.rim[0]).lerp(_c2.setHex(B.rim[0]),u));
+  rimLight.intensity=T.MathUtils.lerp(A.rim[1],B.rim[1],u)*(isRain?.65:1);
+
+  if(!isRain){
+    const pA=CELESTIAL_POS[k0], pB=CELESTIAL_POS[k1];
+    celestialGroup.position.set(
+      T.MathUtils.lerp(pA[0],pB[0],u),
+      T.MathUtils.lerp(pA[1],pB[1],u)+Math.sin(u*Math.PI)*24,
+      T.MathUtils.lerp(pA[2],pB[2],u)
+    );
+  }
+  const interpGlow=T.MathUtils.lerp(A.glow,B.glow,u);
+  const glowLvl=Math.max(interpGlow,isRain?.46:0);
+  glowGroup.visible=glowLvl>.02;
+  for(const gm of glowMats)gm.mat.opacity=gm.base*glowLvl;
+  for(const np of nightPointLights)np.light.intensity=np.maxI*glowLvl;
+  starDome.visible=(!isRain&&!isCloudy&&interpGlow>.12);
+  starMat.opacity=Math.min(.9,interpGlow*.92);
+
+  customWarmFactor=interpGlow;
+  if(now-autoLastMatSync>120){
+    autoLastMatSync=now;
+    syncAllMaterials();
+  }
+  if(now-lastProbeAt>650)probeDirty=true;
+}
 
 $('timeSwitcher').addEventListener('click',e=>{const b=e.target.closest('[data-time]');if(b)setTimeMode(b.dataset.time)});
 $('seasonSwitcher').addEventListener('click',e=>{const b=e.target.closest('[data-season]');if(b)setSeason(b.dataset.season)});
@@ -2827,8 +3526,10 @@ function moveWalker(){
   beacon.position.y=12.9+Math.sin(elapsed*3.2)*.6;dirty=true;
 }
 function tourCamera(now=false){
-  const p=snapshot();p.center.copy(walker.position);p.center.y=3;
-  p.height=Math.min(home.height,small()?310/(width/height):285);p.elev=perspMode?.55:.76;p.theta=routeIdx===2?-.85:routeIdx===3?.58:-.62;
+  const p=snapshot();p.center.copy(walker.position);p.center.y=perspMode?6:3;
+  p.height=perspMode?175:Math.min(home.height,small()?310/(width/height):285);
+  p.elev=perspMode?.36:.76;
+  p.theta=routeIdx===2?-.85:routeIdx===3?.58:-.62;
   if(now)setCamera(p);else fly(p,820);
 }
 function timeUI(){
@@ -2895,8 +3596,8 @@ for(const l of landmarks){
   $('markers').append(button);
   markers.push({id:l.id,button,p:V(...l.pos)});
 }
-const markerPriority=['yun','field','yue','ri','solar','qiming','gate','hall','around','tech','yu','ying','banyan','courtyard'];
-const secondaryPins=['yu','ying','banyan','courtyard','tech','around'];
+const markerPriority=['yun','field','yue','ri','solar','qiming','gate','hall','menghu','coop','around','tech','yu','ying','banyan','courtyard'];
+const secondaryPins=['yu','ying','banyan','courtyard','tech','around','coop'];
 function placePins(){
   const cam=activeCamera(), projected=V(0,0,0),rects=[];
   const priority=selection?[selection]:markerPriority;
@@ -2931,6 +3632,8 @@ function makeThumbs(){
     else if(l.id==='courtyard'){theta=-.56;elev=.68;pad=1.1}
     else if(l.id==='gate'){theta=-.35;elev=.46;pad=1.16}
     else if(l.id==='around'){theta=-.72;elev=.54;pad=1.14}
+    else if(l.id==='menghu'){theta=-.52;elev=.52;pad=1.14}
+    else if(l.id==='coop'){theta=-.58;elev=.56;pad=1.16}
     const p=fit(bounds(groups[l.id]),theta,elev,W/H,pad);
     if(l.id==='banyan'){p.theta=.52;p.elev=.48;p.height=46;p.center.set(342,9,284)}
     position(tc,p,W/H);
@@ -3082,12 +3785,22 @@ function select(id){
 
 // 可愛 3D 動物互動跟拍與觀察浮動卡
 let findAnimalCursor=0;
-const featuredAnimalIds=['penguin-cap','koala-1','panda-1','reindeer-1','shiba-1','duck-1'];
+const featuredAnimalIds=['penguin-cap','koala-1','panda-1','reindeer-1','fox-1','bunny-1','shiba-1','duck-1'];
 function stopAnimalFollow(){
   followedAnimalId=null;
   animalHalo.visible=false;
   $('animalCard').hidden=true;
   if(!selection&&!trail.visible)stage.parentElement.classList.remove('focused');
+}
+function animalStateText(st){
+  return st==='forage'?T_UI('actForage'):st==='rest'?T_UI('actRest'):T_UI('actWalk');
+}
+function syncAnimalCardState(){
+  if(!followedAnimalId||!animalById[followedAnimalId])return;
+  const act=animalById[followedAnimalId];
+  const badge=$('animalStateBadge');
+  if(badge)badge.textContent=animalStateText(act.state);
+  document.querySelectorAll('[data-pet-act]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.petAct===act.state)));
 }
 function focusAnimal(id){
   const actor=animalById[id];if(!actor)return;
@@ -3100,12 +3813,22 @@ function focusAnimal(id){
   const info=A_OBJ(actor.info);
   const idx=animalActors.findIndex(a=>a.info.id===id);
   const card=$('animalCard');
+  const canAct=actor.rig.kind!=='duck';
   card.innerHTML=
     '<div class="animal-card-head">'+
       '<span class="animal-badge" aria-hidden="true">'+info.emoji+'</span>'+
       '<div><h4>'+info.name+'</h4><small>'+info.species+'・'+info.home+'</small></div>'+
       '<button type="button" class="animal-close" id="closeAnimalCard" aria-label="關閉動物觀察卡"><i>'+icon('x')+'</i></button>'+
     '</div>'+
+    (canAct?
+      '<div class="animal-state-row">'+
+        '<span class="animal-state-badge" id="animalStateBadge">'+animalStateText(actor.state)+'</span>'+
+        '<div class="animal-act-btns">'+
+          '<button type="button" data-pet-act="walk" aria-pressed="'+(actor.state==='walk')+'">'+T_UI('btnWalk')+'</button>'+
+          '<button type="button" data-pet-act="forage" aria-pressed="'+(actor.state==='forage')+'">'+T_UI('btnForage')+'</button>'+
+          '<button type="button" data-pet-act="rest" aria-pressed="'+(actor.state==='rest')+'">'+T_UI('btnRest')+'</button>'+
+        '</div>'+
+      '</div>':'')+
     '<p>'+info.bio+'</p>'+
     '<div class="animal-card-actions">'+
       '<span>'+T_UI('petCounter')+' '+(idx+1)+' / '+animalActors.length+'</span>'+
@@ -3116,6 +3839,14 @@ function focusAnimal(id){
     '</div>';
   icons(card);
   card.hidden=false;
+  card.querySelectorAll('[data-pet-act]').forEach(btn=>{
+    btn.onclick=()=>{
+      actor.state=btn.dataset.petAct;
+      actor.stateTimer=9.5;
+      syncAnimalCardState();
+      dirty=true;
+    };
+  });
   $('closeAnimalCard').onclick=()=>stopAnimalFollow();
   $('animalSpotBtn').onclick=()=>select(info.spot);
   $('nextAnimalBtn').onclick=()=>{
@@ -3124,10 +3855,11 @@ function focusAnimal(id){
   };
   const p=snapshot();
   p.center.set(actor.g.position.x,4,actor.g.position.z);
-  const enclosed=['courtyard','qiming','banyan','ri','ying'].includes(info.spot);
-  p.height=small()?125:(enclosed?86:92);
-  p.elev=enclosed?1.08:(perspMode?.52:.68);
-  if(info.spot==='banyan'){p.theta=Math.PI-.32;p.elev=.78}
+  const enclosed=['courtyard','qiming','ri','ying','coop'].includes(info.spot);
+  p.height=small()?115:(enclosed?72:78);
+  p.elev=enclosed?1.14:(perspMode?.50:.66);
+  if(info.spot==='banyan'){p.theta=Math.PI-.12;p.elev=.54;p.height=small()?108:72}
+  else if(info.spot==='courtyard'){p.theta=-.35;p.elev=1.16}
   fly(p,720);
 }
 $('findAnimal').onclick=()=>{
@@ -3156,6 +3888,59 @@ $('reset').onclick=resetView;$('explore').onclick=resetView;
 $('zoomIn').onclick=()=>zoom(.81);$('zoomOut').onclick=()=>zoom(1.23);
 $('compass').onclick=()=>{const p=snapshot();p.theta=0;follow=false;fly(p)};
 $('labelSwitch').onclick=e=>{pinsOn=!pinsOn;$('markers').hidden=!pinsOn;e.currentTarget.setAttribute('aria-pressed',String(pinsOn));dirty=true};
+$('fireworkBtn').onclick=triggerFireworksShow;
+
+// 合成高解析度「梅岡 3D 紀念明信片」並自動下載 PNG
+function capturePostcard(){
+  const cam=activeCamera();
+  position(cam,cameraData,width/height);
+  if(renderer)renderer.render(scene,cam);else soft(camera,width,height,null,selection);
+  const W=1600, H=1000, pad=38, footH=108;
+  const out=document.createElement('canvas');out.width=W;out.height=H;
+  const g=out.getContext('2d');
+  // 宣紙米白外框與背景漸層
+  g.fillStyle=duskMode?'#16222c':'#f8f6ee';
+  g.fillRect(0,0,W,H);
+  const imgW=W-pad*2, imgH=H-pad-footH;
+  const skyGrad=g.createLinearGradient(0,pad,0,pad+imgH);
+  if(timeMode==='night'){skyGrad.addColorStop(0,'#0b1620');skyGrad.addColorStop(1,'#1c3244')}
+  else if(timeMode==='dusk'){skyGrad.addColorStop(0,'#2b394a');skyGrad.addColorStop(1,'#6a5852')}
+  else if(timeMode==='dawn'){skyGrad.addColorStop(0,'#f5dec9');skyGrad.addColorStop(1,'#e6efe6')}
+  else{skyGrad.addColorStop(0,'#e7efe2');skyGrad.addColorStop(1,'#f6f7f0')}
+  g.fillStyle=skyGrad;
+  g.fillRect(pad,pad,imgW,imgH);
+  // 等比裁切繪入 WebGL 3D 畫面
+  const srcR=canvas.width/Math.max(1,canvas.height), dstR=imgW/imgH;
+  let sx=0,sy=0,sw=canvas.width,sh=canvas.height;
+  if(srcR>dstR){sw=sh*dstR;sx=(canvas.width-sw)/2}else{sh=sw/dstR;sy=(canvas.height-sh)/2}
+  g.drawImage(canvas,sx,sy,sw,sh,pad,pad,imgW,imgH);
+  g.strokeStyle=duskMode?'rgba(255,235,195,.22)':'rgba(45,62,48,.16)';
+  g.lineWidth=2;g.strokeRect(pad,pad,imgW,imgH);
+  // 底部明信片題字與朱紅梅岡印章
+  g.fillStyle=duskMode?'#f4f1e6':'#1f2720';
+  g.font='bold 28px "Noto Serif TC","PMingLiU",serif';
+  const spotTitle=selection?('・'+L_OBJ(byId[selection]).name):'';
+  g.fillText((lang==='en'?'Yangmei Senior High School 3D Atlas':'桃園市立楊梅高中・梅岡 3D 校園圖誌')+spotTitle,pad,H-54);
+  g.fillStyle=duskMode?'#a8bbc9':'#5d665c';
+  g.font='17px "Microsoft JhengHei",sans-serif';
+  const tKey={dawn:'timeDawn',day:'timeDay',dusk:'timeDusk',night:'timeNight'}[timeMode]||'timeDay';
+  const sKey={spring:'seaSpring',summer:'seaSummer',autumn:'seaAutumn',winter:'seaWinter'}[seasonMode]||'seaSummer';
+  const wKey={sunny:'weaSunny',cloudy:'weaCloudy',rain:'weaRain'}[weatherMode]||'weaSunny';
+  const envNote=T_UI(tKey)+' / '+T_UI(sKey)+' / '+T_UI(wKey)+'   ·   No. 5, Gaoshi Rd., Yangmei, Taoyuan';
+  g.fillText(envNote,pad,H-24);
+  // 右下朱紅落款章
+  g.save();g.translate(W-pad-142,H-78);
+  g.strokeStyle='#c4493a';g.lineWidth=2.5;g.strokeRect(0,0,142,50);
+  g.fillStyle='#c4493a';g.font='bold 18px "Noto Serif TC",serif';
+  g.fillText(lang==='en'?'MEIGANG 1948':'梅岡印記・1948',13,32);
+  g.restore();
+  const a=document.createElement('a');
+  a.download='ymhs-3d-postcard-'+Date.now()+'.png';
+  a.href=out.toDataURL('image/png');
+  a.click();
+  showToast(T_UI('snapSaved'));
+}
+$('snapBtn').onclick=capturePostcard;
 $('openIndex').onclick=()=>{if(selection)leaveDetail();$('sidebar').classList.add('open');$('closeIndex').focus()};
 $('closeIndex').onclick=()=>{if(selection)resetView();else $('sidebar').classList.remove('open');$('openIndex').focus()};
 
@@ -3177,8 +3962,8 @@ function setAnimalHover(aid,clientX=null,clientY=null){
   hoveredAnimalId=aid||null;
   const tip=$('hoverTip');
   if(aid&&animalById[aid]&&clientX!==null&&!small()){
-    const info=A_OBJ(animalById[aid].info);
-    tip.innerHTML=info.emoji+' '+info.name+'<small>'+T_UI('petHoverHint')+'</small>';
+    const act=animalById[aid], info=A_OBJ(act.info);
+    tip.innerHTML=info.emoji+' '+info.name+'<small>'+animalStateText(act.state)+' · '+T_UI('petHoverHint')+'</small>';
     tip.style.left=Math.min(window.innerWidth-210,clientX)+'px';
     tip.style.top=Math.max(28,clientY)+'px';
     tip.hidden=false;
@@ -3376,55 +4161,288 @@ function animateLivingCampus(now,dt){
     }
     rippleMesh.instanceMatrix.needsUpdate=true;
   }
-  // 7. 17 隻可愛 3D 動物散步與專屬動作（企鵝、無尾熊、熊貓、麋鹿、柴柴、小鴨）
+  // 7. 21 隻可愛 3D 動物三態行為機（悠閒散步 walk / 停下覓食 forage / 趴坐休息 rest）
   if(animalsOn){
     for(const a of animalActors){
-      const speedMul=(a.rig.kind==='penguin'&&weatherMode==='rain')?1.35:1;
+      const r=a.rig;
+      if(r.kind!=='duck'){
+        a.stateTimer-=dt;
+        if(a.stateTimer<=0){
+          if(a.state==='walk'){
+            a.state=Math.random()<.56?'forage':'rest';
+            a.stateTimer=rand(4.2,7.2);
+          }else{
+            a.state='walk';
+            a.stateTimer=rand(7.0,13.5);
+          }
+          if(a.info.id===followedAnimalId)syncAnimalCardState();
+        }
+      }
+      const isWalk=a.state==='walk';
+      a.poseBlend=T.MathUtils.clamp(a.poseBlend+(isWalk?-dt*3.2:dt*3.2),0,1);
+      const b=a.poseBlend;
+      const speedMul=((r.kind==='penguin'&&weatherMode==='rain')?1.35:1)*(1-b);
       a.t=(a.t+a.info.spd*dt*speedMul)%1;
       a.curve.getPointAt(a.t,vPosTmp);
       a.curve.getTangentAt(a.t,vTanTmp);
       a.g.position.copy(vPosTmp);
       a.g.rotation.y=Math.atan2(vTanTmp.x,vTanTmp.z);
       const w=t*6.4+a.phase;
-      const r=a.rig;
+
       if(r.kind==='penguin'){
-        r.body.rotation.z=Math.sin(w*1.15)*.17;
-        r.body.position.y=Math.abs(Math.sin(w*1.15))*.45;
-        r.wingL.rotation.z=.22+Math.sin(w*1.15)*.34;
-        r.wingR.rotation.z=-.22-Math.sin(w*1.15)*.34;
-        r.footL.position.y=.35+Math.max(0,Math.sin(w*1.15))*.32;
-        r.footR.position.y=.35+Math.max(0,-Math.sin(w*1.15))*.32;
+        if(r.food)r.food.visible=(a.state==='forage'&&b>.45);
+        if(a.state==='forage'&&b>.2){
+          // 停下彎腰低頭啄食小魚、開心拍動雙翅
+          const peck=Math.abs(Math.sin(t*7.5+a.phase));
+          r.body.rotation.x=b*(.38+peck*.22);
+          r.body.rotation.z=0;
+          r.body.position.y=-.15*b;
+          r.head.rotation.x=b*(.35+peck*.28);
+          r.head.rotation.z=0;
+          r.wingL.rotation.z=.48+peck*.35;
+          r.wingR.rotation.z=-.48-peck*.35;
+          r.footL.position.y=.35;r.footR.position.y=.35;
+        }else if(a.state==='rest'&&b>.2){
+          // 蹲低縮脖子打瞌睡，隨呼吸輕輕起伏
+          const breath=Math.sin(t*2.2+a.phase)*.06;
+          r.body.position.y=-.58*b+breath;
+          r.body.rotation.x=.08*b;
+          r.body.rotation.z=Math.sin(t*1.1+a.phase)*.05;
+          r.head.rotation.x=.22*b+breath;
+          r.head.rotation.z=.14*b;
+          r.wingL.rotation.z=.12;r.wingR.rotation.z=-.12;
+          r.footL.position.y=.32;r.footR.position.y=.32;
+        }else{
+          r.body.rotation.x=0;
+          r.body.rotation.z=Math.sin(w*1.15)*.17;
+          r.body.position.y=Math.abs(Math.sin(w*1.15))*.45;
+          r.head.rotation.x=0;r.head.rotation.z=0;
+          r.wingL.rotation.z=.22+Math.sin(w*1.15)*.34;
+          r.wingR.rotation.z=-.22-Math.sin(w*1.15)*.34;
+          r.footL.position.y=.35+Math.max(0,Math.sin(w*1.15))*.32;
+          r.footR.position.y=.35+Math.max(0,-Math.sin(w*1.15))*.32;
+        }
       }else if(r.kind==='koala'){
-        r.body.rotation.z=Math.sin(w*.65)*.10;
-        r.head.rotation.z=Math.sin(w*.5)*.16;
-        r.head.rotation.y=Math.sin(w*.35)*.22;
-        r.armL.rotation.x=-.35+Math.sin(w*.65)*.38;
-        r.armR.rotation.x=-.35-Math.sin(w*.65)*.38;
-        r.legL.position.y=.85+Math.max(0,Math.sin(w*.65))*.28;
-        r.legR.position.y=.85+Math.max(0,-Math.sin(w*.65))*.28;
+        if(a.state==='forage'&&b>.2){
+          // 停下坐穩，雙手捧起翠綠尤加利嫩葉送到嘴邊細嚼
+          const chew=Math.sin(t*8.5+a.phase)*.10;
+          r.body.position.y=-.45*b;
+          r.body.rotation.z=0;
+          r.head.rotation.x=.18*b+chew;
+          r.head.rotation.z=Math.sin(t*2+a.phase)*.06;
+          r.head.rotation.y=0;
+          r.armL.rotation.x=-1.18*b+chew*.5;
+          r.armR.rotation.x=-1.26*b-chew*.5;
+          r.legL.position.y=.55;r.legR.position.y=.55;
+        }else if(a.state==='rest'&&b>.2){
+          // 樹蔭下坐低歪頭打瞌睡
+          const breath=Math.sin(t*1.8+a.phase)*.06;
+          r.body.position.y=-.65*b+breath;
+          r.body.rotation.z=.08*b;
+          r.head.rotation.x=.28*b+breath;
+          r.head.rotation.z=.26*b;
+          r.head.rotation.y=0;
+          r.armL.rotation.x=-.2;r.armR.rotation.x=-.2;
+          r.legL.position.y=.5;r.legR.position.y=.5;
+        }else{
+          r.body.position.y=0;
+          r.body.rotation.z=Math.sin(w*.65)*.10;
+          r.head.rotation.x=0;
+          r.head.rotation.z=Math.sin(w*.5)*.16;
+          r.head.rotation.y=Math.sin(w*.35)*.22;
+          r.armL.rotation.x=-.35+Math.sin(w*.65)*.38;
+          r.armR.rotation.x=-.35-Math.sin(w*.65)*.38;
+          r.legL.position.y=.85+Math.max(0,Math.sin(w*.65))*.28;
+          r.legR.position.y=.85+Math.max(0,-Math.sin(w*.65))*.28;
+        }
       }else if(r.kind==='panda'){
-        r.body.rotation.z=Math.sin(w*.78)*.13;
-        r.head.rotation.x=.08+Math.sin(w*1.4)*.12;
-        r.armL.rotation.x=-.35+Math.sin(w*.78)*.32;
-        r.armR.rotation.x=-.45+Math.sin(w*1.4)*.24; // 晃著手裡的小竹子
-        r.legL.position.y=1.0+Math.max(0,Math.sin(w*.78))*.35;
-        r.legR.position.y=1.0+Math.max(0,-Math.sin(w*.78))*.35;
+        if(a.state==='forage'&&b>.2){
+          // 一屁股坐下、雙腿前伸、雙手抱著竹枝快樂啃竹子
+          const munch=Math.sin(t*8.2+a.phase)*.13;
+          r.body.position.y=-.72*b;
+          r.body.rotation.x=-.12*b;
+          r.body.rotation.z=Math.sin(t*2.2+a.phase)*.05;
+          r.head.rotation.x=.24*b+munch;
+          r.armL.rotation.x=-1.05*b+munch*.6;
+          r.armR.rotation.x=-1.18*b-munch*.8;
+          r.legL.position.set(-1.15,.65,.95*b);r.legL.rotation.x=-1.15*b;
+          r.legR.position.set(1.15,.65,.95*b);r.legR.rotation.x=-1.15*b;
+        }else if(a.state==='rest'&&b>.2){
+          // 圓滾滾趴臥草地午睡呼吸
+          const breath=Math.sin(t*1.9+a.phase)*.08;
+          r.body.position.y=-.92*b+breath;
+          r.body.rotation.x=.26*b;
+          r.body.rotation.z=.12*b;
+          r.head.rotation.x=.22*b+breath;
+          r.armL.rotation.x=-.75*b;r.armR.rotation.x=-.65*b;
+          r.legL.position.set(-1.15,.55,-.35*b);r.legL.rotation.x=.35*b;
+          r.legR.position.set(1.15,.55,-.35*b);r.legR.rotation.x=.35*b;
+        }else{
+          r.body.position.y=0;r.body.rotation.x=0;
+          r.body.rotation.z=Math.sin(w*.78)*.13;
+          r.head.rotation.x=.08+Math.sin(w*1.4)*.12;
+          r.armL.rotation.x=-.35+Math.sin(w*.78)*.32;
+          r.armR.rotation.x=-.45+Math.sin(w*1.4)*.24;
+          r.legL.position.set(-1.05,1.0+Math.max(0,Math.sin(w*.78))*.35,0);r.legL.rotation.x=0;
+          r.legR.position.set(1.05,1.0+Math.max(0,-Math.sin(w*.78))*.35,0);r.legR.rotation.x=0;
+        }
       }else if(r.kind==='reindeer'){
-        r.body.position.y=Math.abs(Math.sin(w*1.1))*.42;
-        r.neck.rotation.x=Math.sin(w*1.1)*.08;
-        for(const l of r.legs)l.lg.rotation.x=Math.sin(w*1.1)*l.side*.48;
+        if(r.food)r.food.visible=(a.state==='forage'&&b>.45);
+        if(a.state==='forage'&&b>.2){
+          // 長頸優雅彎向地面啃食嫩草與小花
+          const graze=Math.sin(t*6.8+a.phase)*.09;
+          r.body.position.y=-.22*b;
+          r.body.rotation.x=.14*b;
+          r.neck.rotation.x=1.18*b+graze;
+          r.neck.rotation.y=Math.sin(t*1.6+a.phase)*.14;
+          for(const l of r.legs){l.lg.position.y=3.6;l.lg.rotation.x=0}
+        }else if(a.state==='rest'&&b>.2){
+          // 四肢屈膝臥地歇息，緩慢轉頭看校園風景
+          r.body.position.y=-2.05*b+Math.sin(t*2.0+a.phase)*.06;
+          r.body.rotation.x=0;
+          r.neck.rotation.x=-.08*b;
+          r.neck.rotation.y=Math.sin(t*1.1+a.phase)*.36*b;
+          for(let li=0;li<r.legs.length;li++){
+            const l=r.legs[li];
+            l.lg.position.y=3.6-1.85*b;
+            l.lg.rotation.x=(li<2?1.28:-1.28)*b;
+          }
+        }else{
+          r.body.position.y=Math.abs(Math.sin(w*1.1))*.42;
+          r.body.rotation.x=0;
+          r.neck.rotation.x=Math.sin(w*1.1)*.08;
+          r.neck.rotation.y=0;
+          for(const l of r.legs){l.lg.position.y=3.6;l.lg.rotation.x=Math.sin(w*1.1)*l.side*.48}
+        }
       }else if(r.kind==='shiba'){
-        r.body.position.y=Math.abs(Math.sin(w*1.5))*.36;
-        r.head.rotation.y=Math.sin(w*.7)*.18;
-        r.tail.rotation.z=Math.sin(w*3.2)*.55; // 超開心狂搖尾巴
-        for(const l of r.legs)l.lg.rotation.x=Math.sin(w*1.5)*l.side*.55;
+        if(!isWalk&&b>.2){
+          r.body.position.y=-.52*b;
+          r.body.rotation.x=a.state==='forage'?.22*b:-.22*b;
+          r.head.rotation.x=a.state==='forage'?(.45*b+Math.sin(t*8)*.1):-.1*b;
+          r.head.rotation.y=Math.sin(t*1.8+a.phase)*.24;
+          r.tail.rotation.z=Math.sin(w*2.6)*.45;
+          for(const l of r.legs)l.lg.rotation.x=0;
+        }else{
+          r.body.position.y=Math.abs(Math.sin(w*1.5))*.36;
+          r.body.rotation.x=0;r.head.rotation.x=0;
+          r.head.rotation.y=Math.sin(w*.7)*.18;
+          r.tail.rotation.z=Math.sin(w*3.2)*.55;
+          for(const l of r.legs)l.lg.rotation.x=Math.sin(w*1.5)*l.side*.55;
+        }
       }else if(r.kind==='duck'){
         r.body.position.y=Math.sin(w*.95)*.22;
         r.body.rotation.z=Math.sin(w*.95)*.08;
+      }else if(r.kind==='fox'){
+        if(!isWalk&&b>.2){
+          r.body.position.y=-.48*b;
+          r.head.rotation.x=a.state==='forage'?(.42*b+Math.sin(t*7.5)*.08):.12*b;
+          r.head.rotation.y=Math.sin(t*1.6+a.phase)*.26;
+          r.tail.rotation.y=Math.sin(t*2.2)*.28;
+          for(const l of r.legs)l.lg.rotation.x=0;
+        }else{
+          r.body.position.y=Math.abs(Math.sin(w*1.45))*.42;
+          r.head.rotation.x=0;
+          r.head.rotation.y=Math.sin(w*.6)*.16;
+          r.tail.rotation.y=Math.sin(w*2.4)*.45;
+          for(const l of r.legs)l.lg.rotation.x=Math.sin(w*1.45)*l.side*.58;
+        }
+      }else if(r.kind==='bunny'){
+        if(!isWalk&&b>.2){
+          const nibble=a.state==='forage'?Math.sin(t*10+a.phase)*.08:0;
+          r.body.position.y=-.28*b;
+          r.body.rotation.x=a.state==='forage'?.22*b:0;
+          r.head.rotation.x=a.state==='forage'?(.28*b+nibble):.08*b;
+          for(const e of r.ears)e.eg.rotation.x=a.state==='rest'?-.55*b:(-.15+nibble);
+        }else{
+          const hop=Math.abs(Math.sin(w*1.35));
+          r.body.position.y=hop*1.15;
+          r.body.rotation.x=(hop-.45)*.24;
+          r.head.rotation.x=0;
+          for(const e of r.ears)e.eg.rotation.x=-.12-hop*.22;
+        }
       }
     }
   }
-  // 8. 聚焦地標脈動光環
+  // 7B. 雨天積水暖光波紋搖曳與星夜繁星閃爍
+  if(puddleGroup.visible){
+    mirrorUniforms.uTime.value=t;
+    const glowFactor=duskMode?.48:.16;
+    for(const pg of puddleGlowMats){
+      pg.mat.opacity=glowFactor*(.75+.25*Math.sin(t*3.8+pg.phase));
+      pg.mesh.position.x=pg.baseX+Math.sin(t*2.4+pg.phase)*.28;
+    }
+  }
+  if(starDome.visible){
+    for(let i=0;i<STAR_COUNT;i+=3){
+      const st=starSeeds[i];
+      const tw=.65+.35*Math.sin(t*2.6+st.phase);
+      pDummy.position.set(st.sx,st.sy,st.sz);
+      pDummy.rotation.set(0,0,0);
+      pDummy.scale.setScalar(st.szScale*tw);
+      pDummy.updateMatrix();
+      starDome.setMatrixAt(i,pDummy.matrix);
+    }
+    starDome.instanceMatrix.needsUpdate=true;
+  }
+  // 8. 白鷺飛鳥盤旋拍翼、夢湖錦鯉游動與球場動態籃球
+  if(birdsGroup.visible){
+    for(const b of birds){
+      const ang=t*b.spd+b.phase;
+      const nx=b.cx+Math.cos(ang)*b.rx, nz=b.cz+Math.sin(ang)*b.rz;
+      const dx=-Math.sin(ang)*b.rx, dz=Math.cos(ang)*b.rz;
+      b.g.position.set(nx,b.y+Math.sin(t*1.6+b.phase)*2.2,nz);
+      b.g.rotation.y=Math.atan2(dx,dz);
+      const flap=Math.sin(t*7.5+b.phase*2)*.52;
+      b.wL.rotation.z=flap;b.wR.rotation.z=-flap;
+    }
+  }
+  for(const k of koiList){
+    const ang=t*k.spd+k.phase;
+    const kx=k.cx+Math.cos(ang)*k.r, kz=k.cz+Math.sin(ang)*k.r*.82;
+    k.m.position.set(kx,1.16,kz);
+    k.m.rotation.y=Math.atan2(-Math.sin(ang)*k.r,Math.cos(ang)*k.r*.82)+Math.sin(t*8+k.phase)*.12;
+  }
+  for(const bl of bouncingBalls){
+    const cyc=(t*.68+bl.phase)%1;
+    const bx=T.MathUtils.lerp(bl.x1,bl.x2,cyc<0.5?cyc*2:(1-cyc)*2);
+    const bz=T.MathUtils.lerp(bl.z1,bl.z2,cyc<0.5?cyc*2:(1-cyc)*2);
+    const arc=Math.abs(Math.sin(cyc*Math.PI*2));
+    bl.m.position.set(bx,1.6+arc*7.2,bz);
+    bl.m.rotation.x=t*5;
+  }
+  if(celestialGroup.visible){
+    sunHalo.lookAt(activeCamera().position);
+  }
+  // 9. 校慶 3D 高空煙火佇列觸發與粒子物理飄落
+  while(fwQueue.length&&now>=fwQueue[0].at){
+    const job=fwQueue.shift();
+    spawnFireworkBurst(job.x,job.y,job.z,job.pal);
+  }
+  if(fwMesh.visible){
+    let alive=0;
+    for(let i=0;i<FW_SPARKS;i++){
+      const p=fwParticles[i];
+      if(p.life>0){
+        p.life-=dt;
+        p.vy-=22*dt;
+        p.vx*=Math.pow(.48,dt);p.vz*=Math.pow(.48,dt);
+        p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
+        const sc=Math.max(.01,(p.life/p.maxLife)*1.35);
+        pDummy.position.set(p.x,p.y,p.z);
+        pDummy.rotation.set(t*3+i,t*2,0);
+        pDummy.scale.setScalar(sc);
+        alive++;
+      }else{
+        pDummy.position.set(0,-999,0);
+        pDummy.scale.setScalar(.001);
+      }
+      pDummy.updateMatrix();
+      fwMesh.setMatrixAt(i,pDummy.matrix);
+    }
+    fwMesh.instanceMatrix.needsUpdate=true;
+    if(!alive&&!fwQueue.length)fwMesh.visible=false;
+  }
+  // 10. 聚焦地標脈動光環
   if(focusRingGroup.visible){
     const pulse=1+.06*Math.sin(t*3.2);
     focusOuter.scale.setScalar(pulse);
@@ -3451,6 +4469,7 @@ function tick(now){
     dirty=true;if(k>=1)flight=null;
   }
   if(renderer&&!reduced.matches&&!document.hidden){
+    if(autoCycleOn)stepAutoCycle(now,rawDt);
     animateLivingCampus(now,rawDt);
     if(followedAnimalId&&animalById[followedAnimalId]){
       const act=animalById[followedAnimalId], ap=act.g.position;
@@ -3461,9 +4480,13 @@ function tick(now){
     dirty=true;
   }
   if(dirty){
-    const cam=activeCamera();
-    position(cam,cameraData,width/height);
-    if(renderer)renderer.render(scene,cam);else soft(camera,width,height,null,selection);
+    if(probeDirty)refreshReflectionProbe(now);
+    const cam=activeCamera(), ratio=width/height;
+    position(cam,cameraData,ratio);
+    if(renderer){
+      if(puddleGroup.visible)renderPuddleMirror(cam,ratio);
+      renderer.render(scene,cam);
+    }else soft(camera,width,height,null,selection);
     placePins();
     $('needle').style.transform='rotate('+Math.atan2(Math.sin(cameraData.theta),Math.cos(cameraData.theta)*Math.sin(cameraData.elev))+'rad)';
     dirty=false;
@@ -3477,12 +4500,12 @@ resize();new ResizeObserver(resize).observe(stage);applySeasonFoliage(seasonMode
 const dialog=$('dialog');
 function showDialog(title,html){if(playing)setPlaying(false);$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;icons($('dialogBody'));dialog.showModal()}
 const guideRows=[
-  ['mouse','旋轉、平移與點擊互動','左鍵拖曳可自由旋轉角度；按住右鍵（或 Shift + 左鍵）可平移視野；點選任一棟校舍或走動中的可愛動物都能拉近聚焦！'],
-  ['sunrise','四時段・四季・三天候自由組合','右上角提供「晨曦／晴晝／暮色／星夜」、「春櫻／夏綠／秋楓／冬雪」與「晴天／陰天／雨天」全自由組合，體驗櫻花雨、秋楓落葉、夏夜螢火、冬雪飄零與斜雨漣漪。'],
-  ['paw','追蹤 17 隻梅岡可愛動物明星','企鵝、無尾熊、大熊貓、紅鼻魯道夫麋鹿、校犬柴柴與池畔小鴨正於校園四處走動；點選「🐾 尋找萌寵」或直接點擊 3D 動物即可開啟跟拍觀察卡！'],
-  ['eye','等角模型與立體透視雙鏡頭','右上角「透視」可切換經典等角模型與具真實景深的 3D 透視鏡頭，點選「俯視」則可切換正北朝上平面比對衛星圖。'],
-  ['route','四條主題漫遊路線','底部提供「經典中軸」、「八景巡禮」、「藝文東翼」與「技職運動」四條步行路線，漫遊途經站點還可直接點擊查看該地標詳情。'],
-  ['book','七章節校園誌與 8 題梅岡問答','點選頂部「校園誌」閱讀校歌、梅高八景、雙軌學制、青春社團、校史校長、四季萌寵圖鑑與交通圖資，也可參加「梅岡問答」測試校園知識！']
+  ['mouse','旋轉、平移與點擊互動','左鍵拖曳可自由旋轉角度；按住右鍵（或 Shift + 左鍵）可平移視野；點選任一棟校舍（共 16 處）或 21 隻可愛動物都能拉近聚焦！'],
+  ['cycle','四季與日夜平滑自動輪播','點選右上角「🔄 自動輪播」，系統將連續平滑推演「晨曦 → 晴晝 → 暮色 → 星夜」天光與太陽月亮軌跡，並在破曉時自動切換「春櫻・夏綠・秋楓・冬雪」四季！'],
+  ['paw','動物散步・停下覓食・休息打盹','企鵝會低頭啄小魚、無尾熊會捧尤加利葉咀嚼、大熊貓會坐下抱竹子啃、麋鹿會低頭吃嫩草或臥地休息！點擊動物還能透過觀察卡直接切換牠的行為。'],
+  ['sunrise','雨天積水鏡面倒影與夜間立體燈光','切換「雨天」可見濕潤鋪面與 15 處鏡面積水水窪即時倒映校舍暖窗與樹影；切換「星夜」則點亮滿天 3D 繁星、立牌背光、夢湖橋欄燈籠與球場探照燈！'],
+  ['camera','明信片快門與立體透視漫遊','右下角「📸 拍照」可一鍵合成梅岡落款紀念明信片下載保存；搭配「🎆 煙火」與「透視」漫遊體驗更佳。'],
+  ['book','八章節校園誌與 10 題梅岡問答','點選頂部「校園誌」閱讀校歌、梅高八景、雙軌學制、榮耀與國際交流、一日青春作息、四季萌寵圖鑑與校史交通，並挑戰 10 題「梅岡問答」！']
 ];
 let activeDialogKind=null;
 function openGuideDialog(){
@@ -3493,13 +4516,13 @@ function openGuideDialog(){
 function openSourcesDialog(){
   activeDialogKind='sources';
   const html=lang==='en'
-    ? '<p>Campus orientation, 14 building & neighborhood footprints (Gaoshi Rd., Meigang Lane, Hunter Kaffe, Yuming Coffee Farm) are calibrated to Google Street and Satellite imagery. School motto, anthem, Eight Scenic Spots, clubs, and history are compiled from public school records.</p>'+
-      '<p>The 3D diorama visualizes Yangmei’s red-soil laterite plateau strata with interactive 4 seasons, weather effects, and 17 roaming animals.</p>'+
+    ? '<p>Campus orientation, 16 building & neighborhood footprints (including Dream Lake, Student Co-op Plaza, Gaoshi Rd., Meigang Lane, Hunter Kaffe, and Yuming Coffee Farm) are calibrated to Google Street and Satellite imagery. School motto, anthem, Eight Scenic Spots, honors, sister schools, and history are compiled from public school records.</p>'+
+      '<p>The 3D diorama visualizes Yangmei’s red-soil laterite plateau strata with interactive 4 seasons, weather & rainbow effects, 3D fireworks, and 21 roaming animals.</p>'+
       '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/home" target="_blank" rel="noopener"><span>Taoyuan Municipal Yangmei Senior High School Website</span><i data-icon="external"></i></a>'+
       '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/ischool/publish_page/182/?cid=5669" target="_blank" rel="noopener"><span>School Introduction & Eight Scenic Spots</span><i data-icon="external"></i></a>'+
       '<a class="source-link" href="https://www.google.com/maps/search/?api=1&amp;query=桃園市立楊梅高級中等學校" target="_blank" rel="noopener"><span>Open Yangmei High in Google Maps</span><i data-icon="external"></i></a>'
-    : '<p>校園方位、十四處校舍與周邊地標輪廓（高獅路、梅岡巷、獵焰咖啡、郁明咖啡農園等）依據使用者提供之 Google 地圖街道圖及空拍衛星圖（楊梅高中1.png、楊梅高中2.png）校準繪製；校訓、校歌、梅高八景、社團、歷任校長與校史整理自校方與網路公開資料。</p>'+
-      '<p>三維模型呈現楊梅高山頂特有的紅土台地地質斷面，並加入四季樹冠變化、晴陰雨雪天候特效與互動式可愛動物彩蛋，增添探索樂趣。</p>'+
+    : '<p>校園方位、十六處校舍與周邊地標輪廓（含夢湖生態園區、員生合作社廣場、高獅路、梅岡巷、獵焰咖啡、郁明咖啡農園等）依據 Google 地圖街道圖及空拍衛星圖（楊梅高中1.png、楊梅高中2.png）校準繪製；校訓、校歌、梅高八景、競賽榮耀、國際交流與校史整理自校方與網路公開資料。</p>'+
+      '<p>三維模型呈現楊梅高山頂特有的紅土台地地質斷面，並整合四季樹冠變化、晴陰雨雪與雨後彩虹、校慶 3D 煙火秀及 21 隻可愛動物互動彩蛋。</p>'+
       '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/home" target="_blank" rel="noopener"><span>桃園市立楊梅高級中等學校官網</span><i data-icon="external"></i></a>'+
       '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/ischool/publish_page/182/?cid=5669" target="_blank" rel="noopener"><span>校方學校簡介與梅高八景</span><i data-icon="external"></i></a>'+
       '<a class="source-link" href="https://www.ymhs.tyc.edu.tw/ischool/public/resource_view/open.php?file=2d90b5c4fe6c879ab28d32bba00c6c23.pdf" target="_blank" rel="noopener"><span>校方校舍配置及教學空間圖 (PDF)</span><i data-icon="external"></i></a>'+
@@ -3509,7 +4532,7 @@ function openSourcesDialog(){
 $('guide').onclick=openGuideDialog;
 $('sources').onclick=openSourcesDialog;
 
-// 梅岡校園知識問答（8 題互動挑戰）
+// 梅岡校園知識問答（10 題互動挑戰）
 const quizItems=[
   {
     q:'楊梅高中校地所在的「高山頂」台地別稱「梅岡」，請問四樓以在地紅壤意象命名的藝文展演廳「紅土藝術空間」位於哪一棟大樓？',
@@ -3550,6 +4573,16 @@ const quizItems=[
     q:'楊梅高中 108 課綱跨領域校訂必修特色課程，結合人文、數理與設計美感帶領學生將數據化為資訊圖表的課程名稱是？',
     opts:['視覺化資訊統整','古典詩詞吟唱','高山茶葉烘焙','無人機航拍實務'], ans:0, spot:'yue',
     exp:'梅高跨科教師團隊共同研發校訂必修「資訊素養與專題實作（視覺化資訊統整）」，培養學生從數據搜尋統整到視覺化表達的核心素養。'
+  },
+  {
+    q:'楊梅高中資訊科與電子科學子每年積極參與全國高級中等學校工業類技藝競賽，在電腦修護、數位電子與應用設計職種屢奪的最高榮譽獎項稱為？',
+    opts:['金手獎','金馬獎','金鐘獎','金曲獎'], ans:0, spot:'tech',
+    exp:'全國高級中等學校技藝競賽最高榮譽為「金手獎」與優勝，梅高資訊科、電子科師生團隊長年於工科大樓實習工場培訓並締造奪獎佳績！'
+  },
+  {
+    q:'在「梅高八景」之中，座落於西南林蔭坡地、擁有雙連生態池、朱紅木拱橋與觀湖涼亭（且在 3D 校園中有錦鯉與小狐狸出沒）的第 8 景是？',
+    opts:['夢湖','翠湖','梅花湖','星月湖'], ans:0, spot:'menghu',
+    exp:'「夢湖」為梅高八景第 8 景，以自然水岸、睡蓮錦鯉與木棧涼亭營造靜謐生態角落，是環境教育與課餘散步的秘境。'
   }
 ];
 let quizIdx=0, quizScore=0, quizAnswered=false;
@@ -3613,6 +4646,7 @@ const journalTabs=[
   ['place','認識梅岡與校歌'],
   ['eight','梅高八景'],
   ['academics','學制與課程'],
+  ['honors','榮耀與國際'],
   ['clubs','社團與生活圈'],
   ['ecology','四季與萌寵'],
   ['history','校史與校長'],
@@ -3620,9 +4654,9 @@ const journalTabs=[
 ];
 
 const seasonStories=[
-  ['spring','🌸 春季・梅岡櫻花與嫩芽','春風吹過高山頂台地，校舍與坡地林間染上粉白櫻意，花瓣隨微風飄過梅岡中庭與榕蔭大道，是社團成發與紅土美展最浪漫的季節。'],
+  ['spring','🌸 春季・梅岡櫻花與晴空彩虹','春風吹過高山頂台地，校舍與坡地林間染上粉白櫻意，晴朗白晝還能看見橫跨北側晴空的七彩微光彩虹拱橋！'],
   ['summer','🌿 夏季・盛夏翠綠與荷花螢火','大王椰子與二十餘株老榕濃蔭蔽日，教務處前「流水荷花池」荷葉田田；切換至夏夜星夜模式時，樹林與中庭還會飄起點點金色螢火蟲。'],
-  ['autumn','🍁 秋季・金黃楓紅與台地清風','秋陽為紅土台地披上溫暖金橘與楓紅外衣，楓葉在 400 公尺跑道與校舍間漫舞，正值熱血沸騰的校慶運動會與大隊接力季節。'],
+  ['autumn','🍁 秋季・金黃楓紅與校慶煙火','秋陽為紅土台地披上溫暖金橘與楓紅外衣，楓葉在 400 公尺跑道間漫舞；搭配右上角「🎆 煙火」按鈕即可重現校慶璀璨夜空！'],
   ['winter','❄️ 冬季・銀白冬雪與梅岡暖燈','為梅岡換上奇幻的銀白雪景！霜雪松青與紛飛雪花落在屋頂與操場，搭配星夜暖黃窗燈與紅鼻魯道夫麋鹿，化身冬日童話校園。']
 ];
 
@@ -3631,8 +4665,10 @@ const petFamilies=[
   ['🐨','無尾熊家族（3 隻）','榕蔭大道・鼎園椰林坡','悠悠、阿萌與梅仔三隻毛茸茸無尾熊，最愛老榕樹蔭與大王椰子下的微風，邊散步邊可愛晃頭。','koala-1'],
   ['🐼','大熊貓家族（3 隻）','梅岡中庭・紅土東庭・日新廣場','團團、墨墨與竹竹隨時抱著翠綠小竹枝，在四棟校舍合抱的綠茵草坪上悠閒啃竹子散步。','panda-1'],
   ['🦌','麋鹿家族（3 隻）','400m 田徑場・南側林坡','擁有發光紅鼻子的「魯道夫隊長」帶領星光與小鹿繞著紅土跑道輕快小跑，冬雪星夜時分外閃耀！','reindeer-1'],
+  ['🦊','夢湖小狐狸（2 隻）','夢湖生態園區・西側松林坡','擁有蓬鬆白尖大尾巴的「紅壤小狐」與「松果小狐」，輕巧穿梭在夢湖朱紅木拱橋與林蔭步道間。','fox-1'],
+  ['🐰','雪白小兔（2 隻）','員生合作社廣場・梅岡中庭','豎著粉紅長耳朵的「麻糬小兔」與「棉花糖兔」，在合作社陽傘圓桌與中庭綠草坪一蹦一跳超療癒！','bunny-1'],
   ['🐕','梅岡校犬柴柴（2 隻）','高獅路校門・迎曦東翼步道','尾巴永遠像小馬達一樣狂搖的「阿梅柴柴」與「高獅小柴」，熱情守護校門椰林大道與東翼廊道。','shiba-1'],
-  ['🦆','池畔小黃鴨（2 隻）','梅高八景：鏡池・流水荷花池','鏡池小黃鴨與荷花小鴨自在浮游在雙水池水面上轉圈划水，成為中庭最療癒的水岸風景。','duck-1']
+  ['🦆','池畔小黃鴨（2 隻）','梅高八景：鏡池・流水荷花池','鏡池小黃鴨與荷花小鴨自在浮游在雙水池水面上轉圈划水，與夢湖裡的錦鯉相映成趣。','duck-1']
 ];
 
 const storySpots=[
@@ -3650,7 +4686,46 @@ const eightScenics=[
   ['05','流水荷花池','生態水景・教務處前','位於教務處前側的生態水池，夏日荷葉田田、流水潺潺，為嚴謹的教學與行政空間注入柔和生機。','courtyard'],
   ['06','中庭','校園核心・四樓合抱','由蘊慧樓、悅知樓、御風樓與迎曦樓圍塑的寬敞綠茵庭園，中央連廊貫通南北，是全校師生最常駐足仰望晴空的開放核心。','courtyard'],
   ['07','榕蔭大道','綠色隧道・悅知樓北側','省立高中設校初期種下的一列老榕樹，數十年來氣根垂拂、濃蔭蔽日，溫柔銜接南側教學區與北側運動場域。','banyan'],
-  ['08','夢湖','生態休憩・校園一隅','結合自然水岸與綠植營造的校園生態景觀據點，提供環境教育觀察與師生課餘散步沉澱的恬靜角落。','courtyard']
+  ['08','夢湖','生態休憩・西南坡地','結合雙連自然水岸、睡蓮錦鯉、朱紅木拱橋與觀湖涼亭營造的校園生態秘境，提供環境教育觀察與師生課餘散步沉澱的恬靜角落。','menghu']
+];
+
+const honorCards=[
+  {
+    badge:'全國技藝競賽',
+    title:'工業類科技藝競賽「金手獎」與科學展覽榮耀',
+    desc:'資訊科與電子科師生團隊深耕單晶片、數位電子、電腦修護、電腦軟體設計與應用設計等職種，連年於全國高級中等學校技藝競賽勇奪「金手獎」與優勝，並於桃園市及全國科展、專題實作競賽屢創佳績。',
+    tags:['電腦修護金手獎','數位電子・應用設計','全國專題暨創意製作競賽','桃園市科展獲獎'],
+    spot:'tech', spotLabel:'查看工科實習大樓'
+  },
+  {
+    badge:'全中運奪牌傳統',
+    title:'柔道・角力・跆拳道與田徑全國常勝軍',
+    desc:'梅高體育班為南桃園重要競技搖籃，柔道隊、角力隊、跆拳道隊與田徑代表隊在全國中等學校運動會（全中運）及全國錦標賽累獲多面金牌、銀牌與團體錦標，培育多位國手級運動員。',
+    tags:['全中運柔道奪金','全中運角力與跆拳道','田徑中長跑與跨欄','國手級選手搖籃'],
+    spot:'field', spotLabel:'查看 400m 田徑場與角力館'
+  },
+  {
+    badge:'跨國姊妹校與雙語國際',
+    title:'日本宮崎日向高校・美韓國際教育交流',
+    desc:'積極拓展全球視野：與日本宮崎縣立日向高等學校締結深厚交流情誼，定期辦理赴日國際教育旅行、寄宿家庭體驗與日校師生蒞校入班共學；並搭配雙語實驗班推動美國德州／康乃狄克州及韓國線上與實體跨文化專題。',
+    tags:['日本宮崎縣立日向高校','赴日教育旅行與寄宿','臺美雙語跨國連線','國際學伴入班共學'],
+    spot:'yue', spotLabel:'查看悅知樓雙語教學核心'
+  },
+  {
+    badge:'梅高之光・傑出校友',
+    title:'七十五載桃李芬芳・跨界傑出校友傳承',
+    desc:'自 1948 年創校以來培育數萬名畢業校友，遍佈學術科研、半導體科技、市政公共服務、教育文化、視覺藝術與體育國手領域；校友會與文教基金會長期設立獎助學金並回母校舉辦職涯講座與紅土藝術聯展。',
+    tags:['梅高之光榮譽碑牆','科技與學術領航','藝文創作校友回娘家','校友會獎助學金傳承'],
+    spot:'hall', spotLabel:'查看禮堂與榮譽碑牆'
+  }
+];
+
+const dayScheduleRows=[
+  ['07:30','晨曦登坡・椰林早自習','迎著高山頂清新晨光走上好漢坡，穿越兩列大王椰子進入各班教室開啟朝氣早晨。','dawn','gate','切換晨曦＋前往校門'],
+  ['10:10','晴晝共學・悅知圖書館與實作','在悅知樓新世代圖書館檢索資料進行「視覺化資訊統整」，或於工科工場動手焊接實作。','day','yue','切換晴晝＋前往悅知樓'],
+  ['12:05','午間熱氣・合作社與蒸飯箱記憶','抬出班級熱騰騰的不鏽鋼蒸飯箱便當，再到員生合作社活力廣場陽傘下買飲品暢聊！','day','coop','切換晴晝＋前往合作社'],
+  ['16:15','夕照揮汗・紅土跑道與社團練習','金色暮光灑落 400 公尺跑道、光電風雨球場與禮堂，大隊接力、籃球與熱音社團熱血沸騰。','dusk','field','切換暮色＋前往田徑場'],
+  ['19:00','星夜暖燈・高三晚自習與紅土展','夜幕低垂，校舍亮起溫暖窗燈陪伴學子自習沉澱，還能在操場仰望星夜校慶煙火！','night','qiming','切換星夜＋前往啟明樓']
 ];
 
 const academicPillars=[
@@ -3773,6 +4848,7 @@ const journalTabsEn=[
   ['place','Meigang & Anthem'],
   ['eight','8 Scenic Spots'],
   ['academics','Academics'],
+  ['honors','Honors & Global'],
   ['clubs','Clubs & Life'],
   ['ecology','Seasons & Pets'],
   ['history','History'],
@@ -3786,7 +4862,7 @@ function renderJournalEn(){
   if(journalTab==='place'){
     pane.innerHTML=
       '<div class="journal-hero"><img src="'+journalSnapshot()+'" alt="3D campus overview"><div class="hero-caption"><small>TAOYUAN YANGMEI・MEIGANG PLATEAU</small><h3>Campus Atlas on Meigang</h3><p>No. 5, Gaoshi Rd., Yangmei Dist., Taoyuan</p></div></div>'+
-      '<div class="fact-strip"><div class="fact-cell"><small>Plateau & Nickname</small><strong>Meigang (Red-Soil Terrace)</strong></div><div class="fact-cell"><small>Campus Scale</small><strong>5.4 ha・14 Landmarks</strong></div><div class="fact-cell"><small>Founded / Relocated</small><strong>1948 Founded・1968 Here</strong></div><div class="fact-cell"><small>School Motto</small><strong>Love Self・School・Country</strong></div></div>'+
+      '<div class="fact-strip"><div class="fact-cell"><small>Plateau & Nickname</small><strong>Meigang (Red-Soil Terrace)</strong></div><div class="fact-cell"><small>Campus Scale</small><strong>5.4 ha・16 Landmarks</strong></div><div class="fact-cell"><small>Founded / Relocated</small><strong>1948 Founded・1968 Here</strong></div><div class="fact-cell"><small>School Motto</small><strong>Love Self・School・Country</strong></div></div>'+
       '<p class="journal-intro">Known affectionately as "Meigang", Yangmei Senior High School sits atop the red-soil laterite plateau of Yangmei, Taoyuan. Its 5.4-hectare layout follows a clear "South Academics, Central Green Belt, North Athletics" structure—framing a serene courtyard with Yunhui, Yuezhi, Yufeng, and Yingxi Halls, bridged by ancient banyan trees to the 400m athletics track and solar covered courts.</p>'+
       '<section class="anthem-box"><div class="anthem-head"><h4>Yangmei High School Anthem</h4><small>Lyrics: Principal Shih Chen-Ting · Music: Lee Yung-Kang</small></div><p class="anthem-lyrics">Scenic hills and stately halls, melodies rise on Meigang’s crest;<br>Scholar and athlete united, four virtues bloom under spring’s gentle breeze.<br>Rooted deep to strive with strength; reaching high with soaring vision.<br>Knowledge is our hope, youth our power—reviving culture and honoring our nation.</p></section>'+
       '<div class="story-spots">'+
@@ -3804,7 +4880,7 @@ function renderJournalEn(){
       ['05','Flowing Lotus Pond','Academic Affairs Front','Ecological pond bursting with green lily pads and summer lotus blooms.','courtyard'],
       ['06','Central Courtyard','Four-Hall Core','Expansive green heart bisected by a covered skybridge—favorite gathering spot between classes.','courtyard'],
       ['07','Banyan Avenue','North of Yuezhi Hall','Cool green tunnel woven by over twenty founding-era banyan trees with hanging aerial roots.','banyan'],
-      ['08','Dream Lake','Ecological Corner','Natural water-and-greenery habitat supporting environmental education and quiet reflection.','courtyard']
+      ['08','Dream Lake','Southwest Eco-Park','Twin ecological ponds with koi, water lilies, a vermilion arched wooden bridge, and a lakeside pavilion.','menghu']
     ];
     pane.innerHTML='<h3 class="page-title">The Cherished "Eight Scenic Spots"</h3><p class="page-lead">Eight timeless natural and cultural landmarks recorded in school history. Click any button to fly straight to its 3D location.</p><div class="scenic-grid">'+
       list.map(([num,name,loc,desc,id])=>'<article class="scenic-card"><div class="scenic-head"><span class="scenic-num">'+num+'</span><h4>'+name+'</h4><span class="scenic-loc">'+loc+'</span></div><p>'+desc+'</p>'+spotButton(id,'Locate '+L_OBJ(byId[id]).name)+'</article>').join('')+'</div>'+src;
@@ -3817,6 +4893,15 @@ function renderJournalEn(){
     ];
     pane.innerHTML='<h3 class="page-title">Dual Academic & Vocational Excellence</h3><p class="page-lead">Combining general senior high education, Electrical & Electronics vocational tracks, athletics, and visual arts on one vibrant campus.</p><div class="pillar-grid">'+
       pillars.map(([ey,ti,de,it,id])=>'<article class="pillar-card"><span class="pillar-eyebrow">'+ey+'</span><h4>'+ti+'</h4><p>'+de+'</p><ul class="pillar-list">'+it.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+spotButton(id,'Visit '+L_OBJ(byId[id]).name)+'</article>').join('')+'</div>'+src;
+  }else if(journalTab==='honors'){
+    const hEn=[
+      ['National Skills Competition','Golden Hand Awards & STEM Science Fairs','Computer Science and Electronics students excel in PC Servicing, Digital Electronics, Software Design, and Applied Engineering—winning prestigious Golden Hand Awards and regional science fair honors.',['Golden Hand Awardees','Digital Electronics & IoT','National Project Contests','Taoyuan Science Fair'],'tech'],
+      ['National High School Games','Judo, Wrestling, Taekwondo & Track Medals','YMHS varsity teams are perennial medalists at Taiwan’s National High School Athletic Games, cultivating national-team athletes in judo, wrestling, taekwondo, and track & field.',['Judo Gold Medalists','Wrestling & Taekwondo','Track & Field Champions','National Team Cradle'],'field'],
+      ['Sister Schools & Global Vision','Hyuga High School (Japan) & US/Korea Exchange','Deep international ties with Miyazaki Prefectural Hyuga High School in Japan—featuring study tours, homestays, and classroom immersion—alongside US and Korean bilingual collaborative projects.',['Hyuga High School (Japan)','Homestay & Study Tours','US Bilingual Exchanges','Global Classroom Partners'],'yue'],
+      ['Pride of Meigang Alumni','Over 75 Years of Distinguished Graduates','Tens of thousands of alumni lead across semiconductors, academia, public service, fine arts, and athletics, returning regularly for career talks, scholarships, and Red-Soil exhibitions.',['Honor Wall Plaza','Tech & Academic Leaders','Alumni Art Exhibitions','Scholarship Heritage'],'hall']
+    ];
+    pane.innerHTML='<h3 class="page-title">Campus Honors, Global Exchange & Alumni Pride</h3><p class="page-lead">From National Golden Hand Awards and championship medals to sister-school exchanges in Japan, the US, and Korea.</p><div class="honor-grid">'+
+      hEn.map(([b,t,d,tg,id])=>'<article class="honor-card"><span class="honor-badge"><i>'+icon('trophy')+'</i>'+b+'</span><h4>'+t+'</h4><p>'+d+'</p><div class="club-tags" style="margin-bottom:12px">'+tg.map(x=>'<span>'+x+'</span>').join('')+'</div>'+spotButton(id,'Visit '+L_OBJ(byId[id]).name)+'</article>').join('')+'</div>'+src;
   }else if(journalTab==='clubs'){
     const clubs=[
       ['Music & Performing Clubs','Energizing the Auditorium and 5F stage with annual welcome concerts and grand showcases.',['Wind Band','Acoustic Guitar','Pop Rock Band','Street Dance','Campus Guidance'],'hall'],
@@ -3824,17 +4909,26 @@ function renderJournalEn(){
       ['Student Governance & Service','Organizing campus festivals, sports days, and Yangmei community outreach.',['Student Union','Chunhui Charity','Eco Volunteers','Library Crew'],'yun'],
       ['Sports & Recreation','Filling the 400m track and solar covered courts with afternoon energy.',['Basketball','Volleyball','Badminton','Table Tennis','Baseball','Swimming'],'solar']
     ];
+    const dayEn=[
+      ['07:30','Dawn Climb up Hero Slope','Students walk up the palm-lined boulevard in golden morning light.','dawn','gate','Dawn + Main Gate'],
+      ['10:10','Morning Inquiry & Labs','Visual data projects in Yuezhi Library and hands-on electronics labs.','day','yue','Day + Yuezhi Hall'],
+      ['12:05','Steamed Bento & Co-op Break','Classic hot steamed lunchboxes followed by drinks under Co-op patio umbrellas!','day','coop','Day + Co-op Plaza'],
+      ['16:15','Sunset Track & Club Practice','Relays, basketball arcs, and band rehearsals glow in warm dusk light.','dusk','field','Dusk + 400m Track'],
+      ['19:00','Starry Study & Art Space','Warm lit classroom windows and celebratory 3D fireworks above Meigang.','night','qiming','Night + Qiming Hall']
+    ];
     const cal=[['Fall・Sep–Oct','Club Expo & Welcome','Freshmen climb Hero Slope to explore vibrant student clubs.'],['Winter・Nov–Dec','Anniversary Sports Day','400m relay races, creative parades, and campus fair.'],['Spring・Mar–May','Red-Soil Show & Concerts','Art exhibitions at Qiming 4F and club music showcases.'],['Summer・Jun','Graduation Ceremony','Singing the Meigang anthem under Royal Palms.']];
-    pane.innerHTML='<h3 class="page-title">Student Clubs, Annual Events & Neighborhood</h3><p class="page-lead">Vibrant club life inside the gates paired with cozy coffee roasteries and hillside calm along Gaoshi Road.</p><div class="club-grid">'+
+    pane.innerHTML='<h3 class="page-title">Student Clubs, Daily Rhythm & Neighborhood</h3><p class="page-lead">Vibrant club life and steamed-bento lunch culture inside the gates, paired with cozy coffee roasteries along Gaoshi Road.</p><div class="club-grid">'+
       clubs.map(([t,d,tg,id])=>'<article class="club-card"><h4>'+t+'</h4><p>'+d+'</p><div class="club-tags">'+tg.map(x=>'<span>'+x+'</span>').join('')+'</div><div style="margin-top:12px">'+spotButton(id,'Visit '+L_OBJ(byId[id]).name)+'</div></article>').join('')+
+      '</div><h4 style="margin:20px 0 6px;font-size:16px">A Day at YMHS (Interactive Time & Spot Switcher)</h4><div class="day-schedule">'+
+      dayEn.map(([tm,ti,de,tk,sp,lb])=>'<div class="day-row"><time>'+tm+'</time><div><strong>'+ti+'</strong><p>'+de+'</p></div><button type="button" class="story-jump" data-day-act="'+tk+':'+sp+'">'+lb+'</button></div>').join('')+
       '</div><h4 style="margin:20px 0 8px;font-size:16px">Annual Campus Highlights</h4><div class="calendar-strip">'+
       cal.map(([s,t,d])=>'<div class="cal-item"><small>'+s+'</small><strong>'+t+'</strong><p>'+d+'</p></div>').join('')+
       '</div><section class="anthem-box" style="margin-top:14px"><div class="anthem-head"><h4>Gaoshi Rd. & Meigang Lane Neighborhood</h4><small>Google Maps Context</small></div><p style="margin:0 0 10px;font-size:13.5px;line-height:1.78;color:var(--muted)">Step outside toward northeast Gaoshi Rd. for <strong>Hunter Kaffe Viennese Roastery</strong>, head south to lush <strong>Yuming Coffee Farm</strong>, or explore <strong>Meizhong Community</strong> and local bus stops along Meigang Lane.</p>'+spotButton('around','Inspect Neighborhood in 3D')+'</section>'+src;
   }else if(journalTab==='ecology'){
     const sea=[
-      ['spring','🌸 Spring・Cherry Blossoms','Pink blossoms sweep across campus slopes as drifting petals float through the central courtyard.'],
+      ['spring','🌸 Spring・Cherry Blossoms & Rainbow','Pink blossoms sweep across campus slopes with a glowing pastel rainbow arch in sunny spring skies!'],
       ['summer','🌿 Summer・Lush Greens & Fireflies','Royal Palms and ancient banyans offer deep shade; switch to Night mode to watch golden fireflies glow!'],
-      ['autumn','🍁 Autumn・Golden Maples','Warm amber and crimson foliage blankets the plateau with swirling autumn leaves over the track.'],
+      ['autumn','🍁 Autumn・Golden Maples & Fireworks','Warm amber foliage blankets the plateau—launch 3D Anniversary Fireworks anytime from the top bar!'],
       ['winter','❄️ Winter・Snowy Wonderland','Frosty pines, gently falling snowflakes, warm lit windows, and glowing-nosed Captain Rudolph!']
     ];
     const pets=[
@@ -3842,12 +4936,15 @@ function renderJournalEn(){
       ['🐨','Koala Trio (3)','Banyan Avenue・Ding Garden','Yoyo, Momo, and Mei strolling beneath cool banyan and royal palm shade.','koala-1'],
       ['🐼','Giant Pandas (3)','Courtyard・Arts Wing・Rixin Plaza','Tuantuan, Momo Ink, and Bamboo nibbling fresh green bamboo stalks on the grass.','panda-1'],
       ['🦌','Reindeer Herd (3)','400m Track・South Slope','Captain Rudolph (with glowing red nose!) jogging around the red track with Starlight and Fawn.','reindeer-1'],
+      ['🦊','Dream Lake Foxes (2)','Dream Lake Bridge・West Pine Slope','Fluffy-tailed Red-Soil Fox and Pinecone Fox trotting across the vermilion arched bridge.','fox-1'],
+      ['🐰','Snowy Bunnies (2)','Student Co-op Plaza・Courtyard','Long-eared Mochi Bunny and Marshmallow Bunny hopping joyfully around patio tables!','bunny-1'],
       ['🐕','Campus Shibas (2)','Main Gate・Yingxi East Walk','Tail-wagging welcome pups A-Mei and Gaoshi patrolling campus walkways.','shiba-1'],
-      ['🦆','Pond Ducklings (2)','Mirror & Lotus Ponds','Gliding in peaceful circles across the courtyard twin ponds.','duck-1']
+      ['🦆','Pond Ducklings (2)','Mirror & Lotus Ponds','Gliding in peaceful circles across the courtyard twin ponds alongside Dream Lake koi.','duck-1']
     ];
-    pane.innerHTML='<h3 class="page-title">Four Seasons & 3D Campus Pet Field Guide</h3><p class="page-lead">Experience Meigang across all four seasons and sunny/cloudy/rainy weather, or follow any of our 17 adorable 3D animals roaming the campus!</p><div class="season-grid">'+
+    pane.innerHTML='<h3 class="page-title">Four Seasons, Sky Effects & 3D Pet Field Guide</h3><p class="page-lead">Experience Meigang across four seasons, sunny/cloudy/rainy weather, post-rain rainbows, soaring egrets, and 21 adorable 3D animals!</p><div class="season-grid">'+
       sea.map(([sk,t,d])=>'<article class="season-card"><div class="season-card-head"><h4>'+t+'</h4><button type="button" class="story-jump" data-apply-season="'+sk+'" style="padding:3px 8px;font-size:11px">Apply Season</button></div><p>'+d+'</p></article>').join('')+
-      '</div><h3 class="page-title" style="font-size:18px;margin-top:6px">Campus Pet Directory (6 Species・17 Animals)</h3><div class="pet-grid">'+
+      '</div><div style="margin:4px 0 18px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="story-jump" data-firework="1">🎆 Launch Night Fireworks Show</button>'+spotButton('menghu','Visit Dream Lake Koi & Bridge')+'</div>'+
+      '<h3 class="page-title" style="font-size:18px;margin-top:6px">Campus Pet Directory (8 Species・21 Animals)</h3><div class="pet-grid">'+
       pets.map(([em,n,h,d,aid])=>'<article class="pet-card"><div class="pet-card-top"><span class="pet-card-icon">'+em+'</span><div><h4>'+n+'</h4><small>Habitat: '+h+'</small></div></div><p>'+d+'</p><button type="button" class="story-jump" data-find-pet="'+aid+'"><i>'+icon('paw')+'</i>Follow in 3D</button></article>').join('')+'</div>'+src;
   }else if(journalTab==='history'){
     const hist=[
@@ -3901,7 +4998,7 @@ function renderJournal(){
       '</div>'+
       '<div class="fact-strip">'+
         '<div class="fact-cell"><small>校地別稱與地形</small><strong>梅岡（高山頂紅土台地）</strong></div>'+
-        '<div class="fact-cell"><small>校園面積規模</small><strong>約 5.4 公頃・14 處地標</strong></div>'+
+        '<div class="fact-cell"><small>校園面積規模</small><strong>約 5.4 公頃・16 處地標</strong></div>'+
         '<div class="fact-cell"><small>創校與遷駐</small><strong>1948 創校・1968 駐梅岡</strong></div>'+
         '<div class="fact-cell"><small>梅岡精神校訓</small><strong>愛自己・愛學校・愛國家</strong></div>'+
       '</div>'+
@@ -3941,10 +5038,25 @@ function renderJournal(){
           '</article>'
         ).join('')+
       '</div>'+journalSources(false);
+  }else if(journalTab==='honors'){
+    pane.innerHTML=
+      '<h3 class="page-title">競賽榮耀、跨國姊妹校與梅高之光</h3>'+
+      '<p class="page-lead">無論是全國技藝競賽金手獎、全中運奪牌時刻，或是跨越海洋與日本宮崎縣立日向高等學校及美韓學伴的文化交流，梅高學子在專業與國際舞台持續發光。</p>'+
+      '<div class="honor-grid">'+
+        honorCards.map(h=>
+          '<article class="honor-card">'+
+            '<span class="honor-badge"><i>'+icon('trophy')+'</i>'+h.badge+'</span>'+
+            '<h4>'+h.title+'</h4>'+
+            '<p>'+h.desc+'</p>'+
+            '<div class="club-tags" style="margin-bottom:12px">'+h.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
+            spotButton(h.spot,h.spotLabel)+
+          '</article>'
+        ).join('')+
+      '</div>'+journalSources(false);
   }else if(journalTab==='clubs'){
     pane.innerHTML=
-      '<h3 class="page-title">青春社團、四季盛事與梅岡周邊生活圈</h3>'+
-      '<p class="page-lead">課堂之外的梅高同樣精采：從熱音、熱舞、管樂與翔風大傳等多元社團，到高獅路與梅岡巷周邊飄著咖啡香的在地散步據點，勾勒出最真實的梅岡日常。</p>'+
+      '<h3 class="page-title">青春社團、一日作息與梅岡周邊生活圈</h3>'+
+      '<p class="page-lead">課堂之外的梅高同樣精采：從熱音、熱舞、管樂與翔風大傳等多元社團，中午合作社與蒸飯箱的溫暖記憶，到高獅路與梅岡巷飄著咖啡香的散步據點，勾勒出最真實的梅岡日常。</p>'+
       '<div class="club-grid">'+
         clubCategories.map(c=>
           '<article class="club-card">'+
@@ -3953,6 +5065,12 @@ function renderJournal(){
             '<div class="club-tags">'+c.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
             '<div style="margin-top:12px">'+spotButton(c.spot,'前往'+byId[c.spot].name)+'</div>'+
           '</article>'
+        ).join('')+
+      '</div>'+
+      '<h4 style="margin:20px 0 6px;font-size:16px">梅高一日青春作息（點擊可同步切換 3D 時段光影與場景）</h4>'+
+      '<div class="day-schedule">'+
+        dayScheduleRows.map(([tm,ti,de,tk,sp,lb])=>
+          '<div class="day-row"><time>'+tm+'</time><div><strong>'+ti+'</strong><p>'+de+'</p></div><button type="button" class="story-jump" data-day-act="'+tk+':'+sp+'">'+lb+'</button></div>'
         ).join('')+
       '</div>'+
       '<h4 style="margin:20px 0 8px;font-size:16px">梅高四季校園盛事</h4>'+
@@ -3966,8 +5084,8 @@ function renderJournal(){
       '</section>'+journalSources(false);
   }else if(journalTab==='ecology'){
     pane.innerHTML=
-      '<h3 class="page-title">梅岡四季微氣候與 3D 萌寵圖鑑</h3>'+
-      '<p class="page-lead">探索楊梅高山頂台地的四季流轉與晴、陰、雨天候變化，並認識正漫步於 3D 校園各個角落的 17 位可愛動物明星！點選下方按鈕可直接切換季節或飛往跟拍動物。</p>'+
+      '<h3 class="page-title">梅岡四季微氣候、晴空特效與 3D 萌寵圖鑑</h3>'+
+      '<p class="page-lead">探索楊梅高山頂台地的四季流轉、雨後彩虹、盤旋白鷺與夢湖錦鯉，並認識正漫步於 3D 校園各個角落的 21 位可愛動物明星！點選下方按鈕可直接切換季節、施放煙火或飛往跟拍動物。</p>'+
       '<div class="season-grid">'+
         seasonStories.map(([sk,title,desc])=>
           '<article class="season-card">'+
@@ -3976,7 +5094,11 @@ function renderJournal(){
           '</article>'
         ).join('')+
       '</div>'+
-      '<h3 class="page-title" style="font-size:18px;margin-top:6px">梅岡可愛動物明星圖鑑（共 6 類・17 隻）</h3>'+
+      '<div style="margin:4px 0 18px;display:flex;gap:8px;flex-wrap:wrap">'+
+        '<button type="button" class="story-jump" data-firework="1">🎆 切換星夜並施放校慶 3D 煙火秀</button>'+
+        spotButton('menghu','前往夢湖賞錦鯉與拱橋')+
+      '</div>'+
+      '<h3 class="page-title" style="font-size:18px;margin-top:6px">梅岡可愛動物明星圖鑑（共 8 類・21 隻）</h3>'+
       '<div class="pet-grid">'+
         petFamilies.map(([em,name,home,desc,aid])=>
           '<article class="pet-card">'+
@@ -4049,6 +5171,7 @@ function renderJournal(){
       '</section>';
     icons(pane);
   }
+  icons(pane);
 }
 
 function openJournal(tab='place'){if(playing)setPlaying(false);journalTab=tab;renderJournal();journal.showModal();$('journalClose').focus()}
@@ -4062,6 +5185,13 @@ journal.addEventListener('click',e=>{
   else if(b?.dataset.jump){journal.close();select(b.dataset.jump)}
   else if(b?.dataset.applySeason){journal.close();setSeason(b.dataset.applySeason)}
   else if(b?.dataset.findPet){journal.close();focusAnimal(b.dataset.findPet)}
+  else if(b?.dataset.dayAct){
+    const [tm,sp]=b.dataset.dayAct.split(':');
+    journal.close();setTimeMode(tm);if(sp&&byId[sp])select(sp);
+  }
+  else if(b?.dataset.firework){
+    journal.close();setTimeMode('night');resetView();setTimeout(triggerFireworksShow,350);
+  }
   else if(b?.id==='compareModel'){journal.close();topView()}
   else if(e.target===journal){
     const r=journal.getBoundingClientRect();
