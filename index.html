@@ -734,6 +734,8 @@ body.dusk .animal-act-btns button[aria-pressed="true"],body.night .animal-act-bt
     <button class="nav-active" id="explore"><i data-icon="map"></i><span data-i18n="navExplore">地圖探索</span></button>
     <button id="journalOpen"><i data-icon="book"></i><span data-i18n="navJournal">校園誌</span><span class="nav-badge" data-i18n="navJournalBadge">8 章節</span></button>
     <button id="quizOpen"><i data-icon="spark"></i><span data-i18n="navQuiz">梅岡問答</span></button>
+    <button id="voiceTourOpen" class="voice-nav" title="16 處地標語音導覽（不需進入遊戲）"><span aria-hidden="true">🎧</span><span>語音導覽</span></button>
+    <button id="gameOpen" class="game-nav"><span aria-hidden="true">🎮</span><span>梅岡大冒險</span></button>
     <button id="guide"><i data-icon="help"></i><span data-i18n="navGuide">操作指南</span></button>
     <div class="topbar-actions">
       <button type="button" id="langSwitch" class="lang-switch" title="切換語言 / Switch Language" aria-label="切換中英文語言">🌐 <span id="langLabel">EN</span></button>
@@ -921,6 +923,7 @@ body.dusk .animal-act-btns button[aria-pressed="true"],body.night .animal-act-bt
   <div id="journalPane"></div>
 </dialog>
 <noscript>請啟用 JavaScript 以操作 3D 校園地圖。</noscript>
+<link rel="stylesheet" href="./game/game.css">
 <script src="./vendor/three.min.js"></script>
 <script>'use strict';
 (() => {
@@ -3564,7 +3567,8 @@ function resize(){
   if(renderer){renderer.setPixelRatio(currentPixelRatio());renderer.setSize(width,height,false)}
   else{canvas.width=width;canvas.height=height}
   home=homeParams();flight=null;
-  if(selection)setCamera(focusParams(selection));
+  if(window.YMHS_GAME&&window.YMHS_GAME.active){/* 遊戲模式由遊戲鏡頭接管 */}
+  else if(selection)setCamera(focusParams(selection));
   else if(trail.visible)tourCamera(true);
   else if(planView)setCamera(homeParams(0,Math.PI/2-.001));
   else setCamera(home);
@@ -3734,6 +3738,7 @@ function renderDetail(){
     '<div class="detail-text">'+
       '<div class="detail-type"><i>'+icon('cube')+'</i>'+l.type+'</div>'+
       '<h3>'+l.name+'</h3>'+
+      '<button type="button" class="detail-listen" id="detailListen" data-lm="'+l.id+'">🔊 '+(lang==='en'?'Audio guide (Mandarin)':'聆聽語音解說')+'</button>'+
       '<p>'+l.desc+'</p>'+
       '<div class="detail-tags">'+l.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
       '<div class="detail-fact"><span>'+T_UI('factLoc')+'</span><b>'+l.location+'</b></div>'+
@@ -3749,6 +3754,8 @@ function renderDetail(){
   icons($('detail'));
   $('detail').scrollTop=0;
   $('readStory').onclick=()=>openJournal(l.journalTab||'place');
+  $('detailListen').onclick=()=>window.YMHS_NARR&&window.YMHS_NARR.toggle(l.id);
+  window.YMHS_NARR&&window.YMHS_NARR.sync();
   $('prevPlace').onclick=()=>stepSelection(-1);
   $('nextPlace').onclick=()=>stepSelection(1);
   $('backToIndex').onclick=()=>{resetView();if(small())$('sidebar').classList.add('open')};
@@ -3971,6 +3978,7 @@ function setAnimalHover(aid,clientX=null,clientY=null){
   }
 }
 function pick(e){
+  if(window.YMHS_GAME&&window.YMHS_GAME.active&&window.YMHS_GAME.pick(e))return;
   const hit=raycastScene(e.clientX,e.clientY);
   if(hit?.animalId)focusAnimal(hit.animalId);
   else if(hit?.landmarkId)select(hit.landmarkId);
@@ -4487,6 +4495,7 @@ function tick(now){
     }
     dirty=true;
   }
+  if(window.YMHS_GAME&&window.YMHS_GAME.active){window.YMHS_GAME.tick(now,rawDt);dirty=true}
   if(dirty){
     if(probeDirty)refreshReflectionProbe(now);
     const cam=activeCamera(), ratio=width/height;
@@ -5283,10 +5292,19 @@ window.addEventListener('appinstalled',()=>{$('pwaInstall').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.protocol==='http:')){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
 }
+// 闖關遊戲模組（game/game.js）使用的場景 API
+window.YMHS={T,scene,world,fxGroup,groups,landmarks,byId,outline,inside,cameraData,eye,geom,canvas,stage,
+  animalActors,activeCamera,fly,homeParams,setCameraMode,setTimeMode,setWeather,setSeason,triggerFireworksShow,showToast,
+  resetView,leaveDetail,stopTour,stopAnimalFollow,setPlan,select,get selection(){return selection},
+  get lang(){return lang},get perspMode(){return perspMode},get renderer(){return renderer},get home(){return home},
+  get width(){return width},get height(){return height},get timeMode(){return timeMode},
+  setDirty(){dirty=true},cancelFlight(){flight=null}};
+window.dispatchEvent(new Event('ymhs-ready'));
 if(location.hash==='#journal')setTimeout(()=>openJournal('place'),260);
 else if(location.hash==='#quiz')setTimeout(()=>$('quizOpen').click(),260);
 
 })();
 </script>
+<script src="./game/game.js"></script>
 </body>
 </html>
